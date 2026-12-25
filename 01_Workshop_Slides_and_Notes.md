@@ -241,3 +241,15 @@ Agar kita tidak kebingungan menghitung SROI di akhir hibah, desainnya harus masu
 
 **Speaker Notes (Bahasa Indonesia):**
 Sebagai penutup, cara termudah menghasilkan studi SROI yang layak terbit di jurnal Q1/Q2 adalah merancangnya secara prospektif sejak hari pertama proposal riset ditulis. Catat biaya riil intervensi dan masukkan pertanyaan proksi atau kontrol sejak awal pengumpulan data. Terima kasih atas partisipasi Bapak dan Ibu, sekarang kita buka sesi tanya jawab.
+
+---
+
+## Slide 15: `AgentSROI` — Open-Source Skill, Python Calculator & Live Web Lab
+**Slide Content (English):**
+* **GitHub Repository & Live Bilingual Web Demo (`EN`/`ID`):** `https://github.com/enarhetali/agentsroi` | `https://enarhetali.github.io/agentsroi/`
+* **Deterministic Python Engine (`sroi_calc.py`):** Zero-dependency CLI supporting SVI multiplicative & additive retention, currency-aware discounting (`6.1%` IDR SRTP, `3.5%` GBP, `5.0%` AUD, `1.5%` WELLBY), and Conservative/Base/Optimistic sensitivity bounds.
+* **Extensible Cohort CSV & Custom Scale Analyzer:** Upload individual pre/post scores (`PHQ-9`, `GAD-7`, `WHO-5`, `SWEMWBS`, `MBI-EE`, `ONS-4`, `SPTK`, or any custom index) to auto-compute responder counts and waitlist-control Deadweight.
+* **Q1 Methodological Linter & `agentslr` Integration:** Flags double-counting (`SWEMWBS + SVB`, `WELLBY + QALY`), real-vs-nominal discounting traps, missing negative outcomes, and chains to `agentslr` for peer-reviewed benchmark verification.
+
+**Speaker Notes (Bahasa Indonesia):**
+Untuk membantu Bapak dan Ibu langsung mempraktikkan seluruh protokol ini setelah workshop, kami juga merilis `AgentSROI` secara terbuka di GitHub. Tersedia tiga komponen: pertama, *web lab* dwibahasa (`EN`/`ID`) di `enarhetali.github.io/agentsroi/` untuk simulasi proyek baru maupun unggah CSV skor pre/post peserta; kedua, kalkulator Python deterministik tanpa dependensi eksternal yang sudah teruji terhadap 11 kasus uji empiris; dan ketiga, *agent skill* yang terhubung dengan `agentslr` untuk verifikasi literatur peer-reviewed serta pemeriksaan audit Q1 agar tidak terjadi penghitungan ganda.

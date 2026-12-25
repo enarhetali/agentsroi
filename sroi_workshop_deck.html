@@ -12,11 +12,11 @@
     <header class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
       <div class="flex flex-wrap items-center gap-2">
         <span id="deck-badge" class="px-2.5 py-1 rounded-md bg-[#1e2761] text-[#cadcfc] font-semibold tracking-wide">SLIDE UTAMA</span>
-        <span id="slide-counter" class="font-mono tabular-nums text-[#cbd5e1] font-semibold">1 / 18</span>
+        <span id="slide-counter" class="font-mono tabular-nums text-[#cbd5e1] font-semibold">1 / 19</span>
         <select id="slide-jump" onchange="jumpToSlide(this.value)" class="bg-[#1e293b] text-[#e2e8f0] border border-[#334155] rounded-md px-2.5 py-1 text-xs max-w-[260px] sm:max-w-[340px]" title="Lompat ke Slide"></select>
       </div>
       <div class="flex flex-wrap items-center gap-1.5">
-        <button id="tab-deck" onclick="switchMode('deck')" class="px-3 py-1.5 rounded-md font-medium bg-[#3b82f6] text-white">Slide (18 + 9 Backup)</button>
+        <button id="tab-deck" onclick="switchMode('deck')" class="px-3 py-1.5 rounded-md font-medium bg-[#3b82f6] text-white">Slide (19 + 9 Backup)</button>
         <button id="tab-clinic" onclick="switchMode('clinic')" class="px-3 py-1.5 rounded-md font-medium bg-[#0f766e] text-white hover:bg-[#115e59]">Klinik Riset Peserta</button>
         <button id="tab-calc" onclick="switchMode('calc')" class="px-3 py-1.5 rounded-md font-medium bg-[#1e293b] text-[#cbd5e1] hover:bg-[#334155]">Lab Sensitivitas &amp; WELLBY</button>
         <button id="tab-matrix" onclick="switchMode('matrix')" class="px-3 py-1.5 rounded-md font-medium bg-[#1e293b] text-[#cbd5e1] hover:bg-[#334155]">Matriks Proposal</button>
@@ -439,7 +439,7 @@
         isBackup: false, theme: "light", block: "Blok I • Mengapa SROI?", timing: "04–08 mnt", kicker: "Masalah Komunikasi Riset",
         title: "Mengapa Skor Statistik Saja Sering Kalah di Meja Anggaran?",
         citation: `Banke-Thomas dkk. (2015) ${doiLink("10.1186/s12889-015-1935-7")} • Maier dkk. (2015) ${doiLink("10.1007/s11266-014-9490-x")}`,
-        backupIdx: 18, backupLabel: "🔍 Backup B1: Perbedaan CEA, CBA & SROI →",
+        backupIdx: 19, backupLabel: "🔍 Backup B1: Perbedaan CEA, CBA & SROI →",
         notes: "Jurnal akademik berbicara dalam p-value dan Cohen's d, sedangkan pengambil kebijakan bertanya: setiap Rp 1 dana publik menghasilkan manfaat sosial berapa besar, dan untuk siapa saja?",
         visual: `
           <div class="grid grid-cols-3 gap-4 items-stretch text-sm sm:text-base">
@@ -507,7 +507,7 @@
         isBackup: false, theme: "teal", block: "Blok I • Peluang Publikasi", timing: "16–20 mnt", kicker: "Mengapa Akademisi Dibutuhkan?",
         title: "Peluang Emas Peneliti Indonesia di Jurnal Internasional",
         citation: `Krlev dkk. (2013, N=114) ${doiLink("10.11588/heidok.00018758")} • Kadel dkk. (2022, N=42) ${doiLink("10.3389/fpubh.2022.965148")}`,
-        backupIdx: 25, backupLabel: "🔍 Backup B8: Statistik Audit 114 Studi →",
+        backupIdx: 26, backupLabel: "🔍 Backup B8: Statistik Audit 114 Studi →",
         notes: "Selama ini SROI didominasi konsultan di Inggris tanpa desain riset yang kuat. Ketika dosen psikologi/humaniora masuk membawa kelompok pembanding dan alat ukur valid, naskahnya sangat diminati jurnal Q1!",
         visual: `
           <div class="grid grid-cols-3 gap-4 text-center">
@@ -529,7 +529,7 @@
         isBackup: false, theme: "light", block: "Blok II • Cara Hitung Tanpa Rumus Rumit", timing: "20–25 mnt", kicker: "Logika 4 Langkah",
         title: "Cara Kerja Perhitungan SROI dalam Bahasa Sehari-hari",
         citation: `Krlev dkk. (2013) ${doiLink("10.11588/heidok.00018758")} • Hutchinson dkk. (2019) ${doiLink("10.1136/bmjopen-2019-029789")}`,
-        backupIdx: 19, backupLabel: "🔍 Backup B2: Rumus Matematika Lengkap →",
+        backupIdx: 20, backupLabel: "🔍 Backup B2: Rumus Matematika Lengkap →",
         notes: "Agar diskusi lintas-disiplin tetap ringkas, seluruh logika perhitungan SROI dapat diringkas dalam 4 tahap penyaringan kausal hingga tersisa dampak bersih yang dapat dipertanggungjawabkan.",
         visual: `
           <div class="space-y-4">
@@ -592,7 +592,7 @@
         isBackup: false, theme: "light", block: "Blok II • Mengubah Skor Jadi Rupiah", timing: "29–34 mnt", kicker: "Strategi Valuasi (Tahap 3)",
         title: "3 Cara Sah Memberi Nilai Rupiah pada Perubahan Psikososial",
         citation: `Frijters dkk. (2024) ${doiLink("10.1057/s41599-024-03229-5")} • <a href="https://assets.publishing.service.gov.uk/media/60fa9169d3bf7f0448719daf/Wellbeing_guidance_for_appraisal_-_supplementary_Green_Book_guidance.pdf" target="_blank" rel="noopener" class="underline">HM Treasury (2021)</a>`,
-        backupIdx: 20, backupLabel: "🔍 Backup B3: Rumus WELLBY & Pita SWEMWBS →",
+        backupIdx: 21, backupLabel: "🔍 Backup B3: Rumus WELLBY & Pita SWEMWBS →",
         notes: "Peneliti tidak mengarang harga. Pilih satu dari tiga jembatan valuasi ini yang paling dekat dengan jenis outcome riset Anda.",
         visual: `
           <div class="grid grid-cols-3 gap-4 text-sm">
@@ -617,7 +617,7 @@
         isBackup: false, theme: "navy", block: "Blok II • Patokan Resmi Indonesia", timing: "34–39 mnt", kicker: "Sumber Data Rupiah Terpercaya",
         title: "5 Dokumen Resmi Indonesia untuk Mengambil Angka Rupiah &amp; Diskonto",
         citation: `Permenkes 3/2023 • PMK 32/2025 • BPS Sakernas &amp; SPTK • <a href="https://socialinvestment.id/artikel/discount-rate-yang-tepat-untuk-sroi-di-indonesia/" target="_blank" rel="noopener" class="underline underline-offset-2 hover:opacity-80">SII (SRTP Indonesia)</a>`,
-        backupIdx: 22, backupLabel: "🔍 Backup B5: Mengapa SRTP 6,1% > BI-Rate? →",
+        backupIdx: 23, backupLabel: "🔍 Backup B5: Mengapa SRTP 6,1% > BI-Rate? →",
         notes: "Kelima dokumen regulasi dan statistik resmi Indonesia ini menjadi rujukan utama apabila reviewer jurnal atau komite hibah menanyakan dasar angka Rupiah maupun tingkat diskonto 6,1%.",
         visual: `
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
@@ -664,7 +664,7 @@
         isBackup: false, theme: "light", block: "Blok III • Bukti Kasus Indonesia", timing: "43–48 mnt", kicker: "6 Studi Terpublikasi ber-DOI di Indonesia",
         title: "Peta Kasus Nyata SROI di Indonesia Lintas-Bidang",
         citation: `${doiLink("10.22146/jsds.19248")} • ${doiLink("10.31849/yqqde954")} • ${doiLink("10.24198/share.v11i1.33210")} • ${doiLink("10.20473/mgi.v21i1.103-114")} • <a href="https://kesans.rifainstitute.com/index.php/kesans/article/view/744" target="_blank" rel="noopener" class="underline underline-offset-2 hover:opacity-80">KESANS (2026)</a>`,
-        backupIdx: 24, backupLabel: "🔍 Backup B7: Audit Kritis Studi Indonesia →",
+        backupIdx: 25, backupLabel: "🔍 Backup B7: Audit Kritis Studi Indonesia →",
         notes: "Ini 6 studi Indonesia ber-DOI dari UGM, UI, Unpad, Unair, dan Jombang yang relevan langsung dengan psikologi sosial/disabilitas, pendidikan remaja marjinal, budaya lokal, dan kesehatan komunitas.",
         visual: `
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs sm:text-sm">
@@ -698,7 +698,7 @@
         isBackup: false, theme: "light", block: "Blok III • Contoh Hitungan 1 (Klinis)", timing: "48–52 mnt", kicker: "Psikologi Klinis &amp; Kesehatan Mental",
         title: "Contoh Klinis: Terapi Kelompok Staf RS (40 Orang)",
         citation: `Konstruksi Rupiah berbasis Permenkes 3/2023 &amp; BPS • Pembanding: Friend dkk. (2026) ${doiLink("10.3390/bs16020194")}`,
-        backupIdx: 21, backupLabel: "🔍 Backup B4: Tabel Asli NHS Mindfulness 2026 →",
+        backupIdx: 22, backupLabel: "🔍 Backup B4: Tabel Asli NHS Mindfulness 2026 →",
         notes: "Perhatikan betapa mudahnya mengikuti contoh ini: dari 40 perawat yang ikut CBT kelompok, hanya 30 orang yang melewati ambang pulih klinis yang kita kalikan dengan proksi paket konseling. Catatan jika ditanya: 30/40 (75%) adalah ilustrasi batas atas; pada tingkat pemulihan CBT yang lebih konservatif (20/40 = 50%), rasio Tahun 1 tetap positif di kisaran 2,16 : 1.",
         visual: `
           <div class="space-y-3 text-sm">
@@ -728,7 +728,7 @@
         isBackup: false, theme: "light", block: "Blok III • Contoh Hitungan 2 (Sains &amp; Alat Ukur)", timing: "52–56 mnt", kicker: "Psikometri &amp; Eksperimen",
         title: "Bagaimana Jika Riset Saya Mengembangkan Alat Ukur atau Aplikasi?",
         citation: `Engel dkk. (2026), Aplikasi BrainTrack Demensia (N=2.339) • ${doiLink("10.1177/14713012261507465")}`,
-        backupIdx: 21, backupLabel: "🔍 Backup B4: Tabel 5 Outcome BrainTrack →",
+        backupIdx: 22, backupLabel: "🔍 Backup B4: Tabel 5 Outcome BrainTrack →",
         notes: "Untuk riset psikometri atau pengembangan instrumen yang tidak memiliki cut-off klinis biner, pendekatan proporsional 0/25/50/75% dari BrainTrack (2026) merupakan opsi metodologis yang sangat solid.",
         visual: `
           <div class="grid grid-cols-2 gap-4 text-sm">
@@ -792,7 +792,7 @@
         isBackup: false, theme: "light", block: "Blok III • Contoh Hitungan 4 (Humaniora)", timing: "61–65 mnt", kicker: "Seni, Sejarah Lisan &amp; Komunitas Lansia",
         title: "Contoh Humaniora: Jangan Membesar-besarkan Harga, Jujurlah pada Beban",
         citation: `SIBA Batik Kujur ${doiLink("10.24198/share.v11i1.33210")} • Bosco &amp; Schneider (2019) ${doiLink("10.1016/j.maturitas.2019.02.005")}`,
-        backupIdx: 23, backupLabel: "🔍 Backup B6: Rincian 13 Proksi Imagine Arts →",
+        backupIdx: 24, backupLabel: "🔍 Backup B6: Rincian 13 Proksi Imagine Arts →",
         notes: "Di riset humaniora/budaya, teladani studi Imagine Arts di 17 panti wreda (Bosco & Schneider, 2019): mereka menolak harga bank nilai sosial yang mahal, hanya memakai harga layanan harian lokal, memasukkan jam relawan ke sisi biaya, dan mengurangi nilai stres seniman!",
         visual: `
           <div class="grid grid-cols-2 gap-4 text-sm">
@@ -844,7 +844,7 @@
         isBackup: false, theme: "light", block: "Blok V • Kebijakan Kampus", timing: "77–83 mnt", kicker: "Tata Kelola Riset &amp; Intervensi",
         title: "Jebakan KPI Kampus ('Wajib SROI ≥ 1') &amp; Solusi Dua Tingkat",
         citation: `10.1332/204080513x661554 (berbayar) • Maier dkk. (2015) ${doiLink("10.1007/s11266-014-9490-x")} • Corvo dkk. (2022) ${doiLink("10.1108/medar-05-2021-1307")}`,
-        backupIdx: 26, backupLabel: "🔍 Backup B9: Rubrik Skor Kematangan (0–100) →",
+        backupIdx: 27, backupLabel: "🔍 Backup B9: Rubrik Skor Kematangan (0–100) →",
         notes: "Slide penting untuk pimpinan fakultas/LPPM: jangan pukul rata semua riset dengan kewajiban SROI >= 1 dalam 1 tahun anggaran, karena akan mendorong peneliti memanipulasi harga proksi. Klik Backup B9 untuk rubrik penilaian Tier 2 (0–100).",
         visual: `
           <div class="grid grid-cols-2 gap-4 text-sm">
@@ -864,7 +864,7 @@
         isBackup: false, theme: "navy", block: "Blok V • Penutup &amp; Langkah Lanjut", timing: "83–90 mnt", kicker: "Siap Sejak Proposal",
         title: "3 Langkah Sederhana Agar Proposal Hibah Anda Siap-SROI",
         citation: "Templat tabel 6 kolom siap-salin tersedia di tab 'Matriks Proposal'",
-        backupIdx: 25, backupLabel: "🔍 Lihat Daftar Backup Teknis (B1–B9) →",
+        backupIdx: 26, backupLabel: "🔍 Lihat Daftar Backup Teknis (B1–B9) →",
         notes: "Sebagai penutup diskusi: estimasi SROI yang kredibel selalu dirancang sejak tahap perumusan proposal dan pengumpulan data, bukan disusun secara post-hoc di akhir laporan.",
         visual: `
           <div class="space-y-4 text-sm">
@@ -884,7 +884,36 @@
             </div>
             <div class="flex flex-wrap justify-center gap-3 pt-1">
               <button onclick="switchMode('matrix')" class="px-4 py-2 rounded-lg bg-white text-[#1e2761] font-bold text-xs sm:text-sm">Lihat Templat Matriks Proposal →</button>
-              <button onclick="jumpToSlide(18)" class="px-4 py-2 rounded-lg bg-white/15 text-white border border-white/25 font-semibold text-xs sm:text-sm">Buka 9 Slide Backup Teknis (B1–B9) →</button>
+              <button onclick="jumpToSlide(19)" class="px-4 py-2 rounded-lg bg-white/15 text-white border border-white/25 font-semibold text-xs sm:text-sm">Buka 9 Slide Backup Teknis (B1–B9) →</button>
+            </div>
+          </div>`
+      },
+      {
+        isBackup: false, theme: "teal", block: "Blok V • Perangkat Terbuka", timing: "88–90 mnt", kicker: "AgentSROI Open-Source Toolkit",
+        title: "AgentSROI: Skill AI, Kalkulator Python &amp; Web Lab Dwibahasa",
+        citation: "Repo: https://github.com/enarhetali/agentsroi • Web Lab: https://enarhetali.github.io/agentsroi/",
+        backupIdx: 26, backupLabel: "🔍 Lihat Daftar Backup Teknis (B1–B9) →",
+        notes: "Perkenalkan ekosistem terbuka AgentSROI yang dirilis untuk peserta: (1) Web Lab dwibahasa (EN/ID) di GitHub Pages untuk simulasi proyek baru atau unggah CSV skor pre/post peserta, (2) skrip Python deterministik tanpa dependensi eksternal (teruji 11 unit test), dan (3) skill agen AI dengan audit Q1 anti-penghitungan ganda serta integrasi agentslr.",
+        visual: `
+          <div class="space-y-4 text-sm">
+            <div class="grid grid-cols-3 gap-4">
+              <div class="p-4 rounded-xl bg-white/10 border border-white/20 space-y-1.5">
+                <div class="font-bold text-base text-[#fef08a]">1. Web Lab Dwibahasa (EN / ID)</div>
+                <p class="text-[#e2e8f0] leading-relaxed">Mulai proyek kustom apa saja atau pilih 8 kasus teraudit. Unggah CSV pre/post (PHQ-9, GAD-7, WHO-5, SWEMWBS, MBI, atau skala kustom) untuk hitung <em>Deadweight</em> kontrol otomatis.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-white/10 border border-white/20 space-y-1.5">
+                <div class="font-bold text-base text-[#fef08a]">2. Kalkulator Python Deterministik</div>
+                <p class="text-[#e2e8f0] leading-relaxed"><code>sroi_calc.py</code> (stdlib murni): retensi multiplikatif/aditif, diskonto sadar-mata-uang (SRTP 6,1% IDR, 3,5% GBP, 5,0% AUD), kalibrasi PPP-WELLBY (&eta;=1,3), dan sensitivitas 3 skenario.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-white/10 border border-white/20 space-y-1.5">
+                <div class="font-bold text-base text-[#fef08a]">3. Linter Audit Q1 &amp; Agent Skill</div>
+                <p class="text-[#e2e8f0] leading-relaxed">Mendeteksi <em>double-counting</em> (SWEMWBS + SVB, WELLBY + QALY), jebakan diskonto riil-vs-nominal, dan terhubung ke <code>agentslr</code> untuk verifikasi literatur peer-reviewed.</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl bg-[#0f172a]/50 border border-white/15 text-xs font-mono">
+              <span>GitHub: <strong>github.com/enarhetali/agentsroi</strong></span>
+              <span>Live Lab: <strong>enarhetali.github.io/agentsroi</strong></span>
+              <a href="https://enarhetali.github.io/agentsroi/" target="_blank" rel="noopener" class="px-3.5 py-1.5 rounded-lg bg-[#f59e0b] text-[#0f172a] font-sans font-bold">Buka Web Lab AgentSROI →</a>
             </div>
           </div>`
       },
@@ -1119,7 +1148,7 @@
       }
     ];
 
-    const MAIN_COUNT = 18;
+    const MAIN_COUNT = 19;
     let current = 0;
     let notesOpen = false;
 
@@ -1135,7 +1164,7 @@
           backupOpts.push(`<option value="${idx}">[Backup] ${cleanTitle}</option>`);
         }
       });
-      sel.innerHTML = `<optgroup label="Slide Utama (1–18)">${mainOpts.join("")}</optgroup><optgroup label="Slide Backup Teknis (B1–B9)">${backupOpts.join("")}</optgroup>`;
+      sel.innerHTML = `<optgroup label="Slide Utama (1–19)">${mainOpts.join("")}</optgroup><optgroup label="Slide Backup Teknis (B1–B9)">${backupOpts.join("")}</optgroup>`;
     }
 
     function jumpToSlide(idx) {
