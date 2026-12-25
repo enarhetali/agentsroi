@@ -266,7 +266,7 @@
       font-weight: 700;
     }
 
-    input[type="number"], select {
+    input[type="number"], input[type="text"], select {
       width: 100%;
       max-width: 100%;
       min-height: 44px;
@@ -277,6 +277,10 @@
       color: var(--text-main);
       font-family: var(--font-mono);
       font-size: 0.9rem;
+    }
+
+    input[type="text"] {
+      font-family: var(--font-sans);
     }
 
     select {
@@ -547,6 +551,11 @@
         </div>
 
         <div class="field" style="margin-bottom:0.9rem;">
+          <label for="inp-project-name" id="lbl-project-name">Project / Study Name</label>
+          <input id="inp-project-name" type="text" placeholder="e.g. Campus Peer Counseling Pilot" />
+        </div>
+
+        <div class="field" style="margin-bottom:0.9rem;">
           <label for="inp-pillar" id="lbl-pillar">Psychology Pillar (Auto-Defaults from Literature)</label>
           <select id="inp-pillar">
             <option value="custom">Custom / Preset Values</option>
@@ -792,6 +801,24 @@
   <script>
     const PRESETS = [
       {
+        id: "custom_project",
+        meta: "Any Project | Blank / Custom",
+        title_en: "+ New Custom Project",
+        title_id: "+ Proyek Kustom Baru",
+        projectName_en: "My SROI Project",
+        projectName_id: "Proyek SROI Saya",
+        currency: "IDR",
+        retentionMode: "multiplicative",
+        discountYear1: true,
+        inputs: 50000000,
+        gross: 0,
+        negative: 0,
+        dw: 20, att: 25, disp: 0, drop: 25, horizon: 3, rate: 6.1,
+        tier2: false, ev: 50, rd: 50, ad: 50,
+        source_en: "Custom project mode: enter your own project inputs, gross outcome value, or upload a pre/post CSV below.",
+        source_id: "Mode proyek kustom: masukkan total input, nilai outcome kotor Anda sendiri, atau unggah CSV pre/post di bawah."
+      },
+      {
         id: "soel_2026",
         meta: "Tier 1 | IDR | Papua Barat",
         title_en: "SOEL 2026 (UI Tim 11)",
@@ -925,7 +952,9 @@
       en: {
         title: "AgentSROI: Psychology & Social Humanities Lab",
         subtitle: "Deterministic counterfactual SROI calculator, Tier-1/Tier-2 evaluator, and Indonesian official proxy sandbox.",
-        presetHeading: "Worked Cases & Workshop Mini-Lab Tracks",
+        projectNameLbl: "Project / Study Name",
+        projectNamePh: "e.g. Campus Peer Counseling Pilot",
+        presetHeading: "Start Blank or Load a Worked Case",
         controlsHeading: "Model Parameters & Counterfactuals",
         resultsHeading: "Valuation & Sensitivity Results",
         tier1: "Tier 1: Multi-Year SROI",
@@ -1000,7 +1029,9 @@
       id: {
         title: "AgentSROI: Lab SROI Psikologi & Sosial-Humaniora",
         subtitle: "Kalkulator SROI kontrafaktual deterministik, evaluator Tier 1/Tier 2, dan simulasi proksi resmi Indonesia.",
-        presetHeading: "Studi Kasus Terverifikasi & Jalur Mini-Lab Workshop",
+        projectNameLbl: "Nama Proyek / Riset",
+        projectNamePh: "mis. Pilot Konseling Sebaya Kampus",
+        presetHeading: "Mulai Proyek Baru atau Muat Studi Kasus",
         controlsHeading: "Parameter Model & Diskon Kontrafaktual",
         resultsHeading: "Hasil Valuasi & Analisis Sensitivitas",
         tier1: "Tier 1: SROI Multi-Tahun",
@@ -1264,6 +1295,7 @@
 
     function readParams() {
       return {
+        projectName: el("inp-project-name").value.trim() || "Untitled SROI Project",
         currency: el("inp-currency").value,
         retentionMode: el("inp-retention").value,
         inputs: Math.max(1, parseFloat(el("inp-inputs").value) || 1),
@@ -1382,6 +1414,9 @@
     function applyPreset(presetId) {
       const pr = PRESETS.find((x) => x.id === presetId) || PRESETS[0];
       state.presetId = pr.id;
+      el("inp-project-name").value = pr.id === "custom_project"
+        ? (state.lang === "id" ? pr.projectName_id : pr.projectName_en)
+        : (state.lang === "id" ? pr.title_id : pr.title_en);
       el("inp-currency").value = pr.currency;
       el("inp-retention").value = pr.retentionMode;
       el("inp-inputs").value = pr.inputs;
@@ -1430,6 +1465,8 @@
       el("ui-title").textContent = t.title;
       el("ui-subtitle").textContent = t.subtitle;
       el("btn-lang").textContent = `ID / EN: ${state.lang.toUpperCase()}`;
+      el("lbl-project-name").textContent = t.projectNameLbl;
+      el("inp-project-name").placeholder = t.projectNamePh;
       el("preset-heading").textContent = t.presetHeading;
       el("controls-heading").textContent = t.controlsHeading;
       el("results-heading").textContent = t.resultsHeading;
@@ -1527,7 +1564,7 @@
     });
 
     [
-      "inp-retention", "inp-inputs", "inp-gross", "inp-negative",
+      "inp-project-name", "inp-retention", "inp-inputs", "inp-gross", "inp-negative",
       "inp-horizon", "inp-dw", "inp-att", "inp-disp", "inp-drop",
       "inp-rate", "inp-dy1", "inp-neg-checked", "inp-nominal", "inp-ev", "inp-rd", "inp-ad"
     ].forEach((id) => {
@@ -1609,7 +1646,7 @@
     });
 
     renderLanguage();
-    applyPreset("soel_2026");
+    applyPreset("custom_project");
   </script>
 </body>
 </html>
