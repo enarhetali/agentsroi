@@ -20,6 +20,7 @@ from sroi_calc import (
     get_pillar_defaults,
     ipcq_presenteeism_cost,
     likert_slope_rescale,
+    recommend_design,
     run_sensitivity_scenarios,
     swemwbs_lookup_gbp,
     tier2_maturity_score,
@@ -244,6 +245,13 @@ class TestWorkedCases(unittest.TestCase):
         self.assertIn("BPS Sakernas", en_md)
         self.assertIn("Matriks Proposal Siap-SROI", id_md)
         self.assertIn("Permenkes 3/2023", id_md)
+
+    def test_recommend_design_helper(self):
+        rec = recommend_design("workplace_productivity", "pre_post_only", "heavy_co_support", "IDR", 3)
+        self.assertIn("BPS Sakernas", rec["recommended_proxy_source"])
+        self.assertEqual(rec["deadweight"], 0.27)
+        self.assertEqual(rec["attribution"], 0.45)
+        self.assertAlmostEqual(rec["discount_rate"], 0.061)
 
 
 if __name__ == "__main__":

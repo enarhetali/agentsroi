@@ -540,6 +540,54 @@
       <div id="preset-grid" class="preset-grid"></div>
     </section>
 
+    <section class="csv-section panel" aria-labelledby="wiz-heading">
+      <h2 id="wiz-heading">Proxy &amp; Discount Decision Assistant (For Any Study)</h2>
+      <p id="wiz-desc" style="margin:0 0 1rem; font-size:0.875rem; color:var(--text-muted);">
+        Not sure which financial proxy, Deadweight, Attribution, or discount rate fits your research? Answer four quick questions about your study design to get a literature-backed starting point.
+      </p>
+      <div class="csv-controls">
+        <div class="field">
+          <label for="wiz-outcome" id="lbl-wiz-outcome">1. Primary Outcome Type</label>
+          <select id="wiz-outcome">
+            <option value="clinical_symptom">Clinical symptom relief (PHQ-9, GAD-7, trauma)</option>
+            <option value="wellbeing_ls">Subjective wellbeing / Life Satisfaction (0-10, SWEMWBS)</option>
+            <option value="workplace_productivity">Workplace burnout / productivity (MBI, iPCQ)</option>
+            <option value="social_community">Social cohesion, loneliness, or community skills</option>
+            <option value="basic_pilot">Basic science / psychometrics / Year-1 pilot (Tier 2)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="wiz-design" id="lbl-wiz-design">2. Study Design &amp; Control</label>
+          <select id="wiz-design">
+            <option value="rct_waitlist">RCT or Waitlist Control Group</option>
+            <option value="pre_post_only">Single-group Pre-Post (no control)</option>
+            <option value="anchored_likert">Attribution-anchored Likert ("as a result of program")</option>
+            <option value="dormant_baseline">Previously dormant community / service baseline</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="wiz-co" id="lbl-wiz-co">3. External Support / Co-Interventions</label>
+          <select id="wiz-co">
+            <option value="standalone">Mostly standalone program (15% ATT)</option>
+            <option value="moderate" selected>Moderate family / peer / campus support (25% ATT)</option>
+            <option value="heavy_co_support">Concurrent medication, therapy, or partner funding (45% ATT)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="wiz-horizon" id="lbl-wiz-horizon">4. Time Horizon</label>
+          <select id="wiz-horizon">
+            <option value="1">1 Year (no multi-year discounting)</option>
+            <option value="3" selected>3 Years (standard grant / Abdimas)</option>
+            <option value="5">5 Years (long-term digital / longitudinal)</option>
+          </select>
+        </div>
+      </div>
+      <div id="wiz-result" class="csv-status" style="margin-top:0.9rem;" aria-live="polite"></div>
+      <div class="csv-actions">
+        <button id="btn-wiz-apply" type="button" class="btn btn-primary">Apply Recommendation to Calculator</button>
+      </div>
+    </section>
+
     <main class="workspace-grid">
       <!-- Left: Controls -->
       <section class="panel" aria-labelledby="controls-heading">
@@ -993,6 +1041,13 @@
         csvApplyBtn: "Apply Cohort to SROI Model",
         csvEmpty: "No CSV uploaded yet. Upload a pre/post file or load the illustrative PHQ-9 cohort to test waitlist Deadweight calculation.",
         pillarLbl: "Psychology Pillar (Auto-Defaults from Literature)",
+        wizHeading: "Proxy & Discount Decision Assistant (For Any Study)",
+        wizDesc: "Not sure which financial proxy, Deadweight, Attribution, or discount rate fits your research? Answer four quick questions about your study design to get a literature-backed starting point.",
+        wizOutcome: "1. Primary Outcome Type",
+        wizDesign: "2. Study Design & Control",
+        wizCo: "3. External Support / Co-Interventions",
+        wizHorizon: "4. Time Horizon",
+        wizApply: "Apply Recommendation to Calculator",
         t2Heading: "Tier 2: Outcome Maturity Score (0-100)",
         ev: "Evidence Strength",
         rd: "Implementation Readiness",
@@ -1070,6 +1125,13 @@
         csvApplyBtn: "Terapkan Kohort ke Model SROI",
         csvEmpty: "Belum ada CSV diunggah. Unggah berkas pre/post atau muat contoh kohort PHQ-9 ilustratif untuk menguji perhitungan Deadweight kontrol.",
         pillarLbl: "Pilar Psikologi (Default Empiris Literatur)",
+        wizHeading: "Asisten Penentuan Proksi & Diskonto (Untuk Riset Apa Saja)",
+        wizDesc: "Bingung menentukan proksi finansial, Deadweight, Attribution, atau tingkat diskonto untuk riset Anda? Jawab empat pertanyaan singkat tentang desain studi Anda untuk mendapat rekomendasi berbasis literatur.",
+        wizOutcome: "1. Jenis Outcome Utama",
+        wizDesign: "2. Desain Studi & Kelompok Kontrol",
+        wizCo: "3. Dukungan Eksternal / Program Lain",
+        wizHorizon: "4. Horison Waktu",
+        wizApply: "Terapkan Rekomendasi ke Kalkulator",
         t2Heading: "Tier 2: Skor Kematangan Outcome (0-100)",
         ev: "Kekuatan Bukti",
         rd: "Kesiapan Implementasi",
@@ -1254,6 +1316,57 @@
         ? `<strong>${cohort.scale}</strong>: N intervensi = <strong>${cohort.nTreat}</strong>, membaik = <strong>${cohort.nImproved}</strong>, rata-rata perubahan = <strong>${cohort.meanGain.toFixed(2)}</strong>, estimasi Deadweight = <strong>${dwText}</strong>, estimasi nilai kotor = <strong>${formatMoney(cohort.grossVal, cur)}</strong>.`
         : `<strong>${cohort.scale}</strong>: Treatment N = <strong>${cohort.nTreat}</strong>, improved = <strong>${cohort.nImproved}</strong>, mean gain = <strong>${cohort.meanGain.toFixed(2)}</strong>, control Deadweight = <strong>${dwText}</strong>, estimated gross value = <strong>${formatMoney(cohort.grossVal, cur)}</strong>.`;
       applyBtn.disabled = false;
+    }
+
+    function getWizardRecommendation() {
+      const outcome = el("wiz-outcome").value;
+      const design = el("wiz-design").value;
+      const co = el("wiz-co").value;
+      const horizon = parseInt(el("wiz-horizon").value, 10) || 3;
+      const cur = el("inp-currency").value;
+
+      const proxies = {
+        clinical_symptom: {
+          en: cur === "IDR" ? "Permenkes No. 3/2023 (INA-CBGs F00-F99) or RSUD Psychology Polyclinic tariff" : "Avoided private/NHS therapy sessions or HACT SVB mental health threshold",
+          id: cur === "IDR" ? "Permenkes No. 3/2023 (INA-CBGs F00-F99) atau tarif konseling Poliklinik Psikologi RSUD" : "Penghematan biaya sesi terapi atau ambang HACT SVB"
+        },
+        wellbeing_ls: {
+          en: cur === "IDR" ? "BPS SPTK / IFLS 0-10 Life Satisfaction via PPP-WELLBY (~Rp 18.0M/WELLBY)" : "HM Treasury WELLBY (£13,000 central) or SWEMWBS 12-band lookup",
+          id: cur === "IDR" ? "BPS SPTK / IFLS Kepuasan Hidup 0-10 via PPP-WELLBY (~Rp 18,0 Jt/WELLBY)" : "HM Treasury WELLBY (£13.000) atau pita lookup SWEMWBS"
+        },
+        workplace_productivity: {
+          en: cur === "IDR" ? "BPS Sakernas net wage (~Rp 3.04M/mo) * recovered iPCQ productive hours" : "iPCQ absenteeism + presenteeism hours * gross hourly wage",
+          id: cur === "IDR" ? "Upah bersih BPS Sakernas (~Rp 3,04 Jt/bln) * jam kerja produktif iPCQ yang pulih" : "Jam absen & presenteisme iPCQ * upah per jam"
+        },
+        social_community: {
+          en: "Equivalent annual community/recreational group fee, training cost, or avoided transport",
+          id: "Biaya setara keanggotaan komunitas/rekreasi tahunan, biaya pelatihan lokal, atau ongkos transport yang dihemat"
+        },
+        basic_pilot: {
+          en: "Tier-2 Outcome Maturity Score (0-100) + 3-Yr Forecast SROI (do not force Year-1 Rupiah proxies)",
+          id: "Skor Kematangan Outcome Tier 2 (0-100) + Forecast SROI 3 Tahun (hindari pemaksaan proksi Tahun 1)"
+        }
+      };
+
+      const dwMap = { rct_waitlist: 20, pre_post_only: 27, anchored_likert: 0, dormant_baseline: 15 };
+      const attMap = { standalone: 15, moderate: 25, heavy_co_support: 45 };
+      const dw = dwMap[design] ?? 20;
+      const att = attMap[co] ?? 25;
+      const drop = horizon <= 1 ? 0 : (outcome === "social_community" ? 20 : 25);
+      const rateDefaults = { IDR: 6.1, GBP: 3.5, AUD: 5.0, USD: 3.5 };
+      const r = horizon <= 1 ? 0.0 : (rateDefaults[cur] ?? 3.5);
+      const isTier2 = outcome === "basic_pilot";
+
+      return { outcome, dw, att, drop, horizon, r, isTier2, proxyText: proxies[outcome][state.lang] || proxies[outcome].en };
+    }
+
+    function renderWizard() {
+      const rec = getWizardRecommendation();
+      const box = el("wiz-result");
+      if (!box) return;
+      box.innerHTML = state.lang === "id"
+        ? `<strong>Rekomendasi Proksi:</strong> ${rec.proxyText}<br/><strong>Parameter Disarankan:</strong> DW = <strong>${rec.dw}%</strong>, ATT = <strong>${rec.att}%</strong>, Drop-off = <strong>${rec.drop}%/thn</strong>, Diskonto <em>r</em> = <strong>${rec.r}%</strong>${rec.isTier2 ? " (Mode Tier 2 aktif)" : ""}.`
+        : `<strong>Recommended Proxy:</strong> ${rec.proxyText}<br/><strong>Suggested Parameters:</strong> DW = <strong>${rec.dw}%</strong>, ATT = <strong>${rec.att}%</strong>, Drop-off = <strong>${rec.drop}%/yr</strong>, Discount <em>r</em> = <strong>${rec.r}%</strong>${rec.isTier2 ? " (Tier 2 mode)" : ""}.`;
     }
 
     const el = (id) => document.getElementById(id);
@@ -1498,7 +1611,15 @@
       el("btn-csv-demo").textContent = t.csvDemoBtn;
       el("btn-csv-sample").textContent = t.csvSampleBtn;
       el("btn-csv-apply").textContent = t.csvApplyBtn;
+      el("wiz-heading").textContent = t.wizHeading;
+      el("wiz-desc").textContent = t.wizDesc;
+      el("lbl-wiz-outcome").textContent = t.wizOutcome;
+      el("lbl-wiz-design").textContent = t.wizDesign;
+      el("lbl-wiz-co").textContent = t.wizCo;
+      el("lbl-wiz-horizon").textContent = t.wizHorizon;
+      el("btn-wiz-apply").textContent = t.wizApply;
       renderCsvStatus(state.lastCohort, null);
+      renderWizard();
       el("t2-heading").textContent = t.t2Heading;
       el("lbl-ev").textContent = t.ev;
       el("lbl-rd").textContent = t.rd;
@@ -1527,7 +1648,22 @@
 
     el("btn-lang").addEventListener("click", () => {
       state.lang = state.lang === "en" ? "id" : "en";
-      renderLanguage();
+      ["wiz-outcome", "wiz-design", "wiz-co", "wiz-horizon"].forEach((id) => {
+      el(id).addEventListener("change", renderWizard);
+    });
+
+    el("btn-wiz-apply").addEventListener("click", () => {
+      const rec = getWizardRecommendation();
+      el("inp-dw").value = rec.dw;
+      el("inp-att").value = rec.att;
+      el("inp-drop").value = rec.drop;
+      el("inp-horizon").value = rec.horizon;
+      el("inp-rate").value = rec.r;
+      setTier2(rec.isTier2);
+      updateCalculation();
+    });
+
+    renderLanguage();
     });
 
     el("btn-theme").addEventListener("click", () => {
@@ -1643,6 +1779,21 @@
       a.click();
       a.remove();
       URL.revokeObjectURL(url);
+    });
+
+    ["wiz-outcome", "wiz-design", "wiz-co", "wiz-horizon"].forEach((id) => {
+      el(id).addEventListener("change", renderWizard);
+    });
+
+    el("btn-wiz-apply").addEventListener("click", () => {
+      const rec = getWizardRecommendation();
+      el("inp-dw").value = rec.dw;
+      el("inp-att").value = rec.att;
+      el("inp-drop").value = rec.drop;
+      el("inp-horizon").value = rec.horizon;
+      el("inp-rate").value = rec.r;
+      setTier2(rec.isTier2);
+      updateCalculation();
     });
 
     renderLanguage();

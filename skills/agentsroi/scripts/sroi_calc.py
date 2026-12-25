@@ -585,6 +585,77 @@ def generate_grant_matrix(pillar: str = "clinical", lang: str = "en") -> str:
     ])
 
 
+def recommend_design(
+    outcome_type: str,
+    study_design: str,
+    co_interventions: str = "moderate",
+    currency: str = "IDR",
+    horizon_years: int = 3,
+) -> Dict[str, Any]:
+    """Recommend financial proxy source, DW, ATT, drop-off, and discount rate for any study."""
+    proxy_map = {
+        "clinical_symptom": {
+            "proxy_family": "Healthcare Cost Savings / Market Equivalent",
+            "idr_source": "Permenkes No. 3/2023 (JKN INA-CBGs F00-F99) or RSUD Psychology Polyclinic tariff",
+            "intl_source": "NHS/CSRI avoided therapy sessions or HACT SVB mental health threshold",
+        },
+        "wellbeing_ls": {
+            "proxy_family": "Wellbeing Valuation (WELLBY / SWEMWBS)",
+            "idr_source": "BPS SPTK / IFLS 0-10 Life Satisfaction calibrated via PPP-WELLBY (~Rp 18.0M/WELLBY)",
+            "intl_source": "HM Treasury WELLBY (£13,000 central [£10k-£16k]) or SWEMWBS 12-band lookup",
+        },
+        "workplace_productivity": {
+            "proxy_family": "Productivity & Presenteeism (iPCQ)",
+            "idr_source": "BPS Sakernas net monthly wage (~Rp 3.04M/mo) * recovered productive days/hours",
+            "intl_source": "iPCQ absenteeism + presenteeism hours * gross hourly wage",
+        },
+        "social_community": {
+            "proxy_family": "Market Replacement / Participatory Local Proxy",
+            "idr_source": "Equivalent annual community/recreational group fee, local training cost, or avoided transport",
+            "intl_source": "Concrete service equivalent (e.g. Singing for the Brain / day care; Bosco 2019)",
+        },
+        "basic_pilot": {
+            "proxy_family": "Tier-2 Outcome Maturity (0-100) + Forecast SROI",
+            "idr_source": "Do not force Year-1 Rupiah proxies; score Evidence/Readiness/Adoption (0-100) + 3-Yr Forecast",
+            "intl_source": "Tier-2 Outcome Maturity Score + 3-Yr Forecast once validated tool is adopted",
+        },
+    }
+    dw_map = {
+        "rct_waitlist": (0.20, "Compute directly from control/waitlist recovery rate divided by treatment recovery rate."),
+        "pre_post_only": (0.27, "Use published spontaneous remission benchmark (e.g. 27% mental health) or endline DW survey item."),
+        "anchored_likert": (0.00, "0% DW when item explicitly asks 'as a result of this program' (Engel et al., 2026)."),
+        "dormant_baseline": (0.15, "Low baseline recovery (15%) when target group/market was previously dormant."),
+    }
+    att_map = {
+        "standalone": (0.15, "15% ATT when intervention operates largely independently."),
+        "moderate": (0.25, "25% ATT when family support, peers, or campus/village programs also contribute."),
+        "heavy_co_support": (0.45, "45% ATT when participants concurrently receive medication, therapy, or partner funding."),
+    }
+
+    p_info = proxy_map.get(outcome_type, proxy_map["clinical_symptom"])
+    dw_val, dw_note = dw_map.get(study_design, dw_map["pre_post_only"])
+    att_val, att_note = att_map.get(co_interventions, att_map["moderate"])
+    r_val = 0.0 if horizon_years <= 1 else default_discount_rate(currency)
+    drop_val = 0.0 if horizon_years <= 1 else (0.20 if outcome_type == "social_community" else 0.25)
+
+    return {
+        "outcome_type": outcome_type,
+        "proxy_family": p_info["proxy_family"],
+        "recommended_proxy_source": p_info["idr_source"] if currency.upper() == "IDR" else p_info["intl_source"],
+        "deadweight": dw_val,
+        "deadweight_rationale": dw_note,
+        "attribution": att_val,
+        "attribution_rationale": att_note,
+        "drop_off": drop_val,
+        "discount_rate": r_val,
+        "discount_rationale": (
+            "0% for <=1 year horizon"
+            if horizon_years <= 1
+            else f"{r_val*100:.1f}% currency-aware real SRTP ({currency.upper()})"
+        ),
+    }
+
+
 def model_from_dict(data: Dict[str, Any]) -> SROIModel:
     outcomes = [OutcomeItem(**o) for o in data.get("outcomes", [])]
     return SROIModel(
