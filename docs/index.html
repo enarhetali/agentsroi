@@ -1648,22 +1648,7 @@
 
     el("btn-lang").addEventListener("click", () => {
       state.lang = state.lang === "en" ? "id" : "en";
-      ["wiz-outcome", "wiz-design", "wiz-co", "wiz-horizon"].forEach((id) => {
-      el(id).addEventListener("change", renderWizard);
-    });
-
-    el("btn-wiz-apply").addEventListener("click", () => {
-      const rec = getWizardRecommendation();
-      el("inp-dw").value = rec.dw;
-      el("inp-att").value = rec.att;
-      el("inp-drop").value = rec.drop;
-      el("inp-horizon").value = rec.horizon;
-      el("inp-rate").value = rec.r;
-      setTier2(rec.isTier2);
-      updateCalculation();
-    });
-
-    renderLanguage();
+      renderLanguage();
     });
 
     el("btn-theme").addEventListener("click", () => {
