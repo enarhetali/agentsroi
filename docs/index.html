@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgentSROI: Psychology &amp; Social Humanities SROI Lab</title>
+  <style>
+    :root {
+      --bg-page: #0f172a;
+      --bg-surface: #1e293b;
+      --bg-elevated: #0f172a;
+      --bg-brand: #1e2761;
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --text-subtle: #94a3b8;
+      --border-subtle: #334155;
+      --accent-teal: #0f766e;
+      --accent-teal-hover: #115e59;
+      --accent-blue: #3b82f6;
+      --accent-amber: #f59e0b;
+      --badge-bg: #1e2761;
+      --badge-text: #cadcfc;
+      --focus-ring: #60a5fa;
+      --danger: #f87171;
+      --success: #34d399;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    html[data-theme="light"] {
+      --bg-page: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-elevated: #f1f5f9;
+      --bg-brand: #1e2761;
+      --text-main: #0f172a;
+      --text-muted: #334155;
+      --text-subtle: #475569;
+      --border-subtle: #cbd5e1;
+      --accent-teal: #0f766e;
+      --accent-teal-hover: #0d5c56;
+      --accent-blue: #2563eb;
+      --accent-amber: #b45309;
+      --badge-bg: #e0e7ff;
+      --badge-text: #1e2761;
+      --focus-ring: #1d4ed8;
+      --danger: #b91c1c;
+      --success: #047857;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a[href], button, summary, select, input[type="range"], input[type="checkbox"], label[for] {
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 1.25rem 1rem 3rem;
+    }
+
+    header.topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .brand-block h1 {
+      margin: 0;
+      font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-block p {
+      margin: 0.25rem 0 0;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0.5rem 0.95rem;
+      border-radius: 0.5rem;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--accent-blue);
+    }
+
+    .btn-primary {
+      background: var(--accent-teal);
+      border-color: var(--accent-teal);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-teal-hover);
+      border-color: var(--accent-teal-hover);
+    }
+
+    .btn[aria-pressed="true"] {
+      background: var(--bg-brand);
+      border-color: var(--accent-blue);
+      color: #ffffff;
+    }
+
+    .preset-section {
+      margin-top: 1.5rem;
+    }
+
+    .section-label {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-subtle);
+      margin: 0 0 0.65rem;
+    }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.6rem;
+    }
+
+    .preset-btn {
+      text-align: left;
+      padding: 0.75rem 0.9rem;
+      min-height: 44px;
+      border-radius: 0.5rem;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--accent-blue);
+    }
+
+    .preset-btn.active {
+      background: var(--bg-brand);
+      border-color: var(--accent-blue);
+      color: #ffffff;
+    }
+
+    .preset-btn .preset-meta {
+      font-size: 0.75rem;
+      font-family: var(--font-mono);
+      color: var(--text-subtle);
+    }
+
+    .preset-btn.active .preset-meta {
+      color: #cadcfc;
+    }
+
+    .preset-btn .preset-title {
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    @media (min-width: 960px) {
+      .workspace-grid {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        align-items: start;
+      }
+    }
+
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 0.75rem;
+      padding: 1.15rem;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .field {
+      min-width: 0;
+    }
+
+    .panel h2 {
+      margin: 0 0 1rem;
+      font-size: 1.125rem;
+      font-weight: 700;
+    }
+
+    .mode-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+    }
+
+    @media (min-width: 560px) {
+      .form-grid.two-col {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .field label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .field .val-readout {
+      font-family: var(--font-mono);
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    input[type="number"], select {
+      width: 100%;
+      max-width: 100%;
+      min-height: 44px;
+      padding: 0.5rem 0.75rem;
+      border-radius: 0.5rem;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+    }
+
+    select {
+      text-overflow: ellipsis;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 28px;
+      accent-color: var(--accent-teal);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      min-height: 44px;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .checkbox-row input {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--accent-teal);
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .kpi-box {
+      padding: 0.85rem 1rem;
+      border-radius: 0.6rem;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .kpi-box.primary {
+      background: var(--bg-brand);
+      border-color: var(--accent-blue);
+      color: #ffffff;
+    }
+
+    .kpi-box .kpi-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-subtle);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .kpi-box.primary .kpi-label {
+      color: #cadcfc;
+    }
+
+    .kpi-box .kpi-val {
+      font-family: var(--font-mono);
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-top: 0.25rem;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 1rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+
+    th, td {
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border-subtle);
+      text-align: left;
+    }
+
+    th {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-subtle);
+    }
+
+    td.num, th.num {
+      text-align: right;
+      font-family: var(--font-mono);
+    }
+
+    .chart-box {
+      margin-top: 1.25rem;
+      padding: 1rem;
+      border-radius: 0.6rem;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .chart-title {
+      font-size: 0.875rem;
+      font-weight: 700;
+      margin: 0 0 0.75rem;
+    }
+
+    .tier2-box {
+      margin-top: 1rem;
+      padding: 1rem;
+      border-radius: 0.6rem;
+      border: 1px solid var(--accent-amber);
+      background: var(--bg-elevated);
+    }
+
+    .audit-box {
+      margin-top: 1.25rem;
+      padding: 0.9rem 1rem;
+      border-radius: 0.6rem;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+    }
+
+    .audit-box h3 {
+      margin: 0 0 0.5rem;
+      font-size: 0.875rem;
+      font-weight: 700;
+    }
+
+    .audit-list {
+      margin: 0;
+      padding-left: 1.15rem;
+      display: grid;
+      gap: 0.45rem;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .audit-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.1rem 0.4rem;
+      border-radius: 0.25rem;
+      margin-right: 0.35rem;
+    }
+
+    .audit-tag.warn {
+      background: var(--accent-amber);
+      color: #0f172a;
+    }
+
+    .audit-tag.ok {
+      background: var(--accent-teal);
+      color: #ffffff;
+    }
+
+    .csv-section {
+      margin-top: 1.5rem;
+    }
+
+    .csv-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 0.75rem;
+      align-items: end;
+    }
+
+    .csv-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.9rem;
+    }
+
+    .csv-status {
+      margin-top: 0.9rem;
+      padding: 0.85rem 1rem;
+      border-radius: 0.6rem;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .csv-status.error {
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    input[type="file"] {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.45rem 0.6rem;
+      border-radius: 0.5rem;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      font-size: 0.84rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .reference-section {
+      margin-top: 1.5rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 820px) {
+      .reference-section {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+    }
+
+    .source-note {
+      margin-top: 1rem;
+      font-size: 0.8125rem;
+      color: var(--text-subtle);
+    }
+
+    footer {
+      margin-top: 2.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.8125rem;
+      color: var(--text-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand-block">
+        <h1 id="ui-title">AgentSROI: Psychology &amp; Social Humanities Lab</h1>
+        <p id="ui-subtitle">Deterministic counterfactual SROI calculator, Tier-1/Tier-2 evaluator, and Indonesian official proxy sandbox.</p>
+      </div>
+      <div class="topbar-actions">
+        <button id="btn-lang" type="button" class="btn" aria-label="Switch language">ID / EN: EN</button>
+        <button id="btn-theme" type="button" class="btn" aria-label="Toggle light or dark theme">Theme: Dark</button>
+        <button id="btn-export" type="button" class="btn btn-primary">Export JSON</button>
+      </div>
+    </header>
+
+    <section class="preset-section" aria-labelledby="preset-heading">
+      <h2 id="preset-heading" class="section-label">Worked Cases &amp; Workshop Mini-Lab Tracks</h2>
+      <div id="preset-grid" class="preset-grid"></div>
+    </section>
+
+    <main class="workspace-grid">
+      <!-- Left: Controls -->
+      <section class="panel" aria-labelledby="controls-heading">
+        <h2 id="controls-heading">Model Parameters &amp; Counterfactuals</h2>
+
+        <div class="mode-row" role="group" aria-label="Evaluation Tier">
+          <button id="btn-tier1" type="button" class="btn" aria-pressed="true">Tier 1: Multi-Year SROI</button>
+          <button id="btn-tier2" type="button" class="btn" aria-pressed="false">Tier 2: Maturity + Forecast</button>
+        </div>
+
+        <div class="field" style="margin-bottom:0.9rem;">
+          <label for="inp-pillar" id="lbl-pillar">Psychology Pillar (Auto-Defaults from Literature)</label>
+          <select id="inp-pillar">
+            <option value="custom">Custom / Preset Values</option>
+            <option value="clinical">Clinical (PHQ-9, GAD-7, SWEMWBS: DW 27%, ATT 25%, DISP 5%)</option>
+            <option value="io">I/O Psychology (MBI, iPCQ: DW 15%, ATT 25%, DISP 5%)</option>
+            <option value="educational">Educational / Dev (School Climate: DW 15%, ATT 20%, DISP 1%)</option>
+            <option value="community">Community / Social (UCLA/DJGLS: DW 20%, ATT 25%, DISP 0%)</option>
+          </select>
+        </div>
+
+        <div class="form-grid two-col">
+          <div class="field">
+            <label for="inp-currency" id="lbl-currency">Currency &amp; Default Rate</label>
+            <select id="inp-currency">
+              <option value="IDR">IDR (6.1% SRTP)</option>
+              <option value="GBP">GBP (3.5% Green Book)</option>
+              <option value="AUD">AUD (5.0% PBAC)</option>
+              <option value="USD">USD (3.5% Standard)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="inp-retention" id="lbl-retention">Counterfactual Mode</label>
+            <select id="inp-retention">
+              <option value="multiplicative">SVI Multiplicative</option>
+              <option value="additive">Audit Additive (e.g. BrainTrack)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid two-col" style="margin-top:0.9rem;">
+          <div class="field">
+            <label for="inp-inputs" id="lbl-inputs">Total Inputs (Cash + In-Kind)</label>
+            <input id="inp-inputs" type="number" min="1" step="any" />
+          </div>
+          <div class="field">
+            <label for="inp-gross" id="lbl-gross">Gross Year-1 Outcome Value</label>
+            <input id="inp-gross" type="number" min="0" step="any" />
+          </div>
+        </div>
+
+        <div class="form-grid two-col" style="margin-top:0.9rem;">
+          <div class="field">
+            <label for="inp-negative" id="lbl-negative">Negative Outcome (Gross)</label>
+            <input id="inp-negative" type="number" min="0" step="any" />
+          </div>
+          <div class="field">
+            <label for="inp-horizon"><span id="lbl-horizon">Horizon (Years)</span> <span id="val-horizon" class="val-readout">3 yr</span></label>
+            <input id="inp-horizon" type="range" min="1" max="5" step="1" value="3" />
+          </div>
+        </div>
+
+        <div class="form-grid" style="margin-top:0.9rem;">
+          <div class="field">
+            <label for="inp-dw"><span id="lbl-dw">Deadweight (DW)</span> <span id="val-dw" class="val-readout">15%</span></label>
+            <input id="inp-dw" type="range" min="0" max="80" step="1" value="15" />
+          </div>
+          <div class="field">
+            <label for="inp-att"><span id="lbl-att">Attribution (ATT)</span> <span id="val-att" class="val-readout">25%</span></label>
+            <input id="inp-att" type="range" min="0" max="80" step="1" value="25" />
+          </div>
+          <div class="field">
+            <label for="inp-disp"><span id="lbl-disp">Displacement (DISP)</span> <span id="val-disp" class="val-readout">0%</span></label>
+            <input id="inp-disp" type="range" min="0" max="50" step="1" value="0" />
+          </div>
+          <div class="field">
+            <label for="inp-drop"><span id="lbl-drop">Annual Drop-off</span> <span id="val-drop" class="val-readout">25%</span></label>
+            <input id="inp-drop" type="range" min="0" max="70" step="1" value="25" />
+          </div>
+          <div class="field">
+            <label for="inp-rate"><span id="lbl-rate">Discount Rate (r)</span> <span id="val-rate" class="val-readout">6.1%</span></label>
+            <input id="inp-rate" type="range" min="0" max="12" step="0.1" value="6.1" />
+          </div>
+        </div>
+
+        <label class="checkbox-row" for="inp-dy1">
+          <input id="inp-dy1" type="checkbox" checked />
+          <span id="lbl-dy1">Discount Year 1 at t=1 (Green Book / SOEL standard)</span>
+        </label>
+
+        <label class="checkbox-row" for="inp-neg-checked">
+          <input id="inp-neg-checked" type="checkbox" />
+          <span id="lbl-neg-checked">Confirmed participants were screened for negative outcomes</span>
+        </label>
+
+        <label class="checkbox-row" for="inp-nominal">
+          <input id="inp-nominal" type="checkbox" />
+          <span id="lbl-nominal">Cash flows include CPI inflation (nominal)</span>
+        </label>
+
+        <div id="tier2-panel" class="tier2-box hidden">
+          <h3 id="t2-heading" style="margin:0 0 0.65rem; font-size:0.95rem;">Tier 2: Outcome Maturity Score (0-100)</h3>
+          <div class="form-grid">
+            <div class="field">
+              <label for="inp-ev"><span id="lbl-ev">Evidence Strength</span> <span id="val-ev" class="val-readout">60</span></label>
+              <input id="inp-ev" type="range" min="0" max="100" step="1" value="60" />
+            </div>
+            <div class="field">
+              <label for="inp-rd"><span id="lbl-rd">Implementation Readiness</span> <span id="val-rd" class="val-readout">55</span></label>
+              <input id="inp-rd" type="range" min="0" max="100" step="1" value="55" />
+            </div>
+            <div class="field">
+              <label for="inp-ad"><span id="lbl-ad">Adoption Potential</span> <span id="val-ad" class="val-readout">62</span></label>
+              <input id="inp-ad" type="range" min="0" max="100" step="1" value="62" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Results & Sensitivity -->
+      <section class="panel" aria-labelledby="results-heading">
+        <h2 id="results-heading">Valuation &amp; Sensitivity Results</h2>
+
+        <div class="kpi-strip">
+          <div class="kpi-box primary">
+            <div class="kpi-label" id="kpi-lbl-ratio">Base SROI Ratio</div>
+            <div class="kpi-val" id="kpi-ratio">1.58 : 1</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label" id="kpi-lbl-npv">Net Present Value</div>
+            <div class="kpi-val" id="kpi-npv">Rp 69.0M</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label" id="kpi-lbl-ret">Net Retention</div>
+            <div class="kpi-val" id="kpi-ret">63.8%</div>
+          </div>
+          <div class="kpi-box" id="kpi-t2-box" style="display:none;">
+            <div class="kpi-label" id="kpi-lbl-t2">Maturity Score</div>
+            <div class="kpi-val" id="kpi-t2">59 / 100</div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table aria-label="Sensitivity Analysis Table">
+            <thead>
+              <tr>
+                <th id="th-scen">Scenario</th>
+                <th class="num" id="th-pv">Present Value</th>
+                <th class="num" id="th-npv">NPV</th>
+                <th class="num" id="th-ratio">SROI Ratio</th>
+              </tr>
+            </thead>
+            <tbody id="sens-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="chart-box">
+          <div class="chart-title" id="chart-title">How does SROI hold up across Conservative, Base, and Optimistic assumptions?</div>
+          <svg id="sroi-chart" viewBox="0 0 560 190" width="100%" height="190" role="img" aria-label="Sensitivity comparison bar chart"></svg>
+        </div>
+
+        <div class="audit-box" aria-live="polite">
+          <h3 id="audit-heading">Q1 Methodological Audit Checks</h3>
+          <ul id="audit-list" class="audit-list"></ul>
+        </div>
+
+        <p id="case-source" class="source-note"></p>
+      </section>
+    </main>
+
+    <section class="csv-section panel" aria-labelledby="csv-heading">
+      <h2 id="csv-heading">Pre/Post Cohort CSV &amp; Custom Scale Analyzer</h2>
+      <p id="csv-desc" style="margin:0 0 1rem; font-size:0.875rem; color:var(--text-muted);">
+        Upload individual participant scores (columns: pre_score, post_score, optional group=treatment|control) to compute responder counts, mean gain, and waitlist-control Deadweight for built-in or custom scales.
+      </p>
+
+      <div class="csv-controls">
+        <div class="field">
+          <label for="csv-scale" id="lbl-csv-scale">Psychometric Scale / Index</label>
+          <select id="csv-scale">
+            <option value="PHQ-9">PHQ-9 (Lower better, MCID 5)</option>
+            <option value="GAD-7">GAD-7 (Lower better, MCID 4)</option>
+            <option value="WHO-5">WHO-5 (Higher better, MCID 10)</option>
+            <option value="SWEMWBS">SWEMWBS (HACT 12-band GBP)</option>
+            <option value="MBI-EE">MBI-EE Burnout (Lower better, MCID 5)</option>
+            <option value="ONS-4">ONS-4 / SPTK 0-10 (Continuous delta)</option>
+            <option value="CUSTOM">Custom Scale / Index</option>
+          </select>
+        </div>
+
+        <div class="field" id="csv-custom-dir-wrap" style="display:none;">
+          <label for="csv-custom-dir" id="lbl-csv-dir">Custom Direction</label>
+          <select id="csv-custom-dir">
+            <option value="higher_better">Higher score is better</option>
+            <option value="lower_better">Lower score is better</option>
+          </select>
+        </div>
+
+        <div class="field" id="csv-custom-mcid-wrap" style="display:none;">
+          <label for="csv-custom-mcid" id="lbl-csv-mcid">Custom MCID Threshold</label>
+          <input id="csv-custom-mcid" type="number" step="0.5" value="4" />
+        </div>
+
+        <div class="field">
+          <label for="csv-unit-proxy" id="lbl-csv-proxy">Unit Financial Proxy / Responder</label>
+          <input id="csv-unit-proxy" type="number" min="0" step="any" value="1800000" />
+        </div>
+
+        <div class="field">
+          <label for="csv-file" id="lbl-csv-file">Upload Cohort CSV</label>
+          <input id="csv-file" type="file" accept=".csv,text/csv" />
+        </div>
+      </div>
+
+      <div class="csv-actions">
+        <button id="btn-csv-demo" type="button" class="btn">Load Illustrative PHQ-9 Cohort</button>
+        <button id="btn-csv-sample" type="button" class="btn">Download Sample CSV</button>
+        <button id="btn-csv-apply" type="button" class="btn btn-primary" disabled>Apply Cohort to SROI Model</button>
+      </div>
+
+      <div id="csv-status" class="csv-status" aria-live="polite">
+        No CSV uploaded yet. Upload a pre/post file or load the illustrative PHQ-9 cohort to test waitlist Deadweight calculation.
+      </div>
+    </section>
+
+    <section class="reference-section">
+      <div class="panel">
+        <h2 id="ref-proxies-title">Indonesian Official Proxy Sources</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th id="th-need">Valuation Need</th>
+                <th id="th-src">Official Source</th>
+              </tr>
+            </thead>
+            <tbody id="proxies-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2 id="ref-survey-title">3 Endline Counterfactual Survey Items</h2>
+        <ol id="survey-list" style="margin:0; padding-left:1.2rem; display:grid; gap:0.65rem; font-size:0.9rem; color:var(--text-muted);"></ol>
+      </div>
+    </section>
+
+    <footer>
+      <span id="footer-left">Grounded in SVI Principles, HM Treasury Green Book (WELLBY), and Indonesian Official Proxies (PMK SBM, BPS Sakernas, Permenkes 3/2023, SRTP 6.1%).</span>
+      <span id="footer-right">AgentSROI Skill &amp; Deterministic Python Calculator</span>
+    </footer>
+  </div>
+
+  <script>
+    const PRESETS = [
+      {
+        id: "soel_2026",
+        meta: "Tier 1 | IDR | Papua Barat",
+        title_en: "SOEL 2026 (UI Tim 11)",
+        title_id: "SOEL 2026 (Tim 11 UI)",
+        currency: "IDR",
+        retentionMode: "multiplicative",
+        discountYear1: true,
+        inputs: 120000000,
+        gross: 142800000,
+        negative: 0,
+        dw: 15, att: 25, disp: 0, drop: 25, horizon: 3, rate: 6.1,
+        tier2: false, ev: 60, rd: 55, ad: 62,
+        source_en: "Source: Tim 11 Ekspedisi Patriot UI (2026), Subbab 4.4.7. Year 1 = 0.76:1, 3-Yr = 1.58:1 (6.0%) to 1.65:1 (3.5%).",
+        source_id: "Sumber: Laporan Akhir Tim 11 Ekspedisi Patriot UI (2026), Subbab 4.4.7. Tahun 1 = 0,76:1, 3 Tahun = 1,58:1 (6,0%) s/d 1,65:1 (3,5%)."
+      },
+      {
+        id: "nhs_svb",
+        meta: "Clinical | GBP | Friend 2026",
+        title_en: "NHS Mindfulness (HACT SVB)",
+        title_id: "Mindfulness NHS (HACT SVB)",
+        currency: "GBP",
+        retentionMode: "multiplicative",
+        discountYear1: false,
+        inputs: 18081.6,
+        gross: 436545.93,
+        negative: 0,
+        dw: 27, att: 25, disp: 5, drop: 0, horizon: 1, rate: 3.5,
+        tier2: false, ev: 85, rd: 80, ad: 75,
+        source_en: "Source: Friend et al. (2026), Behavioral Sciences, DOI 10.3390/bs16020194. Base SVB = 12.65:1; SWEMWBS = 4.27:1.",
+        source_id: "Sumber: Friend et al. (2026), Behavioral Sciences, DOI 10.3390/bs16020194. SVB Dasar = 12,65:1; SWEMWBS = 4,27:1."
+      },
+      {
+        id: "braintrack",
+        meta: "Psychometrics | AUD | Engel 2026",
+        title_en: "BrainTrack App (5-Yr Hybrid)",
+        title_id: "Aplikasi BrainTrack (Hibrida 5 Thn)",
+        currency: "AUD",
+        retentionMode: "additive",
+        discountYear1: false,
+        inputs: 1872488,
+        gross: 3593359,
+        negative: 0,
+        dw: 0, att: 14.46, disp: 0.93, drop: 20, horizon: 5, rate: 5.0,
+        tier2: false, ev: 82, rd: 85, ad: 80,
+        source_en: "Source: Engel et al. (2026), Dementia, DOI 10.1177/14713012261507465. Additive retention 84.61%, 5-Yr Base = 5.07:1.",
+        source_id: "Sumber: Engel et al. (2026), Dementia, DOI 10.1177/14713012261507465. Retensi aditif 84,61%, Dasar 5 Thn = 5,07:1."
+      },
+      {
+        id: "track_a_cbt",
+        meta: "Mini-Lab A | Clinical | IDR",
+        title_en: "Track A: Student CBT Group",
+        title_id: "Jalur A: Kelompok CBT Mahasiswa",
+        currency: "IDR",
+        retentionMode: "multiplicative",
+        discountYear1: true,
+        inputs: 35000000,
+        gross: 72000000,
+        negative: 0,
+        dw: 20, att: 25, disp: 0, drop: 30, horizon: 3, rate: 6.1,
+        tier2: false, ev: 75, rd: 70, ad: 68,
+        source_en: "Source: Slide 11 Track A & Matrix Template (05_). PHQ-9/GAD-7 pre-post, Permenkes 3/2023 avoided counseling proxy.",
+        source_id: "Sumber: Slide 11 Jalur A & Templat Matriks (05_). Pre-post PHQ-9/GAD-7, proksi tarif konseling Permenkes 3/2023."
+      },
+      {
+        id: "track_b_burnout",
+        meta: "Mini-Lab B | I/O Psych | IDR",
+        title_en: "Track B: Nurse Burnout (MBI/iPCQ)",
+        title_id: "Jalur B: Burnout Perawat (MBI/iPCQ)",
+        currency: "IDR",
+        retentionMode: "multiplicative",
+        discountYear1: true,
+        inputs: 42000000,
+        gross: 95000000,
+        negative: 0,
+        dw: 15, att: 25, disp: 5, drop: 25, horizon: 3, rate: 6.1,
+        tier2: false, ev: 72, rd: 68, ad: 74,
+        source_en: "Source: Slide 11 Track B. MBI + iPCQ presenteeism valued with BPS Sakernas wage baseline.",
+        source_id: "Sumber: Slide 11 Jalur B. MBI + presenteisme iPCQ dinilai dengan patokan upah BPS Sakernas."
+      },
+      {
+        id: "track_c_humanities",
+        meta: "Mini-Lab C | Tier 2 | IDR",
+        title_en: "Track C: Heritage Storytelling",
+        title_id: "Jalur C: Tutur Cerita Lansia",
+        currency: "IDR",
+        retentionMode: "multiplicative",
+        discountYear1: true,
+        inputs: 28000000,
+        gross: 34000000,
+        negative: 0,
+        dw: 15, att: 20, disp: 0, drop: 25, horizon: 3, rate: 6.1,
+        tier2: true, ev: 58, rd: 64, ad: 55,
+        source_en: "Source: Slide 11 Track C & Slide 13B Tier-2 Standard (UCLA Loneliness + Maturity Score 0-100).",
+        source_id: "Sumber: Slide 11 Jalur C & Slide 13B Standar Tier 2 (UCLA Loneliness + Skor Kematangan 0-100)."
+      },
+      {
+        id: "imagine_arts",
+        meta: "Humanities | GBP | Bosco 2019",
+        title_en: "Imagine Arts (Negative Outcome)",
+        title_id: "Imagine Arts (Dampak Negatif)",
+        currency: "GBP",
+        retentionMode: "multiplicative",
+        discountYear1: true,
+        inputs: 240567,
+        gross: 155000,
+        negative: 960,
+        dw: 17, att: 19, disp: 0, drop: 20, horizon: 4, rate: 3.5,
+        tier2: false, ev: 78, rd: 75, ad: 70,
+        source_en: "Source: Bosco & Schneider (2019), Maturitas, DOI 10.1016/j.maturitas.2019.02.005. Includes -GBP 777.60 artist distress.",
+        source_id: "Sumber: Bosco & Schneider (2019), Maturitas, DOI 10.1016/j.maturitas.2019.02.005. Memasukkan dampak negatif seniman -GBP 777,60."
+      },
+      {
+        id: "santri_tani",
+        meta: "Community | IDR | Nurlaili 2026",
+        title_en: "Santri Tani Jombang",
+        title_id: "Santri Tani Jombang",
+        currency: "IDR",
+        retentionMode: "multiplicative",
+        discountYear1: false,
+        inputs: 45000000,
+        gross: 322207338,
+        negative: 0,
+        dw: 15, att: 25, disp: 0, drop: 0, horizon: 1, rate: 0.0,
+        tier2: false, ev: 65, rd: 72, ad: 70,
+        source_en: "Source: Nurlaili et al. (2026), IOP EES, DOI 10.1088/1755-1315/1625/1/012009. Reported 4.57:1 (r=0%, drop-off=0%).",
+        source_id: "Sumber: Nurlaili et al. (2026), IOP EES, DOI 10.1088/1755-1315/1625/1/012009. Rasio terlapor 4,57:1 (r=0%, drop-off=0%)."
+      }
+    ];
+
+    const I18N = {
+      en: {
+        title: "AgentSROI: Psychology & Social Humanities Lab",
+        subtitle: "Deterministic counterfactual SROI calculator, Tier-1/Tier-2 evaluator, and Indonesian official proxy sandbox.",
+        presetHeading: "Worked Cases & Workshop Mini-Lab Tracks",
+        controlsHeading: "Model Parameters & Counterfactuals",
+        resultsHeading: "Valuation & Sensitivity Results",
+        tier1: "Tier 1: Multi-Year SROI",
+        tier2: "Tier 2: Maturity + Forecast",
+        currency: "Currency & Default Rate",
+        retention: "Counterfactual Mode",
+        inputs: "Total Inputs (Cash + In-Kind)",
+        gross: "Gross Year-1 Outcome Value",
+        negative: "Negative Outcome (Gross)",
+        horizon: "Horizon (Years)",
+        dw: "Deadweight (DW)",
+        att: "Attribution (ATT)",
+        disp: "Displacement (DISP)",
+        drop: "Annual Drop-off",
+        rate: "Discount Rate (r)",
+        dy1: "Discount Year 1 at t=1 (Green Book / SOEL standard)",
+        negChecked: "Confirmed participants were screened for negative outcomes",
+        nominal: "Cash flows include CPI inflation (nominal)",
+        auditHeading: "Q1 Methodological Audit Checks",
+        auditPass: "PASS",
+        auditWarn: "CHECK",
+        auditOkMsg: "No methodological red flags detected under current inputs.",
+        auditNominal: "Applying a real <=4% discount rate to nominal cash flows overstates multi-year SROI by 15-30% (Pathak & Dattani, 2014).",
+        auditNeg: "No negative outcome deducted and screening box unchecked. Confirm participants were asked about stress, time loss, or stigma.",
+        auditYr1: "Year-1 ratio is below 1.0:1. For pilots or foundational studies, switch to Tier 2 (Outcome Maturity Score 0-100 + 3-Year Forecast).",
+        auditZeroR: "Multi-year horizon with 0% discount rate ignores time preference (use 6.1% IDR SRTP or 3.5% GBP Green Book).",
+        csvHeading: "Pre/Post Cohort CSV & Custom Scale Analyzer",
+        csvDesc: "Upload individual participant scores (columns: pre_score, post_score, optional group=treatment|control) to compute responder counts, mean gain, and waitlist-control Deadweight for built-in or custom scales.",
+        csvScale: "Psychometric Scale / Index",
+        csvDir: "Custom Direction",
+        csvMcid: "Custom MCID Threshold",
+        csvProxy: "Unit Financial Proxy / Responder",
+        csvFile: "Upload Cohort CSV",
+        csvDemoBtn: "Load Illustrative PHQ-9 Cohort",
+        csvSampleBtn: "Download Sample CSV",
+        csvApplyBtn: "Apply Cohort to SROI Model",
+        csvEmpty: "No CSV uploaded yet. Upload a pre/post file or load the illustrative PHQ-9 cohort to test waitlist Deadweight calculation.",
+        pillarLbl: "Psychology Pillar (Auto-Defaults from Literature)",
+        t2Heading: "Tier 2: Outcome Maturity Score (0-100)",
+        ev: "Evidence Strength",
+        rd: "Implementation Readiness",
+        ad: "Adoption Potential",
+        kpiRatio: "Base SROI Ratio",
+        kpiNpv: "Net Present Value",
+        kpiRet: "Net Retention",
+        kpiT2: "Maturity Score",
+        thScen: "Scenario",
+        thPv: "Present Value",
+        thNpv: "NPV",
+        thRatio: "SROI Ratio",
+        scenCons: "Conservative (+15% DW/ATT, -15% Proxy)",
+        scenBase: "Base Case",
+        scenOpt: "Optimistic (-10% DW/ATT, +15% Proxy)",
+        chartTitle: "How does SROI hold up across Conservative, Base, and Optimistic assumptions?",
+        refProxiesTitle: "Indonesian Official Proxy Sources",
+        thNeed: "Valuation Need",
+        thSrc: "Official Source",
+        refSurveyTitle: "3 Endline Counterfactual Survey Items",
+        proxies: [
+          ["Clinical & Psychiatric Services", "Permenkes No. 3/2023 (JKN INA-CBGs F00-F99) & RSUD Psychology Polyclinic tariffs"],
+          ["Productivity & Sick Days (iPCQ)", "BPS Sakernas net monthly wage (~Rp 3.04M/mo national baseline)"],
+          ["Researcher & Field Staff Time (Inputs)", "PMK No. 39/2024 (SBM TA 2025) & PMK No. 32/2025 (SBM TA 2026)"],
+          ["Subjective Wellbeing (0-10 LS)", "BPS SPTK & IFLS; PPP-WELLBY calibrated to ~Rp 18.0M / WELLBY"],
+          ["Multi-Year Social Discount Rate", "Indonesia SRTP ~6.1% (ADB/Kemenkeu/SII 2026)"]
+        ],
+        survey: [
+          "Deadweight: If this program had not existed, how likely is it that you would have achieved this same improvement anyway? (0%, 25%, 50%, 75%, 100%).",
+          "Attribution: How much of this change came from our program versus other support (family, medication, other programs)? (100%, 75%, 50%, 25%).",
+          "Negative Outcomes: Did participating in this program cause any unexpected stress, lost time/income, or friction? (Record and deduct if material)."
+        ]
+      },
+      id: {
+        title: "AgentSROI: Lab SROI Psikologi & Sosial-Humaniora",
+        subtitle: "Kalkulator SROI kontrafaktual deterministik, evaluator Tier 1/Tier 2, dan simulasi proksi resmi Indonesia.",
+        presetHeading: "Studi Kasus Terverifikasi & Jalur Mini-Lab Workshop",
+        controlsHeading: "Parameter Model & Diskon Kontrafaktual",
+        resultsHeading: "Hasil Valuasi & Analisis Sensitivitas",
+        tier1: "Tier 1: SROI Multi-Tahun",
+        tier2: "Tier 2: Skor Kematangan + Proyeksi",
+        currency: "Mata Uang & Tingkat Diskonto",
+        retention: "Rumus Kontrafaktual",
+        inputs: "Total Input (Dana + In-Kind)",
+        gross: "Nilai Kotor Outcome Tahun 1",
+        negative: "Dampak Negatif (Kotor)",
+        horizon: "Horison (Tahun)",
+        dw: "Deadweight (DW)",
+        att: "Attribution (ATT)",
+        disp: "Displacement (DISP)",
+        drop: "Drop-off Tahunan",
+        rate: "Tingkat Diskonto (r)",
+        dy1: "Diskonto Tahun 1 pada t=1 (standar Green Book / SOEL)",
+        negChecked: "Peserta telah ditanyai potensi dampak negatif",
+        nominal: "Arus kas memuat inflasi IHK (nominal)",
+        auditHeading: "Pemeriksaan Audit Metodologi Q1",
+        auditPass: "LOLOS",
+        auditWarn: "PERIKSA",
+        auditOkMsg: "Tidak ada peringatan metodologis pada parameter saat ini.",
+        auditNominal: "Menerapkan tingkat diskonto riil <=4% pada arus kas nominal menggelembungkan SROI multi-tahun sebesar 15-30% (Pathak & Dattani, 2014).",
+        auditNeg: "Belum ada pengurangan dampak negatif atau konfirmasi skrining. Pastikan peserta ditanya soal stres, biaya waktu, atau stigma.",
+        auditYr1: "Rasio Tahun 1 di bawah 1,0:1. Untuk pilot atau riset dasar, gunakan Tier 2 (Skor Kematangan 0-100 + Proyeksi 3 Tahun).",
+        auditZeroR: "Horison multi-tahun dengan diskonto 0% mengabaikan preferensi waktu (gunakan SRTP Indonesia 6,1% atau Green Book 3,5%).",
+        csvHeading: "Analisis CSV Kohort Pre/Post & Skala Kustom",
+        csvDesc: "Unggah skor individu peserta (kolom: pre_score, post_score, opsional group=treatment|control) untuk menghitung jumlah peserta membaik, rata-rata perubahan, dan Deadweight kelompok kontrol.",
+        csvScale: "Skala Psikometri / Indeks",
+        csvDir: "Arah Skor Kustom",
+        csvMcid: "Ambang MCID Kustom",
+        csvProxy: "Proksi Finansial per Orang Membaik",
+        csvFile: "Unggah File CSV Kohort",
+        csvDemoBtn: "Muat Contoh Kohort PHQ-9 (Ilustratif)",
+        csvSampleBtn: "Unduh Contoh CSV",
+        csvApplyBtn: "Terapkan Kohort ke Model SROI",
+        csvEmpty: "Belum ada CSV diunggah. Unggah berkas pre/post atau muat contoh kohort PHQ-9 ilustratif untuk menguji perhitungan Deadweight kontrol.",
+        pillarLbl: "Pilar Psikologi (Default Empiris Literatur)",
+        t2Heading: "Tier 2: Skor Kematangan Outcome (0-100)",
+        ev: "Kekuatan Bukti",
+        rd: "Kesiapan Implementasi",
+        ad: "Potensi Adopsi",
+        kpiRatio: "Rasio SROI Dasar",
+        kpiNpv: "Net Present Value (NPV)",
+        kpiRet: "Retensi Bersih",
+        kpiT2: "Skor Kematangan",
+        thScen: "Skenario",
+        thPv: "Present Value",
+        thNpv: "NPV",
+        thRatio: "Rasio SROI",
+        scenCons: "Konservatif (+15% DW/ATT, -15% Proksi)",
+        scenBase: "Kasus Dasar",
+        scenOpt: "Optimis (-10% DW/ATT, +15% Proksi)",
+        chartTitle: "Bagaimana ketahanan rasio SROI pada asumsi Konservatif, Dasar, dan Optimis?",
+        refProxiesTitle: "Lima Sumber Resmi Proksi Rupiah Indonesia",
+        thNeed: "Kebutuhan Valuasi",
+        thSrc: "Sumber Resmi",
+        refSurveyTitle: "3 Pertanyaan Kontrafaktual Kuesioner Akhir",
+        proxies: [
+          ["Layanan Klinis & Psikiatri", "Permenkes No. 3/2023 (INA-CBGs F00-F99) & Perda Tarif Poliklinik Psikologi RSUD"],
+          ["Produktivitas & Hari Sakit (iPCQ)", "BPS Sakernas rata-rata upah bersih (~Rp 3,04 Jt/bulan nasional)"],
+          ["Biaya Waktu Peneliti & Petugas (Input)", "PMK No. 39/2024 (SBM TA 2025) & PMK No. 32/2025 (SBM TA 2026)"],
+          ["Kesejahteraan Subjektif (Skala 0-10)", "BPS SPTK & IFLS; kalibrasi PPP-WELLBY ~Rp 18,0 Jt / WELLBY"],
+          ["Tingkat Diskonto Sosial Multi-Tahun", "SRTP Indonesia ~6,1% (ADB/Kemenkeu/SII 2026)"]
+        ],
+        survey: [
+          "Deadweight: Jika program ini tidak ada, seberapa besar kemungkinan Anda tetap mencapai perbaikan yang sama? (0%, 25%, 50%, 75%, 100%).",
+          "Attribution: Seberapa besar perubahan ini berasal dari program kami dibanding dukungan lain (keluarga, obat, program lain)? (100%, 75%, 50%, 25%).",
+          "Dampak Negatif: Apakah keikutsertaan dalam program ini menimbulkan stres tak terduga, kehilangan waktu/pendapatan, atau gesekan?"
+        ]
+      }
+    };
+
+    const state = {
+      lang: "en",
+      theme: "dark",
+      presetId: "soel_2026",
+      tier2: false,
+      lastCohort: null,
+      lastCsvText: ""
+    };
+
+    const SWEMWBS_BANDS = [
+      [7, 14, 0], [15, 16, 9639], [17, 18, 12255], [19, 20, 17561],
+      [21, 22, 21049], [23, 24, 22944], [25, 26, 24225], [27, 28, 24877],
+      [29, 30, 25480], [31, 32, 25856], [33, 34, 26175], [35, 35, 26793]
+    ];
+
+    const SAMPLE_PHQ9_CSV = [
+      "id,group,pre_score,post_score",
+      "P01,treatment,17,9",
+      "P02,treatment,15,8",
+      "P03,treatment,13,11",
+      "P04,treatment,19,10",
+      "P05,treatment,16,9",
+      "P06,treatment,14,12",
+      "C01,control,16,10",
+      "C02,control,15,14",
+      "C03,control,17,15",
+      "C04,control,14,13"
+    ].join("\n");
+
+    function lookupSwemwbs(score) {
+      const s = Math.round(score);
+      for (const [lo, hi, val] of SWEMWBS_BANDS) {
+        if (s >= lo && s <= hi) return val;
+      }
+      return 0;
+    }
+
+    function parseAndAnalyzeCsv(csvText) {
+      const lines = csvText.trim().split(/\r?\n/).filter((l) => l.trim().length > 0);
+      if (lines.length < 2) {
+        throw new Error("CSV needs a header row and at least one participant row.");
+      }
+      const headers = lines[0].split(",").map((h) => h.trim().toLowerCase());
+      const preIdx = headers.indexOf("pre_score");
+      const postIdx = headers.indexOf("post_score");
+      const grpIdx = headers.indexOf("group");
+      if (preIdx === -1 || postIdx === -1) {
+        throw new Error("Missing required columns: pre_score and post_score.");
+      }
+
+      const treat = [];
+      const ctrl = [];
+      for (let i = 1; i < lines.length; i++) {
+        const cols = lines[i].split(",").map((c) => c.trim());
+        const pre = parseFloat(cols[preIdx]);
+        const post = parseFloat(cols[postIdx]);
+        if (Number.isNaN(pre) || Number.isNaN(post)) continue;
+        const grp = grpIdx >= 0 ? (cols[grpIdx] || "").toLowerCase() : "treatment";
+        if (grp === "control") ctrl.push([pre, post]);
+        else treat.push([pre, post]);
+      }
+      if (treat.length === 0) {
+        throw new Error("No valid treatment rows found in CSV.");
+      }
+
+      const scaleKey = el("csv-scale").value;
+      const scaleDefs = {
+        "PHQ-9": { dir: "lower_better", mode: "mcid", mcid: 5 },
+        "GAD-7": { dir: "lower_better", mode: "mcid", mcid: 4 },
+        "WHO-5": { dir: "higher_better", mode: "mcid", mcid: 10 },
+        "SWEMWBS": { dir: "higher_better", mode: "swemwbs", mcid: 0 },
+        "MBI-EE": { dir: "lower_better", mode: "mcid", mcid: 5 },
+        "ONS-4": { dir: "higher_better", mode: "continuous", mcid: 0 },
+        "CUSTOM": {
+          dir: el("csv-custom-dir").value,
+          mode: "mcid",
+          mcid: Math.max(0.1, parseFloat(el("csv-custom-mcid").value) || 4)
+        }
+      };
+      const cfg = scaleDefs[scaleKey] || scaleDefs["PHQ-9"];
+      const gainOf = ([a, b]) => (cfg.dir === "lower_better" ? a - b : b - a);
+      const meanGain = treat.reduce((acc, p) => acc + gainOf(p), 0) / treat.length;
+      const unitProxy = Math.max(0, parseFloat(el("csv-unit-proxy").value) || 0);
+
+      let nImproved = 0;
+      let estDw = null;
+      let grossVal = 0;
+
+      if (cfg.mode === "swemwbs") {
+        const tVal = treat.reduce((acc, [a, b]) => acc + (lookupSwemwbs(b) - lookupSwemwbs(a)), 0);
+        grossVal = Math.max(0, tVal);
+        nImproved = treat.filter(([a, b]) => b > a).length;
+        if (ctrl.length > 0 && tVal > 0) {
+          const cVal = ctrl.reduce((acc, [a, b]) => acc + (lookupSwemwbs(b) - lookupSwemwbs(a)), 0);
+          estDw = Math.min(0.95, Math.max(0, (cVal / ctrl.length) / (tVal / treat.length)));
+        }
+      } else if (cfg.mode === "continuous") {
+        const totalDelta = treat.reduce((acc, p) => acc + gainOf(p), 0);
+        nImproved = treat.filter((p) => gainOf(p) > 0).length;
+        grossVal = Math.max(0, totalDelta * unitProxy);
+        if (ctrl.length > 0 && totalDelta > 0) {
+          const cDelta = ctrl.reduce((acc, p) => acc + gainOf(p), 0);
+          estDw = Math.min(0.95, Math.max(0, (cDelta / ctrl.length) / (totalDelta / treat.length)));
+        }
+      } else {
+        nImproved = treat.filter((p) => gainOf(p) >= cfg.mcid).length;
+        const tRate = nImproved / treat.length;
+        grossVal = nImproved * unitProxy;
+        if (ctrl.length > 0 && tRate > 0) {
+          const cImp = ctrl.filter((p) => gainOf(p) >= cfg.mcid).length;
+          estDw = Math.min(0.95, Math.max(0, (cImp / ctrl.length) / tRate));
+        }
+      }
+
+      return {
+        scale: scaleKey,
+        nTreat: treat.length,
+        nCtrl: ctrl.length,
+        nImproved,
+        meanGain,
+        estDw,
+        grossVal,
+        isSwemwbs: cfg.mode === "swemwbs"
+      };
+    }
+
+    function renderCsvStatus(cohort, errorMsg) {
+      const box = el("csv-status");
+      const applyBtn = el("btn-csv-apply");
+      if (errorMsg) {
+        box.className = "csv-status error";
+        box.textContent = errorMsg;
+        applyBtn.disabled = true;
+        return;
+      }
+      box.className = "csv-status";
+      if (!cohort) {
+        box.textContent = I18N[state.lang].csvEmpty;
+        applyBtn.disabled = true;
+        return;
+      }
+      const cur = cohort.isSwemwbs ? "GBP" : el("inp-currency").value;
+      const dwText = cohort.estDw !== null
+        ? `${(cohort.estDw * 100).toFixed(1)}% (from n=${cohort.nCtrl} control)`
+        : (cohort.nCtrl > 0 ? "N/A (0 treatment responders)" : "N/A (no control column)");
+      box.innerHTML = state.lang === "id"
+        ? `<strong>${cohort.scale}</strong>: N intervensi = <strong>${cohort.nTreat}</strong>, membaik = <strong>${cohort.nImproved}</strong>, rata-rata perubahan = <strong>${cohort.meanGain.toFixed(2)}</strong>, estimasi Deadweight = <strong>${dwText}</strong>, estimasi nilai kotor = <strong>${formatMoney(cohort.grossVal, cur)}</strong>.`
+        : `<strong>${cohort.scale}</strong>: Treatment N = <strong>${cohort.nTreat}</strong>, improved = <strong>${cohort.nImproved}</strong>, mean gain = <strong>${cohort.meanGain.toFixed(2)}</strong>, control Deadweight = <strong>${dwText}</strong>, estimated gross value = <strong>${formatMoney(cohort.grossVal, cur)}</strong>.`;
+      applyBtn.disabled = false;
+    }
+
+    const el = (id) => document.getElementById(id);
+
+    function formatMoney(val, cur) {
+      const sign = val < 0 ? "-" : "";
+      const abs = Math.abs(val);
+      if (cur === "IDR") {
+        if (abs >= 1e9) return `${sign}Rp ${(abs / 1e9).toFixed(2)}B`;
+        if (abs >= 1e6) return `${sign}Rp ${(abs / 1e6).toFixed(2)}M`;
+        return `${sign}Rp ${Math.round(abs).toLocaleString("en-US")}`;
+      }
+      const sym = cur === "GBP" ? "£" : (cur === "AUD" ? "AU$" : "$");
+      if (abs >= 1e6) return `${sign}${sym}${(abs / 1e6).toFixed(2)}M`;
+      return `${sign}${sym}${abs.toLocaleString("en-US", { maximumFractionDigits: 0 })}`;
+    }
+
+    function computeScenario(params, dwDelta, attDelta, dropDelta, proxyMult) {
+      const dw = Math.min(0.95, Math.max(0, params.dw + dwDelta));
+      const att = Math.min(0.95, Math.max(0, params.att + attDelta));
+      const disp = params.disp;
+      const drop = Math.min(0.95, Math.max(0, params.drop + dropDelta));
+
+      const ret = params.retentionMode === "additive"
+        ? Math.max(0, 1 - dw - att - disp)
+        : (1 - dw) * (1 - att) * (1 - disp);
+
+      const netY1 = (params.gross * proxyMult - params.negative) * ret;
+      let pv = 0;
+      for (let t = 0; t < params.horizon; t++) {
+        const decayed = netY1 * Math.pow(1 - drop, t);
+        const power = params.discountYear1 ? (t + 1) : t;
+        pv += decayed / Math.pow(1 + params.rate, power);
+      }
+      const npv = pv - params.inputs;
+      const ratio = pv / params.inputs;
+      return { pv, npv, ratio, ret };
+    }
+
+    function readParams() {
+      return {
+        currency: el("inp-currency").value,
+        retentionMode: el("inp-retention").value,
+        inputs: Math.max(1, parseFloat(el("inp-inputs").value) || 1),
+        gross: Math.max(0, parseFloat(el("inp-gross").value) || 0),
+        negative: Math.max(0, parseFloat(el("inp-negative").value) || 0),
+        horizon: parseInt(el("inp-horizon").value, 10) || 1,
+        dw: (parseFloat(el("inp-dw").value) || 0) / 100,
+        att: (parseFloat(el("inp-att").value) || 0) / 100,
+        disp: (parseFloat(el("inp-disp").value) || 0) / 100,
+        drop: (parseFloat(el("inp-drop").value) || 0) / 100,
+        rate: (parseFloat(el("inp-rate").value) || 0) / 100,
+        discountYear1: el("inp-dy1").checked,
+        negativeChecked: el("inp-neg-checked").checked,
+        isNominal: el("inp-nominal").checked
+      };
+    }
+
+    function renderAuditChecks(p, base) {
+      const t = I18N[state.lang];
+      const items = [];
+      if (p.isNominal && p.rate <= 0.04) {
+        items.push({ warn: true, text: t.auditNominal });
+      }
+      if (p.negative <= 0 && !p.negativeChecked) {
+        items.push({ warn: true, text: t.auditNeg });
+      }
+      if (p.horizon === 1 && base.ratio < 1.0 && !state.tier2) {
+        items.push({ warn: true, text: t.auditYr1 });
+      }
+      if (p.horizon > 1 && p.rate === 0) {
+        items.push({ warn: true, text: t.auditZeroR });
+      }
+      if (items.length === 0) {
+        el("audit-list").innerHTML = `<li><span class="audit-tag ok">${t.auditPass}</span>${t.auditOkMsg}</li>`;
+      } else {
+        el("audit-list").innerHTML = items.map((it) => `<li><span class="audit-tag warn">${t.auditWarn}</span>${it.text}</li>`).join("");
+      }
+    }
+
+    function renderChart(cons, base, opt) {
+      const svg = el("sroi-chart");
+      const maxVal = Math.max(1.5, opt.ratio * 1.15);
+      const barMaxW = 360;
+      const xStart = 125;
+      const rows = [
+        { label: state.lang === "id" ? "Konservatif" : "Conservative", val: cons.ratio, color: "#f59e0b" },
+        { label: state.lang === "id" ? "Dasar" : "Base Case", val: base.ratio, color: "#0f766e" },
+        { label: state.lang === "id" ? "Optimis" : "Optimistic", val: opt.ratio, color: "#3b82f6" }
+      ];
+      const breakEvenX = xStart + (1.0 / maxVal) * barMaxW;
+      const textColor = state.theme === "dark" ? "#e2e8f0" : "#1e293b";
+      const mutedColor = state.theme === "dark" ? "#94a3b8" : "#475569";
+
+      let html = `
+        <line x1="${breakEvenX.toFixed(1)}" y1="16" x2="${breakEvenX.toFixed(1)}" y2="152" stroke="${mutedColor}" stroke-dasharray="4 4" stroke-width="1.5" />
+        <text x="${breakEvenX.toFixed(1)}" y="172" text-anchor="middle" fill="${mutedColor}" font-size="11" font-family="ui-monospace, monospace">1.0 : 1 Break-even</text>
+      `;
+
+      rows.forEach((r, idx) => {
+        const y = 24 + idx * 44;
+        const w = Math.max(4, Math.min(barMaxW, (r.val / maxVal) * barMaxW));
+        html += `
+          <text x="8" y="${y + 18}" fill="${textColor}" font-size="12" font-weight="600">${r.label}</text>
+          <rect x="${xStart}" y="${y}" width="${w.toFixed(1)}" height="26" rx="4" fill="${r.color}" />
+          <text x="${(xStart + w + 8).toFixed(1)}" y="${y + 18}" fill="${textColor}" font-size="12" font-weight="700" font-family="ui-monospace, monospace">${r.val.toFixed(2)} : 1</text>
+        `;
+      });
+      svg.innerHTML = html;
+    }
+
+    function updateCalculation() {
+      const p = readParams();
+      el("val-horizon").textContent = `${p.horizon} ${state.lang === "id" ? "thn" : "yr"}`;
+      el("val-dw").textContent = `${Math.round(p.dw * 100)}%`;
+      el("val-att").textContent = `${(p.att * 100).toFixed(p.att * 100 % 1 === 0 ? 0 : 2)}%`;
+      el("val-disp").textContent = `${(p.disp * 100).toFixed(p.disp * 100 % 1 === 0 ? 0 : 2)}%`;
+      el("val-drop").textContent = `${Math.round(p.drop * 100)}%`;
+      el("val-rate").textContent = `${(p.rate * 100).toFixed(1)}%`;
+
+      const base = computeScenario(p, 0, 0, 0, 1.0);
+      const cons = computeScenario(p, 0.15, 0.15, 0.10, 0.85);
+      const opt = computeScenario(p, -0.10, -0.10, -0.10, 1.15);
+
+      el("kpi-ratio").textContent = `${base.ratio.toFixed(2)} : 1`;
+      el("kpi-npv").textContent = formatMoney(base.npv, p.currency);
+      el("kpi-ret").textContent = `${(base.ret * 100).toFixed(1)}%`;
+
+      const ev = parseFloat(el("inp-ev").value) || 0;
+      const rd = parseFloat(el("inp-rd").value) || 0;
+      const ad = parseFloat(el("inp-ad").value) || 0;
+      el("val-ev").textContent = ev;
+      el("val-rd").textContent = rd;
+      el("val-ad").textContent = ad;
+      const mat = ((ev + rd + ad) / 3).toFixed(0);
+      el("kpi-t2").textContent = `${mat} / 100`;
+
+      const t = I18N[state.lang];
+      el("sens-tbody").innerHTML = [
+        { name: t.scenCons, res: cons },
+        { name: t.scenBase, res: base },
+        { name: t.scenOpt, res: opt }
+      ].map((row) => `
+        <tr>
+          <td>${row.name}</td>
+          <td class="num">${formatMoney(row.res.pv, p.currency)}</td>
+          <td class="num">${formatMoney(row.res.npv, p.currency)}</td>
+          <td class="num"><strong>${row.res.ratio.toFixed(2)} : 1</strong></td>
+        </tr>
+      `).join("");
+
+      renderChart(cons, base, opt);
+      renderAuditChecks(p, base);
+      return { params: p, base, cons, opt, maturity: Number(mat) };
+    }
+
+    function applyPreset(presetId) {
+      const pr = PRESETS.find((x) => x.id === presetId) || PRESETS[0];
+      state.presetId = pr.id;
+      el("inp-currency").value = pr.currency;
+      el("inp-retention").value = pr.retentionMode;
+      el("inp-inputs").value = pr.inputs;
+      el("inp-gross").value = pr.gross;
+      el("inp-negative").value = pr.negative;
+      el("inp-horizon").value = pr.horizon;
+      el("inp-dw").value = pr.dw;
+      el("inp-att").value = pr.att;
+      el("inp-disp").value = pr.disp;
+      el("inp-drop").value = pr.drop;
+      el("inp-rate").value = pr.rate;
+      el("inp-dy1").checked = pr.discountYear1;
+      el("inp-ev").value = pr.ev;
+      el("inp-rd").value = pr.rd;
+      el("inp-ad").value = pr.ad;
+      setTier2(pr.tier2);
+      renderPresets();
+      el("case-source").textContent = state.lang === "id" ? pr.source_id : pr.source_en;
+      updateCalculation();
+    }
+
+    function setTier2(enabled) {
+      state.tier2 = enabled;
+      el("btn-tier1").setAttribute("aria-pressed", String(!enabled));
+      el("btn-tier2").setAttribute("aria-pressed", String(enabled));
+      el("tier2-panel").classList.toggle("hidden", !enabled);
+      el("kpi-t2-box").style.display = enabled ? "block" : "none";
+    }
+
+    function renderPresets() {
+      el("preset-grid").innerHTML = PRESETS.map((pr) => `
+        <button type="button" class="preset-btn ${pr.id === state.presetId ? "active" : ""}" data-preset="${pr.id}">
+          <span class="preset-meta">${pr.meta}</span>
+          <span class="preset-title">${state.lang === "id" ? pr.title_id : pr.title_en}</span>
+        </button>
+      `).join("");
+
+      document.querySelectorAll(".preset-btn").forEach((btn) => {
+        btn.addEventListener("click", () => applyPreset(btn.dataset.preset));
+      });
+    }
+
+    function renderLanguage() {
+      const t = I18N[state.lang];
+      document.documentElement.lang = state.lang;
+      el("ui-title").textContent = t.title;
+      el("ui-subtitle").textContent = t.subtitle;
+      el("btn-lang").textContent = `ID / EN: ${state.lang.toUpperCase()}`;
+      el("preset-heading").textContent = t.presetHeading;
+      el("controls-heading").textContent = t.controlsHeading;
+      el("results-heading").textContent = t.resultsHeading;
+      el("btn-tier1").textContent = t.tier1;
+      el("btn-tier2").textContent = t.tier2;
+      el("lbl-currency").textContent = t.currency;
+      el("lbl-retention").textContent = t.retention;
+      el("lbl-inputs").textContent = t.inputs;
+      el("lbl-gross").textContent = t.gross;
+      el("lbl-negative").textContent = t.negative;
+      el("lbl-horizon").textContent = t.horizon;
+      el("lbl-dw").textContent = t.dw;
+      el("lbl-att").textContent = t.att;
+      el("lbl-disp").textContent = t.disp;
+      el("lbl-drop").textContent = t.drop;
+      el("lbl-rate").textContent = t.rate;
+      el("lbl-dy1").textContent = t.dy1;
+      el("lbl-neg-checked").textContent = t.negChecked;
+      el("lbl-nominal").textContent = t.nominal;
+      el("audit-heading").textContent = t.auditHeading;
+      el("lbl-pillar").textContent = t.pillarLbl;
+      el("csv-heading").textContent = t.csvHeading;
+      el("csv-desc").textContent = t.csvDesc;
+      el("lbl-csv-scale").textContent = t.csvScale;
+      el("lbl-csv-dir").textContent = t.csvDir;
+      el("lbl-csv-mcid").textContent = t.csvMcid;
+      el("lbl-csv-proxy").textContent = t.csvProxy;
+      el("lbl-csv-file").textContent = t.csvFile;
+      el("btn-csv-demo").textContent = t.csvDemoBtn;
+      el("btn-csv-sample").textContent = t.csvSampleBtn;
+      el("btn-csv-apply").textContent = t.csvApplyBtn;
+      renderCsvStatus(state.lastCohort, null);
+      el("t2-heading").textContent = t.t2Heading;
+      el("lbl-ev").textContent = t.ev;
+      el("lbl-rd").textContent = t.rd;
+      el("lbl-ad").textContent = t.ad;
+      el("kpi-lbl-ratio").textContent = t.kpiRatio;
+      el("kpi-lbl-npv").textContent = t.kpiNpv;
+      el("kpi-lbl-ret").textContent = t.kpiRet;
+      el("kpi-lbl-t2").textContent = t.kpiT2;
+      el("th-scen").textContent = t.thScen;
+      el("th-pv").textContent = t.thPv;
+      el("th-npv").textContent = t.thNpv;
+      el("th-ratio").textContent = t.thRatio;
+      el("chart-title").textContent = t.chartTitle;
+      el("ref-proxies-title").textContent = t.refProxiesTitle;
+      el("th-need").textContent = t.thNeed;
+      el("th-src").textContent = t.thSrc;
+      el("ref-survey-title").textContent = t.refSurveyTitle;
+      el("proxies-tbody").innerHTML = t.proxies.map(([k, v]) => `<tr><td><strong>${k}</strong></td><td>${v}</td></tr>`).join("");
+      el("survey-list").innerHTML = t.survey.map((item) => `<li>${item}</li>`).join("");
+
+      const pr = PRESETS.find((x) => x.id === state.presetId);
+      if (pr) el("case-source").textContent = state.lang === "id" ? pr.source_id : pr.source_en;
+      renderPresets();
+      updateCalculation();
+    }
+
+    el("btn-lang").addEventListener("click", () => {
+      state.lang = state.lang === "en" ? "id" : "en";
+      renderLanguage();
+    });
+
+    el("btn-theme").addEventListener("click", () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", state.theme);
+      el("btn-theme").textContent = `Theme: ${state.theme === "dark" ? "Dark" : "Light"}`;
+      updateCalculation();
+    });
+
+    el("btn-tier1").addEventListener("click", () => { setTier2(false); updateCalculation(); });
+    el("btn-tier2").addEventListener("click", () => { setTier2(true); updateCalculation(); });
+
+    el("inp-currency").addEventListener("change", () => {
+      const defaults = { IDR: 6.1, GBP: 3.5, AUD: 5.0, USD: 3.5 };
+      el("inp-rate").value = defaults[el("inp-currency").value] ?? 3.5;
+      updateCalculation();
+    });
+
+    el("inp-pillar").addEventListener("change", () => {
+      const pillars = {
+        clinical: { dw: 27, att: 25, disp: 5, drop: 25 },
+        io: { dw: 15, att: 25, disp: 5, drop: 25 },
+        educational: { dw: 15, att: 20, disp: 1, drop: 20 },
+        community: { dw: 20, att: 25, disp: 0, drop: 25 }
+      };
+      const cfg = pillars[el("inp-pillar").value];
+      if (cfg) {
+        el("inp-dw").value = cfg.dw;
+        el("inp-att").value = cfg.att;
+        el("inp-disp").value = cfg.disp;
+        el("inp-drop").value = cfg.drop;
+        updateCalculation();
+      }
+    });
+
+    [
+      "inp-retention", "inp-inputs", "inp-gross", "inp-negative",
+      "inp-horizon", "inp-dw", "inp-att", "inp-disp", "inp-drop",
+      "inp-rate", "inp-dy1", "inp-neg-checked", "inp-nominal", "inp-ev", "inp-rd", "inp-ad"
+    ].forEach((id) => {
+      el(id).addEventListener("input", updateCalculation);
+    });
+
+    function runCsvRecompute() {
+      const isCustom = el("csv-scale").value === "CUSTOM";
+      el("csv-custom-dir-wrap").style.display = isCustom ? "block" : "none";
+      el("csv-custom-mcid-wrap").style.display = isCustom ? "block" : "none";
+      if (!state.lastCsvText) return;
+      try {
+        state.lastCohort = parseAndAnalyzeCsv(state.lastCsvText);
+        renderCsvStatus(state.lastCohort, null);
+      } catch (err) {
+        state.lastCohort = null;
+        renderCsvStatus(null, err.message);
+      }
+    }
+
+    ["csv-scale", "csv-custom-dir", "csv-custom-mcid", "csv-unit-proxy"].forEach((id) => {
+      el(id).addEventListener("input", runCsvRecompute);
+      el(id).addEventListener("change", runCsvRecompute);
+    });
+
+    el("csv-file").addEventListener("change", (ev) => {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.lastCsvText = String(reader.result || "");
+        runCsvRecompute();
+      };
+      reader.readAsText(file);
+    });
+
+    el("btn-csv-demo").addEventListener("click", () => {
+      el("csv-scale").value = "PHQ-9";
+      state.lastCsvText = SAMPLE_PHQ9_CSV;
+      runCsvRecompute();
+    });
+
+    el("btn-csv-sample").addEventListener("click", () => {
+      const blob = new Blob([SAMPLE_PHQ9_CSV], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "sample_phq9_cohort.csv";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    el("btn-csv-apply").addEventListener("click", () => {
+      if (!state.lastCohort) return;
+      if (state.lastCohort.isSwemwbs) {
+        el("inp-currency").value = "GBP";
+        el("inp-rate").value = 3.5;
+      }
+      el("inp-gross").value = Math.round(state.lastCohort.grossVal);
+      if (state.lastCohort.estDw !== null) {
+        el("inp-dw").value = Math.round(state.lastCohort.estDw * 100);
+      }
+      updateCalculation();
+    });
+
+    el("btn-export").addEventListener("click", () => {
+      const snapshot = updateCalculation();
+      const blob = new Blob([JSON.stringify({ preset: state.presetId, ...snapshot }, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `agentsroi_${state.presetId}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    renderLanguage();
+    applyPreset("soel_2026");
+  </script>
+</body>
+</html>

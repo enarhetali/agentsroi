@@ -1,0 +1,17 @@
+# Exclude third-party full-text PDFs (copyright / repo bloat)
+pdfs/
+*.pdf
+
+# Exclude local API license notice logs and scratch files
+.licenses/
+.antislop-pixel/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.vscode/

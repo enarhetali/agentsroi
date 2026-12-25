@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Masterclass SROI Riset Psikologi &amp; Sosial-Humaniora (Konteks Indonesia)</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+</head>
+<body class="bg-[#0f172a] text-[#f8fafc] antialiased m-0 p-3 sm:p-5">
+  <div class="max-w-[1320px] mx-auto space-y-3">
+    <!-- Bar Presenter -->
+    <header class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+      <div class="flex flex-wrap items-center gap-2">
+        <span id="deck-badge" class="px-2.5 py-1 rounded-md bg-[#1e2761] text-[#cadcfc] font-semibold tracking-wide">SLIDE UTAMA</span>
+        <span id="slide-counter" class="font-mono tabular-nums text-[#cbd5e1] font-semibold">1 / 18</span>
+        <select id="slide-jump" onchange="jumpToSlide(this.value)" class="bg-[#1e293b] text-[#e2e8f0] border border-[#334155] rounded-md px-2.5 py-1 text-xs max-w-[260px] sm:max-w-[340px]" title="Lompat ke Slide"></select>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5">
+        <button id="tab-deck" onclick="switchMode('deck')" class="px-3 py-1.5 rounded-md font-medium bg-[#3b82f6] text-white">Slide (18 + 9 Backup)</button>
+        <button id="tab-clinic" onclick="switchMode('clinic')" class="px-3 py-1.5 rounded-md font-medium bg-[#0f766e] text-white hover:bg-[#115e59]">Klinik Riset Peserta</button>
+        <button id="tab-calc" onclick="switchMode('calc')" class="px-3 py-1.5 rounded-md font-medium bg-[#1e293b] text-[#cbd5e1] hover:bg-[#334155]">Lab Sensitivitas &amp; WELLBY</button>
+        <button id="tab-matrix" onclick="switchMode('matrix')" class="px-3 py-1.5 rounded-md font-medium bg-[#1e293b] text-[#cbd5e1] hover:bg-[#334155]">Matriks Proposal</button>
+        <button id="tab-faq" onclick="switchMode('faq')" class="px-3 py-1.5 rounded-md font-medium bg-[#1e293b] text-[#cbd5e1] hover:bg-[#334155]">FAQ &amp; Audit FPsi-UI</button>
+        <button id="toggle-notes" onclick="toggleNotes()" class="px-3 py-1.5 rounded-md font-medium bg-[#1e293b] text-[#cbd5e1] hover:bg-[#334155]">Catatan</button>
+        <button onclick="toggleFullscreen()" class="px-2.5 py-1.5 rounded-md font-medium bg-[#1e293b] text-[#cbd5e1] hover:bg-[#334155]" title="Layar Penuh">⛶</button>
+      </div>
+    </header>
+
+    <!-- PANGGUNG SLIDE 16:9 -->
+    <main id="view-deck" class="space-y-3">
+      <div id="slide-frame" class="relative w-full min-h-[600px] aspect-[16/9] rounded-2xl shadow-2xl overflow-hidden flex flex-col justify-between p-7 sm:p-11 transition-colors duration-300 bg-[#1e2761] text-white">
+        <!-- Header Slide -->
+        <div class="flex items-center justify-between text-xs sm:text-sm opacity-85 shrink-0">
+          <span id="slide-kicker" class="uppercase tracking-widest font-semibold"></span>
+          <div class="flex items-center gap-2">
+            <span id="slide-block" class="font-mono"></span>
+            <button id="btn-return-main" onclick="returnToMainSlide()" class="hidden px-3 py-1 rounded-full bg-[#f59e0b] text-[#0f172a] font-sans font-bold text-xs shadow hover:opacity-90">← Kembali ke Slide Utama</button>
+          </div>
+        </div>
+
+        <!-- Konten Utama -->
+        <div class="my-auto py-3 space-y-4 overflow-y-auto max-h-full pr-1">
+          <h2 id="slide-title" class="text-2xl sm:text-3xl font-bold tracking-tight leading-snug"></h2>
+          <div id="slide-visual"></div>
+        </div>
+
+        <!-- Footer, Sitasi & Tombol Backup -->
+        <div class="flex flex-wrap items-center justify-between gap-3 text-xs opacity-95 pt-3 border-t border-current/15 shrink-0">
+          <div id="slide-citation" class="font-mono truncate max-w-[68%]"></div>
+          <div class="flex items-center gap-2.5 shrink-0">
+            <button id="btn-open-backup" onclick="openLinkedBackup()" class="hidden px-3 py-1 rounded-full bg-[#065a82] text-white font-sans font-semibold text-xs hover:opacity-90 shadow"></button>
+            <span id="slide-timing" class="font-mono opacity-80"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigasi & Progres -->
+      <div class="flex items-center justify-between gap-4">
+        <button onclick="prevSlide()" class="px-4 py-2 rounded-lg bg-[#1e293b] hover:bg-[#334155] text-xs sm:text-sm font-medium text-[#e2e8f0]">← Sebelumnya</button>
+        <div class="flex-1 h-2 bg-[#1e293b] rounded-full overflow-hidden">
+          <div id="progress-bar" class="h-full bg-[#3b82f6] transition-all duration-300" style="width: 5%"></div>
+        </div>
+        <button onclick="nextSlide()" class="px-4 py-2 rounded-lg bg-[#1e293b] hover:bg-[#334155] text-xs sm:text-sm font-medium text-[#e2e8f0]">Berikutnya →</button>
+      </div>
+
+      <!-- Laci Catatan Pembicara -->
+      <aside id="notes-panel" class="hidden bg-[#1e293b] border border-[#334155] rounded-xl p-5 text-sm text-[#e2e8f0]">
+        <div class="text-xs font-semibold uppercase tracking-wider text-[#94a3b8] mb-1.5">Catatan Pembicara</div>
+        <p id="slide-notes" class="leading-relaxed"></p>
+      </aside>
+    </main>
+
+    <!-- TAB KLINIK PRAKTIK LANGSUNG PESERTA (LIVE CLINIC 12 MENIT) -->
+    <section id="view-clinic" class="hidden bg-white text-[#0f172a] rounded-2xl p-6 sm:p-8 shadow-2xl space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#e2e8f0] pb-4">
+        <div>
+          <span class="px-2.5 py-0.5 rounded-full bg-[#ccfbf1] text-[#0f766e] text-xs font-bold uppercase tracking-wide">Live Clinic • 12 Menit</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-[#1e2761] mt-1">Meja Klinik SROI: Simulasikan Riset Peserta Secara Langsung</h2>
+          <p class="text-sm text-[#475569]">Isi data 1 sukarelawan peserta di bawah ini menggunakan patokan biaya resmi Indonesia untuk langsung memproyeksikan peta nilai sosialnya.</p>
+        </div>
+        <div class="flex flex-wrap gap-1.5 text-xs">
+          <button onclick="loadClinicExample('klinis')" class="px-3 py-1.5 rounded-md bg-[#eff6ff] text-[#1e2761] border border-[#bfdbfe] font-semibold">Contoh: Konseling Puskesmas</button>
+          <button onclick="loadClinicExample('psikometri')" class="px-3 py-1.5 rounded-md bg-[#eff6ff] text-[#1e2761] border border-[#bfdbfe] font-semibold">Contoh: Alat Skrining Baru</button>
+          <button onclick="loadClinicExample('humaniora')" class="px-3 py-1.5 rounded-md bg-[#eff6ff] text-[#1e2761] border border-[#bfdbfe] font-semibold">Contoh: Komunitas Budaya</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7">
+        <!-- Form Input Peserta -->
+        <div class="lg:col-span-6 space-y-4 text-sm">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-[#475569] mb-1">Judul Singkat Riset / Nama Dosen</label>
+              <input id="cl-title" type="text" value="Kelompok Konseling Stres Kerja Perawat RSUD" oninput="calcClinic()" class="w-full px-3 py-2 rounded-lg border border-[#cbd5e1] bg-[#f8fafc] font-medium" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-[#475569] mb-1">Total Biaya Hibah + Waktu Tim (Juta Rp)</label>
+              <input id="cl-cost" type="number" min="1" step="1" value="35" oninput="calcClinic()" class="w-full px-3 py-2 rounded-lg border border-[#cbd5e1] bg-[#f8fafc] font-mono font-bold" />
+            </div>
+          </div>
+
+          <!-- Outcome 1 -->
+          <div class="p-3.5 rounded-xl bg-[#f8fafc] border border-[#e2e8f0] space-y-2.5">
+            <div class="font-bold text-[#1e2761] text-xs uppercase tracking-wide">Perubahan Utama 1 (Outcome Penerima Manfaat)</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div class="sm:col-span-1">
+                <label class="block text-xs text-[#64748b] mb-0.5">Indikator Perubahan</label>
+                <input id="cl-o1-name" type="text" value="Skor Burnout / GAD-7 pulih" oninput="calcClinic()" class="w-full px-2.5 py-1.5 rounded border border-[#cbd5e1] bg-white text-xs" />
+              </div>
+              <div>
+                <label class="block text-xs text-[#64748b] mb-0.5">Jml Orang Membaik</label>
+                <input id="cl-o1-qty" type="number" min="0" value="28" oninput="calcClinic()" class="w-full px-2.5 py-1.5 rounded border border-[#cbd5e1] bg-white font-mono text-xs font-bold" />
+              </div>
+              <div>
+                <label class="block text-xs text-[#64748b] mb-0.5">Proksi Setara/Org (Jt Rp)</label>
+                <input id="cl-o1-px" type="number" min="0" step="0.1" value="1.8" oninput="calcClinic()" class="w-full px-2.5 py-1.5 rounded border border-[#cbd5e1] bg-white font-mono text-xs font-bold" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Outcome 2 -->
+          <div class="p-3.5 rounded-xl bg-[#f8fafc] border border-[#e2e8f0] space-y-2.5">
+            <div class="font-bold text-[#065a82] text-xs uppercase tracking-wide">Perubahan Utama 2 (Opsional — Jalur Independen, Bukan Double Count)</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div class="sm:col-span-1">
+                <label class="block text-xs text-[#64748b] mb-0.5">Indikator Perubahan</label>
+                <input id="cl-o2-name" type="text" value="Hari absen sakit berkurang" oninput="calcClinic()" class="w-full px-2.5 py-1.5 rounded border border-[#cbd5e1] bg-white text-xs" />
+              </div>
+              <div>
+                <label class="block text-xs text-[#64748b] mb-0.5">Jml Orang Membaik</label>
+                <input id="cl-o2-qty" type="number" min="0" value="35" oninput="calcClinic()" class="w-full px-2.5 py-1.5 rounded border border-[#cbd5e1] bg-white font-mono text-xs font-bold" />
+              </div>
+              <div>
+                <label class="block text-xs text-[#64748b] mb-0.5">Proksi Setara/Org (Jt Rp)</label>
+                <input id="cl-o2-px" type="number" min="0" step="0.1" value="0.6" oninput="calcClinic()" class="w-full px-2.5 py-1.5 rounded border border-[#cbd5e1] bg-white font-mono text-xs font-bold" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Potongan Kejujuran Ilmiah -->
+          <div class="grid grid-cols-3 gap-3 text-xs bg-[#f8fafc] p-3.5 rounded-xl border border-[#e2e8f0]">
+            <div>
+              <div class="flex justify-between mb-1"><span>Tanpa Program (DW)</span><span id="cl-dw-lbl" class="font-mono font-bold">20%</span></div>
+              <input id="cl-dw" type="range" min="0" max="70" step="5" value="20" oninput="calcClinic()" class="w-full accent-[#1e2761]" />
+            </div>
+            <div>
+              <div class="flex justify-between mb-1"><span>Peran Pihak Lain (ATT)</span><span id="cl-att-lbl" class="font-mono font-bold">20%</span></div>
+              <input id="cl-att" type="range" min="0" max="70" step="5" value="20" oninput="calcClinic()" class="w-full accent-[#1e2761]" />
+            </div>
+            <div>
+              <div class="flex justify-between mb-1"><span>Peluruhan/Thn</span><span id="cl-drop-lbl" class="font-mono font-bold">25%</span></div>
+              <input id="cl-drop" type="range" min="0" max="70" step="5" value="25" oninput="calcClinic()" class="w-full accent-[#1e2761]" />
+            </div>
+          </div>
+
+          <!-- Rujukan Cepat Proksi Resmi Indonesia -->
+          <div class="p-3 rounded-xl bg-[#eff6ff] border border-[#bfdbfe] text-xs text-[#1e293b] space-y-1">
+            <div class="font-bold text-[#1e2761]">Rujukan Cepat Proksi Resmi Indonesia:</div>
+            <div>• <strong>Klinis:</strong> Paket rawat jalan psikiatri/psikologi INA-CBGs (Permenkes 3/2023) / 6 sesi konseling RSUD ≈ <strong>Rp 1,5 – 2,4 Jt</strong></div>
+            <div>• <strong>Produktivitas:</strong> Upah rata-rata BPS Sakernas (~Rp 3,04 Jt/bln ≈ <strong>Rp 140rb – 250rb/hari kerja</strong> terselamatkan)</div>
+            <div>• <strong>Komunitas/Vokasi:</strong> Paket pelatihan keterampilan BLK / kursus setara ≈ <strong>Rp 1,5 – 3,0 Jt/orang</strong></div>
+            <div>• <strong>Input Waktu Dosen/Ahli:</strong> Standar Biaya Masukan Kemenkeu (PMK 32/2025) &amp; upah enumerator lokal</div>
+          </div>
+        </div>
+
+        <!-- Hasil Visual Waterfall Klinik -->
+        <div class="lg:col-span-6 space-y-4">
+          <div class="p-5 rounded-2xl bg-[#0f172a] text-white space-y-4">
+            <div class="flex items-center justify-between border-b border-white/15 pb-2.5">
+              <div>
+                <div class="text-xs text-[#94a3b8] uppercase tracking-wider">Peta Dampak Simulasi</div>
+                <div id="cl-out-title" class="text-base font-bold text-white mt-0.5">Kelompok Konseling Stres Kerja Perawat RSUD</div>
+              </div>
+              <span class="px-2.5 py-1 rounded bg-white/10 font-mono text-xs text-[#93c5fd]">SRTP ID = 6,1%</span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3">
+              <div class="p-3 rounded-xl bg-white/10">
+                <div class="text-xs text-[#cbd5e1]">Nilai Kotor Thn 1</div>
+                <div id="cl-gross" class="text-xl font-bold font-mono mt-1">Rp 71,4 Jt</div>
+              </div>
+              <div class="p-3 rounded-xl bg-white/10">
+                <div class="text-xs text-[#cbd5e1]">Rasio Tahun 1</div>
+                <div id="cl-r1" class="text-xl font-bold font-mono text-[#93c5fd] mt-1">1,31 : 1</div>
+              </div>
+              <div class="p-3 rounded-xl bg-[#0f766e]">
+                <div class="text-xs text-[#ccfbf1] font-semibold">Rasio 3 Tahun</div>
+                <div id="cl-r3" class="text-xl font-bold font-mono text-white mt-1">2,71 : 1</div>
+              </div>
+            </div>
+
+            <!-- SVG Waterfall Chart -->
+            <div id="cl-waterfall" class="bg-white rounded-xl p-3 text-[#0f172a]"></div>
+
+            <div id="cl-verdict" class="text-xs sm:text-sm text-[#e2e8f0] leading-relaxed bg-white/10 p-3.5 rounded-xl"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB LAB SENSITIVITAS & WELLBY-PPP -->
+    <section id="view-calc" class="hidden bg-white text-[#0f172a] rounded-2xl p-6 sm:p-8 shadow-2xl space-y-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7">
+        <div class="lg:col-span-5 space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#e2e8f0] pb-3">
+            <h2 class="text-base sm:text-lg font-bold text-[#1e2761]">1. Simulator Sensitivitas Studi Terpublikasi</h2>
+            <select id="preset-select" onchange="applyPreset()" class="text-xs sm:text-sm bg-[#f8fafc] border border-[#cbd5e1] rounded-md px-2.5 py-1.5 font-medium">
+              <option value="soel">UI 2026: SOEL Papua Barat (Jt Rp)</option>
+              <option value="cipinang">UI 2025: Bimbel Luring Remaja Cipinang (Jt Rp)</option>
+              <option value="santri">Jombang 2026: Wirausaha Santri Tani (Jt Rp)</option>
+              <option value="nhs_swemwbs">UK 2026: NHS Mindfulness SWEMWBS (£/org)</option>
+              <option value="arts">UK 2019: Imagine Arts Panti Wreda (£rb)</option>
+            </select>
+          </div>
+          <div class="space-y-2.5 text-xs sm:text-sm">
+            <div><div class="flex justify-between mb-0.5"><span>Total Biaya &amp; Waktu Input (<span class="unit-lbl">Jt Rp</span>)</span><span id="val-inputs" class="font-mono font-bold">120</span></div><input id="in-inputs" type="range" min="10" max="1000" step="5" value="120" oninput="recalc()" class="w-full accent-[#1e2761]" /></div>
+            <div><div class="flex justify-between mb-0.5"><span>Nilai Kotor Tahun 1 (<span class="unit-lbl">Jt Rp</span>)</span><span id="val-gross" class="font-mono font-bold">143</span></div><input id="in-gross" type="range" min="20" max="3000" step="5" value="143" oninput="recalc()" class="w-full accent-[#1e2761]" /></div>
+            <div class="grid grid-cols-2 gap-3">
+              <div><div class="flex justify-between mb-0.5"><span>Tanpa Program (DW)</span><span id="val-dw" class="font-mono font-bold">15%</span></div><input id="in-dw" type="range" min="0" max="80" step="1" value="15" oninput="recalc()" class="w-full accent-[#1e2761]" /></div>
+              <div><div class="flex justify-between mb-0.5"><span>Peran Pihak Lain (ATT)</span><span id="val-att" class="font-mono font-bold">25%</span></div><input id="in-att" type="range" min="0" max="80" step="1" value="25" oninput="recalc()" class="w-full accent-[#1e2761]" /></div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div><div class="flex justify-between mb-0.5"><span>Pergeseran (DISP)</span><span id="val-disp" class="font-mono font-bold">0%</span></div><input id="in-disp" type="range" min="0" max="50" step="1" value="0" oninput="recalc()" class="w-full accent-[#1e2761]" /></div>
+              <div><div class="flex justify-between mb-0.5"><span>Peluruhan / Thn</span><span id="val-drop" class="font-mono font-bold">25%</span></div><input id="in-drop" type="range" min="0" max="70" step="5" value="25" oninput="recalc()" class="w-full accent-[#1e2761]" /></div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-0.5"><span>Tingkat Diskonto Tahunan (r)</span><span id="val-disc" class="font-mono font-bold">6.1%</span></div>
+              <input id="in-disc" type="range" min="0" max="12" step="0.1" value="6.1" oninput="recalc()" class="w-full accent-[#065a82]" />
+              <div class="text-[11px] text-[#64748b]">Patokan: 3,5% (Green Book UK) • <strong>6,1% (SRTP Indonesia)</strong> • 10% (SOC)</div>
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-span-7 space-y-4">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="p-3.5 rounded-xl bg-[#f8fafc] border border-[#e2e8f0]"><div class="text-xs text-[#64748b]">Porsi Dampak Murni</div><div id="out-retain" class="text-xl font-bold font-mono text-[#334155] mt-1">63.8%</div></div>
+            <div class="p-3.5 rounded-xl bg-[#f8fafc] border border-[#e2e8f0]"><div class="text-xs text-[#64748b]">Rasio Tahun 1</div><div id="out-ratio-y1" class="text-xl font-bold font-mono text-[#1e2761] mt-1">0.76 : 1</div></div>
+            <div class="p-3.5 rounded-xl bg-[#eff6ff] border border-[#bfdbfe]"><div class="text-xs text-[#1e2761] font-semibold">Rasio Nilai 3 Tahun</div><div id="out-ratio-3y" class="text-xl font-bold font-mono text-[#065a82] mt-1">1.58 : 1</div></div>
+            <div class="p-3.5 rounded-xl bg-[#f8fafc] border border-[#e2e8f0]"><div class="text-xs text-[#64748b]">Nilai Bersih (PV−Biaya)</div><div id="out-npv" class="text-xl font-bold font-mono text-[#0f766e] mt-1">+69.3</div></div>
+          </div>
+          <div id="pv-chart" class="w-full overflow-x-auto"></div>
+          <p id="calc-interpretation" class="text-xs sm:text-sm text-[#475569] border-t border-[#e2e8f0] pt-2.5"></p>
+        </div>
+      </div>
+
+      <!-- Kalkulator WELLBY-PPP -->
+      <div class="border-t-2 border-[#e2e8f0] pt-6">
+        <h2 class="text-base sm:text-lg font-bold text-[#065a82] mb-1">2. Konverter Kepuasan Hidup (Skala 0–10) ke Rupiah (WELLBY Disesuaikan Daya Beli Indonesia)</h2>
+        <p class="text-xs text-[#64748b] mb-4">Mengadaptasi patokan HM Treasury (2021) £13.000/WELLBY ke daya beli (PPP) dan pendapatan per kapita Indonesia agar tidak terjadi penggelembungan kurs mentah.</p>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-6 grid grid-cols-2 gap-4 text-xs sm:text-sm bg-[#f8fafc] p-4 rounded-xl border border-[#e2e8f0]">
+            <div><div class="flex justify-between mb-1"><span>Kenaikan Skor (0–10)</span><span id="wb-dls-v" class="font-mono font-bold">+0.40</span></div><input id="wb-dls" type="range" min="0.05" max="2.0" step="0.05" value="0.40" oninput="recalcWellby()" class="w-full accent-[#065a82]" /></div>
+            <div><div class="flex justify-between mb-1"><span>Bertahan Selama (Thn)</span><span id="wb-dur-v" class="font-mono font-bold">1.00 thn</span></div><input id="wb-dur" type="range" min="0.25" max="3.0" step="0.25" value="1.0" oninput="recalcWellby()" class="w-full accent-[#065a82]" /></div>
+            <div><div class="flex justify-between mb-1"><span>Kurs Daya Beli PPP (Rp/£)</span><span id="wb-ppp-v" class="font-mono font-bold">7.200</span></div><input id="wb-ppp" type="range" min="5000" max="20500" step="200" value="7200" oninput="recalcWellby()" class="w-full accent-[#065a82]" /></div>
+            <div><div class="flex justify-between mb-1"><span>Faktor Pendapatan (η)</span><span id="wb-eta-v" class="font-mono font-bold">1.30</span></div><input id="wb-eta" type="range" min="0.0" max="1.5" step="0.1" value="1.3" oninput="recalcWellby()" class="w-full accent-[#065a82]" /></div>
+          </div>
+          <div class="lg:col-span-6 grid grid-cols-3 gap-3 text-xs sm:text-sm">
+            <div class="p-3.5 rounded-xl bg-[#f8fafc] border border-[#e2e8f0]"><div class="text-xs text-[#64748b]">1 Poin × 1 Tahun (1 WELLBY)</div><div id="wb-unit" class="text-lg font-bold font-mono text-[#1e2761] mt-1">Rp 18,0 Jt</div><div id="wb-range" class="text-[11px] font-mono text-[#64748b] mt-0.5">[13,9 – 22,2 Jt]</div></div>
+            <div class="p-3.5 rounded-xl bg-[#eff6ff] border border-[#bfdbfe]"><div class="text-xs text-[#1e2761] font-semibold">Nilai per Orang (Linear)</div><div id="wb-lin" class="text-lg font-bold font-mono text-[#065a82] mt-1">Rp 7,21 Jt</div><div class="text-[11px] text-[#475569] mt-0.5">Standar efek moderat</div></div>
+            <div class="p-3.5 rounded-xl bg-[#f8fafc] border border-[#e2e8f0]"><div class="text-xs text-[#64748b]">Nilai Konservatif (CS)</div><div id="wb-cs" class="text-lg font-bold font-mono text-[#0f766e] mt-1">Rp 6,53 Jt</div><div class="text-[11px] text-[#64748b] mt-0.5">Jika kenaikan &gt; 0,5 poin</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB MATRIKS PROPOSAL -->
+    <section id="view-matrix" class="hidden bg-white text-[#0f172a] rounded-2xl p-6 sm:p-8 shadow-2xl space-y-5">
+      <h2 class="text-lg sm:text-xl font-bold text-[#1e2761] border-b border-[#e2e8f0] pb-2">Templat Matriks Luaran/Outcome Proposal Hibah Siap-SROI (Konteks Indonesia)</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-[#1e2761] text-white">
+              <th class="p-3">Bidang &amp; Jenis SROI</th><th class="p-3">Siapa yang Berubah</th><th class="p-3">Alat Ukur &amp; Syarat Hitung</th><th class="p-3">Sumber Proksi Resmi Indonesia</th><th class="p-3">Cara Ukur DW &amp; ATT</th><th class="p-3">Horison &amp; Diskonto</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#e2e8f0]">
+            <tr><td class="p-3 font-semibold">Psikologi Klinis (Tier 1 • Evaluative)</td><td class="p-3">Klien/pasien + RS/instansi</td><td class="p-3">PHQ-9 / GAD-7 / SWEMWBS (melewati batas pulih klinis)</td><td class="p-3">Tarif INA-CBGs (Permenkes 3/2023) + upah kerja BPS Sakernas</td><td class="p-3">Kelompok <em>waitlist</em> + kuesioner obat/terapi lain</td><td class="p-3 font-mono">1–3 Thn (SRTP 6,1%)</td></tr>
+            <tr><td class="p-3 font-semibold">Sains &amp; Psikometri (Tier 2 • Forecast)</td><td class="p-3">Populasi uji + klinisi pengguna</td><td class="p-3">Validitas CFA/IRT + skala atribusi 0/25/50/75%</td><td class="p-3">Waktu asesmen dihemat × standar biaya pakar (PMK SBM)</td><td class="p-3">Dibanding waktu asesmen manual standar</td><td class="p-3 font-mono">Kematangan + Forecast 3 Thn</td></tr>
+            <tr><td class="p-3 font-semibold">Terapan (Tier 1 • Hybrid)</td><td class="p-3">Warga/operator, kelompok usaha, siswa</td><td class="p-3">Pre-post berpasangan + catatan produksi/kehadiran</td><td class="p-3">Tarif pelatihan BLK/lokal, biaya transpor dihemat, omzet bersih</td><td class="p-3">Kondisi sebelum program + porsi peran Dinas/Desa</td><td class="p-3 font-mono">3 Thn (SRTP 6,1%)</td></tr>
+            <tr><td class="p-3 font-semibold">Sosial-Humaniora (Tier 2 / Evaluative)</td><td class="p-3">Komunitas budaya/lansia + fasilitator</td><td class="p-3">Kehadiran rutin (≥2 kuartal) + skala kesepian + diari</td><td class="p-3">Iuran sanggar/klub sosial lokal setara (catat jam relawan di Input!)</td><td class="p-3">Pertanyaan penutup survei + cek beban negatif</td><td class="p-3 font-mono">1–3 Thn (SRTP 6,1%)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB FAQ & AUDIT LAPORAN FPsi-UI -->
+    <section id="view-faq" class="hidden bg-white text-[#0f172a] rounded-2xl p-6 sm:p-8 shadow-2xl space-y-8">
+      <div class="border-b border-[#e2e8f0] pb-4">
+        <span class="px-2.5 py-0.5 rounded-full bg-[#eff6ff] text-[#1e2761] text-xs font-bold uppercase tracking-wide">Diskusi Metodologi &amp; Telaah Teknis</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-[#1e2761] mt-1">FAQ Standar Pemilihan Indikator SROI &amp; Audit 3 Kasus Laporan FPsi-UI (2015–2025)</h2>
+        <p class="text-sm text-[#475569] mt-1">Ringkasan rujukan metodologis untuk forum diskusi fakultas, disertai hasil verifikasi aritmetika dan telaah teknis atas Box 1–3 pada Laporan Dampak Sosial FPsi-UI.</p>
+      </div>
+
+      <!-- BAGIAN 1: FAQ STANDAR SROI -->
+      <div class="space-y-4">
+        <h3 class="text-base sm:text-lg font-bold text-[#065a82]">Bagian 1: FAQ Standar Pemilihan Indikator, Proksi &amp; Kontrafaktual</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+          <div class="p-4 rounded-xl bg-[#f8fafc] border border-[#e2e8f0] space-y-2">
+            <div class="font-bold text-[#1e2761]">1. Apa standar resmi memilih indikator outcome?</div>
+            <ul class="space-y-1.5 text-[#334155] list-disc pl-4">
+              <li><strong>Outcome, bukan Output:</strong> Ukur <em>perubahan kondisi</em> (skor PHQ-9 pulih, hari kerja selamat, jam kerja hemat), bukan jumlah peserta hadir.</li>
+              <li><strong>Syarat Kuantitas × Kualitas (Krlev dkk., 2013):</strong> Hitung hanya peserta yang melewati ambang klinis/bermakna. Jika memakai skala Likert tanpa cut-off klinis, pakai bobot proporsional <strong>Engel dkk. (2026)</strong> (0% / 25% / 50% / 75%).</li>
+              <li><strong>Bebas Double Counting:</strong> Jangan memonetisasi konstruk antara (mis. <em>self-efficacy</em>) sekaligus kejadian hilirnya (mis. pendapatan naik) untuk orang dan periode yang sama.</li>
+              <li><strong>Catat Dampak Negatif:</strong> Uji apakah ada beban baru (kelelahan kader, distres, atau pergeseran beban layanan).</li>
+            </ul>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[#f8fafc] border border-[#e2e8f0] space-y-2">
+            <div class="font-bold text-[#1e2761]">2. Bagaimana memilih proksi finansial yang sah di Indonesia?</div>
+            <ul class="space-y-1.5 text-[#334155] list-disc pl-4">
+              <li><strong>Prioritas 1 (Biaya Nyata Dihindari):</strong> Tarif INA-CBGs (<strong>Permenkes 3/2023</strong>), upah rata-rata <strong>BPS Sakernas</strong> (~Rp 3,04 Jt/bln), gaji ASN/Polri (PP/Perpres), serta <strong>PMK SBM Kemenkeu</strong> (39/2024 &amp; 32/2025).</li>
+              <li><strong>Prioritas 2 (Pengganti Pasar / WTP):</strong> Tarif konseling/les/kursus setara atau studi WTP lokal (wajib disesuaikan inflasi ke tahun dasar evaluasi).</li>
+              <li><strong>Prioritas 3 (WELLBY-PPP):</strong> Untuk konstruk kesejahteraan murni tanpa biaya pasar, konversi skor kepuasan hidup 0–10 memakai patokan PPP Indonesia (<strong>~Rp 18,0 Jt/WELLBY</strong> pada η = 1,3), jangan pakai kurs mentah £13.000 Inggris.</li>
+              <li><strong>Larangan Keras:</strong> Jangan memakai nilai hibah atau biaya per peserta sebagai proksi outcome.</li>
+            </ul>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[#f8fafc] border border-[#e2e8f0] space-y-2">
+            <div class="font-bold text-[#1e2761]">3. Bagaimana menentukan DW, ATT, DISP, Peluruhan &amp; Diskonto?</div>
+            <ul class="space-y-1.5 text-[#334155] list-disc pl-4">
+              <li><strong>Deadweight (DW):</strong> Terbaik memakai kelompok kontrol/<em>waitlist</em> (DW ≈ 0% pada selisih bersih). Tanpa kontrol, pakai tren dasar atau asumsi konservatif 30%–50%.</li>
+              <li><strong>Attribution (ATT) &amp; Displacement (DISP):</strong> Tanyakan langsung ke penerima/mitra atau potong sesuai porsi kontribusi program mitra (jika kegiatan bersama).</li>
+              <li><strong>Rumus Multiplikatif:</strong> <code>Bersih = Kotor × (1 − DW) × (1 − ATT) × (1 − DISP)</code>.</li>
+              <li><strong>Diskonto &amp; Peluruhan:</strong> Pakai SRTP Indonesia <strong>6,1%</strong> (SII, 2026) untuk nilai Rupiah atau 1,5% untuk aliran WELLBY, dengan peluruhan tahunan 25%–50% untuk psikoedukasi singkat.</li>
+            </ul>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[#f8fafc] border border-[#e2e8f0] space-y-2">
+            <div class="font-bold text-[#1e2761]">4. Apa saja yang masuk Input, dan kapan SROI TIDAK boleh dihitung?</div>
+            <ul class="space-y-1.5 text-[#334155] list-disc pl-4">
+              <li><strong>Kelengkapan Input:</strong> Masukkan realisasi kas hibah <em>ditambah</em> kontribusi <em>in-kind</em> mitra, waktu dosen/panitia, ruang/alat, serta biaya pemeliharaan rutin (di <strong>penyebut</strong>, didiskonto).</li>
+              <li><strong>Kapan Berhenti di Tier 2 (Jangan Paksa Rasio SROI):</strong> Jika hanya ada data kehadiran (output), tidak ada jembatan kausal ke kejadian bernilai uang, atau sampel terlalu kecil (N &lt; 15) tanpa pembanding.</li>
+              <li><strong>Solusi:</strong> Laporkan <em>Reach</em>, <em>Effect Size</em> pre-post, <em>Cost-per-Participant</em>, atau uji impas (<em>break-even</em>) sesuai <strong>Tangga Bukti 7-Level</strong>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-[#eff6ff] border border-[#bfdbfe] text-xs sm:text-sm space-y-2">
+          <div class="font-bold text-[#1e2761]">5. Dari Mana Asal Angka Skor &amp; Rasio pada Contoh-Contoh di Deck Ini? (Sumber Empiris &amp; Kalibrasi Model)</div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-[#1e293b]">
+            <div>
+              <strong>• SOEL Papua Barat (Slide 14 &amp; Preset Lab):</strong><br/>
+              <em>Data Nyata Lapangan (Laporan Akhir Tim 11 Ekspedisi Patriot UI 2026, Subbab 4.1–4.4.7):</em> Skor pre-post 16 operator (<strong>4,07 → 4,68</strong>), 8 anggota KUB + 5 grup hidroponik aktif, 10 pedagang Pasar Nikiwar (vakum 11 thn), Skor Kematangan Outcome <strong>59/100</strong>, serta spesifikasi 3 thn + peluruhan 25%.<br/>
+              <em>Kalibrasi Ilustratif untuk Pelatihan:</em> Biaya input <strong>Rp 120 Jt</strong>, proksi kursus/usaha/transpor (Rp 3,0 / 3,6 / 4,8 Jt), serta DW 15% &amp; ATT 25% disusun sebagai model kalibrasi (→ Thn 1 <strong>0,76 : 1</strong>; 3 Thn @ SRTP 6,1% = <strong>1,58 : 1</strong>).
+            </div>
+            <div>
+              <strong>• Studi Terpublikasi (Angka Asli Penulis/Jurnal):</strong><br/>
+              <em>NHS Mindfulness (2026, N=39):</em> SWEMWBS <strong>22,9 → 26,3</strong>, biaya £463,63/org, rasio <strong>£2,35–£12,65 : £1</strong> (Friend dkk., 2026).<br/>
+              <em>BrainTrack (2026, N=2.339):</em> Bobot Likert 0/25/50/75% → efek 12,6%–31,0%, rasio 5 thn <strong>5,07 : 1</strong> (Engel dkk., 2026).<br/>
+              <em>Imagine Arts (2019, N=267):</em> 181 lansia × £413 <em>day care</em> − £778 stres seniman → <strong>1,07–1,20 : 1</strong>.<br/>
+              <em>Kasus Indonesia (Slide 11):</em> Boyolali <strong>2,50:1</strong>, Cipinang <strong>10,8:1</strong> vs <strong>5,26:1</strong>, Batik Kujur <strong>5,39:1</strong>, Stunting <strong>2,20:1</strong>, Baduy <strong>2,46:1</strong>, Santri Tani <strong>4,57:1</strong>, Ketapang <strong>5,62:1</strong> — seluruhnya angka asli artikel ber-DOI.<br/>
+              <em>Contoh Klinis (40 Staf RS) &amp; Humaniora (30 Lansia):</em> Simulasi didaktik berpatokan <strong>Permenkes 3/2023</strong> &amp; <strong>BPS Sakernas</strong>.
+            </div>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-[#f8fafc] border border-[#e2e8f0] text-xs sm:text-sm space-y-3">
+          <div class="font-bold text-[#1e2761]">6. Definisi Resmi Tier 1 vs. Tier 2 &amp; Cara Menghitung Skor Kematangan Bukti Outcome (0–100)</div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="p-3 rounded-lg bg-[#dcfce7] border border-[#bbf7d0] text-[#14532d]">
+              <strong>Definisi TIER 1 (Evaluasi Dampak Moneter Penuh):</strong><br/>
+              Diperuntukkan bagi riset terapan maupun intervensi klinis lapangan yang <strong>outcome-nya sudah terukur nyata</strong> (ada data pre-post/kontrol &amp; jembatan kausal yang sah ke biaya lokal). Wajib melaporkan <strong>rentang rasio SROI 3 tahun</strong> (skenario konservatif s/d moderat), bukan angka tunggal Tahun 1.
+            </div>
+            <div class="p-3 rounded-lg bg-[#eff6ff] border border-[#bfdbfe] text-[#1e3a8a]">
+              <strong>Definisi TIER 2 (Evaluasi Kematangan Bukti &amp; Proyeksi):</strong><br/>
+              Diperuntukkan bagi <strong>riset dasar, pengembangan alat ukur/psikometri, humaniora, dan pilot rintisan</strong> yang belum memiliki data jangka panjang atau tidak tepat dipaksakan harga Rupiahnya. Dinilai lewat <strong>Skor Kematangan Bukti Outcome (0–100)</strong> + <em>Forecast SROI</em> (proyeksi jika kelak diadopsi).
+            </div>
+          </div>
+          <p class="text-[#334155]"><strong>Rubrik Skor Kematangan (0–100)</strong> merupakan <em>usulan operasionalisasi internal fakultas</em> (diadaptasi dari SOEL UI &amp; Tangga Bukti 7-Level FPsi-UI; SVI internasional tidak menerbitkan skor 0–100), terdiri dari 4 dimensi (masing-masing 0–25 poin): (1) <strong>Kekuatan Bukti</strong> (output=5, pre-post valid=15, ada kontrol=25), (2) <strong>Adopsi &amp; Implementasi Mitra</strong> (prototipe=10, uji coba=18, dipakai aktif mitra/klinik=25), (3) <strong>Kesiapan Data SROI</strong> (hanya kas=5, ada log jam/in-kind=15, lengkap dgn DW/ATT=25), dan (4) <strong>Keberlanjutan</strong> (berhenti=5, ada SOP/kader=15, mandiri &gt;1 thn=25). Kategori: <strong>0–39</strong> (Rintisan), <strong>40–69</strong> (Sedang, mis. SOEL <strong>59/100</strong> → siap <em>Forecast/Hybrid SROI</em>), <strong>70–100</strong> (Matang → siap <em>Evaluative SROI</em> Tier 1). Lihat juga <strong>Slide 17 &amp; Backup B9</strong>.</p>
+        </div>
+      </div>
+
+      <!-- BAGIAN 2: AUDIT 3 KASUS LAPORAN FPsi-UI -->
+      <div class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-base sm:text-lg font-bold text-[#065a82]">Bagian 2: Hasil Audit Teknis 3 Contoh SROI pada Laporan Dampak Sosial FPsi-UI (2015–2025)</h3>
+          <span class="px-2.5 py-1 rounded-md bg-[#dcfce7] text-[#166534] text-xs font-semibold">Bingkai Laporan: Sangat Jujur &amp; Sesuai Standar Internasional</span>
+        </div>
+        <p class="text-xs sm:text-sm text-[#475569]">Secara keseluruhan, laporan tim Data Center FPsi-UI sudah <strong>sangat tepat dan jujur secara metodologis</strong> karena menolak pemaksaan KPI <code>SROI &gt; 1</code> untuk program riset/intervensi, menguraikan 6 keterbatasan SROI psikologi, dan mengusulkan <strong>Tangga Bukti 7-Level</strong>. Namun, ketiga Box berikut berfungsi sebagai <strong>latihan ilustratif/proyeksi</strong>, bukan SROI empiris final:</p>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-[#1e2761] text-white">
+                <th class="p-3">Kasus di Laporan</th>
+                <th class="p-3">Verifikasi Aritmetika</th>
+                <th class="p-3">Yang Sudah Tepat</th>
+                <th class="p-3">Celah Teknis yang Perlu Dicatat / Diperbaiki</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#e2e8f0]">
+              <tr class="align-top">
+                <td class="p-3 font-semibold">Box 1: R34 (Mindfulness SMA) &amp; R55 (Keselamatan Jalan) <span class="block text-xs font-normal text-[#64748b]">Hal. 20–22</span></td>
+                <td class="p-3"><span class="px-2 py-0.5 rounded bg-[#dcfce7] text-[#166534] font-bold text-xs">100% Tepat</span><div class="text-xs text-[#475569] mt-1">Faktor 3 thn (peluruhan 50%, r=5%) = <strong>1,62</strong> (tepat: 1,6219). Titik impas Δp 0,60 &amp; 4,61 poin akurat.</div></td>
+                <td class="p-3">Jujur memakai uji impas Δp (bukan mengarang rasio), membedakan DW 0% (R34 ber-kontrol) vs 30% (R55), dan berani menilai impas R55 (penurunan 90% relatif) <strong>tidak kredibel</strong>.</td>
+                <td class="p-3">Lompatan kausal jauh (skor kontrol diri/pengetahuan ke kecelakaan motor tidak diukur), proksi WTP Bandung belum disesuaikan inflasi, atribusi 100% terlalu tinggi, input hanya kas hibah, serta R55 punya selisih statistik internal (d=0,265 vs 0,65).</td>
+              </tr>
+              <tr class="align-top">
+                <td class="p-3 font-semibold">Box 2: Aplikasi IRRA (BNPT &amp; Densus 88) <span class="block text-xs font-normal text-[#64748b]">Hal. 22–26</span></td>
+                <td class="p-3"><span class="px-2 py-0.5 rounded bg-[#dcfce7] text-[#166534] font-bold text-xs">Tepat (2 Catatan)</span><div class="text-xs text-[#475569] mt-1">Input Rp 1,12 M, O1–O4 Rp 7,713 M/thn. Rasio 1 thn (6,89 / 6,56), 3 thn (18,75), 5 thn (29,82) tepat.</div></td>
+                <td class="p-3"><strong>Kasus terkuat:</strong> menggabungkan kas + in-kind mitra, mencegah <em>double count</em> poin insentif, memakai standar gaji konservatif (PP 7/2024 + Perpres 103/2018), dan uji sensitivitasnya jujur menunjukkan O4 menopang 98,2% nilai (tanpa O4 SROI = 0,12).</td>
+                <td class="p-3">1) Inkonsistensi diskonto: 1 thn (6,89) tanpa diskonto, sedangkan 3–5 thn mendiskonto thn 1 (6,56). 2) Biaya pemeliharaan Rp 200 Jt/thn di hal. 26 dipotong dari pembilang (29,04), padahal seharusnya masuk <strong>penyebut Input</strong> (5 thn menjadi <strong>16,82</strong>). 3) Peluruhan 0% &amp; asumsi 50% pengawasan fisik tergantikan butuh konfirmasi tertulis Densus 88.</td>
+              </tr>
+              <tr class="align-top">
+                <td class="p-3 font-semibold">Box 3: "Sehat di Usia Senja" (FIB &amp; FKG UI) <span class="block text-xs font-normal text-[#64748b]">Hal. 26–27</span></td>
+                <td class="p-3"><span class="px-2 py-0.5 rounded bg-[#dcfce7] text-[#166534] font-bold text-xs">100% Tepat</span><div class="text-xs text-[#475569] mt-1">RAB Rp 9,75 Jt; Dasar: 25 Jt × 0,6 × 0,7 / 1,05 = Rp 10 Jt → <strong>1,03</strong> (rentang 0,29–2,19) tepat.</div></td>
+                <td class="p-3">Mengakui secara transparan bahwa laporan sumber tidak punya data peserta maupun hasil, dan rentang lebar 0,29–2,19 membuktikan rapuhnya estimasi tanpa data outcome.</td>
+                <td class="p-3"><strong>Hanya ilustratif (tidak sah sebagai SROI empiris):</strong> 1) Output dihitung sebagai outcome (N=100 ditebak dari kotak makan RAB; Rp 250rb mematok harga aktivitas, bukan perubahan kesehatan). 2) Ketimpangan Input-Output: hanya RAB FPsi-UI di penyebut (tanpa biaya FKG UI, FIB UI, dokter gigi, waktu panitia), namun mengklaim nilai 100 peserta. Seharusnya berhenti di Level 1–2 Tangga Bukti.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const doiLink = (doi, label) => `<a href="https://doi.org/${doi}" target="_blank" rel="noopener" class="underline underline-offset-2 hover:opacity-80">${label || doi}</a>`;
+
+    let lastMainIndex = 0;
+
+    // 18 SLIDE UTAMA (RAMAH NON-MATEMATIKA, BESAR & JELAS) + 8 SLIDE BACKUP TEKNIS (INDEX 18..25)
+    const slides = [
+      // ==================== SLIDE UTAMA 1 - 18 ====================
+      {
+        isBackup: false, theme: "navy", block: "Blok I • Pengantar", timing: "00–04 mnt", kicker: "Lokakarya Metodologi (90 Menit)",
+        title: "Mengukur Nilai Sosial (SROI) dalam Riset Psikologi &amp; Sosial-Humaniora",
+        citation: "Berbasis 16 Literatur Internasional + 7 Studi Empiris &amp; Regulasi Resmi Indonesia",
+        notes: "Yang kami hormati Prof. dan Bapak/Ibu sejawat peneliti. Dalam sesi ini kita membedah kerangka SROI secara jernih dan proporsional tanpa membebani layar utama dengan notasi rumit; penurunan rumus ekonometrika lengkap tersedia di Slide Backup.",
+        visual: `
+          <p class="text-base sm:text-xl text-[#cadcfc] max-w-4xl leading-relaxed">Bagaimana menerjemahkan penurunan depresi, validasi alat ukur, pemberdayaan komunitas, dan pelestarian budaya ke dalam nilai sosial yang jujur, masuk akal, dan diakui pembuat kebijakan.</p>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 pt-4 text-sm">
+            <div class="p-4 rounded-xl bg-white/10 border border-white/15"><div class="font-bold text-base mb-1">Psikologi Klinis</div><div class="text-[#cadcfc]">Pemulihan gejala &amp; hari kerja terselamatkan</div></div>
+            <div class="p-4 rounded-xl bg-white/10 border border-white/15"><div class="font-bold text-base mb-1">Sains &amp; Alat Ukur</div><div class="text-[#cadcfc]">Efisiensi skrining &amp; inovasi digital</div></div>
+            <div class="p-4 rounded-xl bg-white/10 border border-white/15"><div class="font-bold text-base mb-1">Terapan</div><div class="text-[#cadcfc]">Inklusi disabilitas, sekolah &amp; ekonomi lokal</div></div>
+            <div class="p-4 rounded-xl bg-white/10 border border-white/15"><div class="font-bold text-base mb-1">Sosial-Humaniora</div><div class="text-[#cadcfc]">Identitas budaya, seni &amp; lansia</div></div>
+          </div>`
+      },
+      {
+        isBackup: false, theme: "light", block: "Blok I • Mengapa SROI?", timing: "04–08 mnt", kicker: "Masalah Komunikasi Riset",
+        title: "Mengapa Skor Statistik Saja Sering Kalah di Meja Anggaran?",
+        citation: `Banke-Thomas dkk. (2015) ${doiLink("10.1186/s12889-015-1935-7")} • Maier dkk. (2015) ${doiLink("10.1007/s11266-014-9490-x")}`,
+        backupIdx: 18, backupLabel: "🔍 Backup B1: Perbedaan CEA, CBA & SROI →",
+        notes: "Jurnal akademik berbicara dalam p-value dan Cohen's d, sedangkan pengambil kebijakan bertanya: setiap Rp 1 dana publik menghasilkan manfaat sosial berapa besar, dan untuk siapa saja?",
+        visual: `
+          <div class="grid grid-cols-3 gap-4 items-stretch text-sm sm:text-base">
+            <div class="p-5 rounded-xl bg-[#f8fafc] border border-[#e2e8f0] space-y-2">
+              <div class="font-bold text-[#1e2761] text-lg">Bahasa Akademisi</div>
+              <p class="text-[#475569] leading-relaxed">"Skor kecemasan turun signifikan (<em>p &lt; 0,01</em>) dan narasi wawancara menunjukkan tumbuhnya rasa bermakna."</p>
+            </div>
+            <div class="p-5 rounded-xl bg-[#1e2761] text-white flex flex-col justify-center text-center space-y-2">
+              <div class="font-bold text-lg">Jembatan SROI</div>
+              <p class="text-[#cadcfc] leading-relaxed">Menerjemahkan perubahan nyata lintas-pihak ke satuan nilai yang dipahami publik, <strong>tanpa membuang cerita kualitatifnya</strong>.</p>
+            </div>
+            <div class="p-5 rounded-xl bg-[#f8fafc] border border-[#e2e8f0] space-y-2">
+              <div class="font-bold text-[#065a82] text-lg">Bahasa Pembuat Kebijakan</div>
+              <p class="text-[#475569] leading-relaxed">"Setiap Rp 1 biaya program menghasilkan Rp 2,50 manfaat kesehatan, penghematan layanan, dan produktivitas warga."</p>
+            </div>
+          </div>`
+      },
+      {
+        isBackup: false, theme: "light", block: "Blok I • Prinsip Dasar", timing: "08–12 mnt", kicker: "Etika &amp; Epistemologi",
+        title: "Apa Itu SROI (dan Apa yang Bukan SROI)",
+        citation: `Nicholls dkk. (2012) • Maier dkk. (2015) ${doiLink("10.1007/s11266-014-9490-x")}`,
+        notes: "Penting untuk menenangkan kolega humaniora dan klinis: SROI bukan menjual martabat manusia di pasar. Jika suatu dampak tidak etis diberi harga, SROI mengizinkan pelaporan kualitatif berdampingan.",
+        visual: `
+          <div class="grid grid-cols-2 gap-5 text-sm sm:text-base">
+            <div class="p-5 rounded-xl bg-[#eff6ff] border border-[#bfdbfe] space-y-2">
+              <div class="text-xs font-bold uppercase tracking-wider text-[#1e2761]">SROI Adalah...</div>
+              <p class="text-[#1e293b] leading-relaxed">Metode campuran (<em>mixed-methods</em>) yang mendengarkan siapa saja yang berubah, membuktikannya dengan alat ukur yang valid, lalu menaksir nilainya lewat <strong>padanan biaya nyata</strong> secara jujur.</p>
+            </div>
+            <div class="p-5 rounded-xl bg-[#fef2f2] border border-[#fecaca] space-y-2">
+              <div class="text-xs font-bold uppercase tracking-wider text-[#990011]">SROI Bukan...</div>
+              <p class="text-[#1e293b] leading-relaxed">Klaim bahwa kebahagiaan atau budaya bisa diperjualbelikan. <strong>Angka rasio tunggal tanpa cerita kualitatif dan tanpa uji kejujuran asumsi tidak sah secara ilmiah.</strong></p>
+            </div>
+          </div>`
+      },
+      {
+        isBackup: false, theme: "navy", block: "Blok I • Jenis-Jenis SROI", timing: "12–16 mnt", kicker: "Pilih Sesuai Tahap Riset",
+        title: "3 Jenis Utama SROI &amp; Varian Hibridanya",
+        citation: `Banke-Thomas dkk. (2015) ${doiLink("10.1186/s12889-015-1935-7")} • Corvo dkk. (2022, N=284) ${doiLink("10.1108/medar-05-2021-1307")}`,
+        notes: "Riset dasar atau proposal hibah baru tidak perlu memaksakan Evaluative SROI. Prof. dan Bapak/Ibu dapat memilih Forecast SROI di tahap perancangan instrumen/proposal, Evaluative SROI setelah data terkumpul, atau Hybrid untuk memproyeksikan manfaat tahun ke-2 dan ke-3.",
+        visual: `
+          <div class="space-y-4 text-sm sm:text-base">
+            <div class="grid grid-cols-3 gap-4">
+              <div class="p-4 rounded-xl bg-white/10 border border-white/20 space-y-1.5">
+                <div class="text-xs font-bold uppercase text-[#93c5fd]">1. Evaluative SROI (~65% Studi)</div>
+                <div class="font-bold text-white">Mengukur yang Sudah Terjadi</div>
+                <p class="text-xs sm:text-sm text-[#cadcfc]">Dihitung setelah program selesai memakai data pre-post nyata (mis. terapi klinis 3 bulan atau pendampingan desa 1 tahun).</p>
+              </div>
+              <div class="p-4 rounded-xl bg-white/10 border border-white/20 space-y-1.5">
+                <div class="text-xs font-bold uppercase text-[#93c5fd]">2. Forecast SROI (~30% Studi)</div>
+                <div class="font-bold text-white">Memprediksi di Awal Proposal</div>
+                <p class="text-xs sm:text-sm text-[#cadcfc]">Dihitung saat menulis proposal atau merancang alat ukur baru: <em>"Jika target tercapai, berapa nilai sosial yang akan tercipta?"</em></p>
+              </div>
+              <div class="p-4 rounded-xl bg-[#065a82] border border-white/25 space-y-1.5">
+                <div class="text-xs font-bold uppercase text-[#ccfbf1]">3. Hybrid SROI (~5%+ Studi)</div>
+                <div class="font-bold text-white">Data Nyata Thn 1 + Proyeksi</div>
+                <p class="text-xs sm:text-sm text-[#e2e8f0]">Mengukur hasil nyata Tahun 1, lalu memproyeksikan sisa manfaatnya selama 3–5 tahun ke depan (contoh: SOEL UI &amp; aplikasi BrainTrack).</p>
+              </div>
+            </div>
+            <div class="p-3 rounded-xl bg-black/20 border border-white/15 text-xs sm:text-sm text-[#cadcfc]">
+              <strong>Varian Khusus di Literatur (Corvo dkk., 2022):</strong> <em>Wellbeing/WELLBY SROI</em> (berbasis kepuasan hidup), <em>Market-Replacement SROI</em> (berbasis harga layanan pasar lokal), <em>SuROI</em> (sosial + lingkungan), dan <em>HIA-SROI</em> (penilaian dampak kesehatan).
+            </div>
+          </div>`
+      },
+      {
+        isBackup: false, theme: "teal", block: "Blok I • Peluang Publikasi", timing: "16–20 mnt", kicker: "Mengapa Akademisi Dibutuhkan?",
+        title: "Peluang Emas Peneliti Indonesia di Jurnal Internasional",
+        citation: `Krlev dkk. (2013, N=114) ${doiLink("10.11588/heidok.00018758")} • Kadel dkk. (2022, N=42) ${doiLink("10.3389/fpubh.2022.965148")}`,
+        backupIdx: 25, backupLabel: "🔍 Backup B8: Statistik Audit 114 Studi →",
+        notes: "Selama ini SROI didominasi konsultan di Inggris tanpa desain riset yang kuat. Ketika dosen psikologi/humaniora masuk membawa kelompok pembanding dan alat ukur valid, naskahnya sangat diminati jurnal Q1!",
+        visual: `
+          <div class="grid grid-cols-3 gap-4 text-center">
+            <div class="p-5 rounded-xl bg-white/10 border border-white/15">
+              <div class="text-4xl font-bold font-mono">93%</div>
+              <div class="text-sm text-[#cadcfc] mt-2">Studi SROI kesehatan mental masih berupa laporan LSM non-jurnal (hanya 7% di jurnal ilmiah!)</div>
+            </div>
+            <div class="p-5 rounded-xl bg-white/10 border border-white/15">
+              <div class="text-4xl font-bold font-mono">97%</div>
+              <div class="text-sm text-[#cadcfc] mt-2">Studi SROI global <strong>tidak punya kelompok kontrol</strong> (keahlian utama peneliti kampus)</div>
+            </div>
+            <div class="p-5 rounded-xl bg-white/10 border border-white/15">
+              <div class="text-4xl font-bold font-mono">7,4%</div>
+              <div class="text-sm text-[#cadcfc] mt-2">Publikasi SROI dunia yang berasal dari Asia (konteks Indonesia masih sangat langka)</div>
+            </div>
+          </div>`
+      },
+      {
+        isBackup: false, theme: "light", block: "Blok II • Cara Hitung Tanpa Rumus Rumit", timing: "20–25 mnt", kicker: "Logika 4 Langkah",
+        title: "Cara Kerja Perhitungan SROI dalam Bahasa Sehari-hari",
+        citation: `Krlev dkk. (2013) ${doiLink("10.11588/heidok.00018758")} • Hutchinson dkk. (2019) ${doiLink("10.1136/bmjopen-2019-029789")}`,
+        backupIdx: 19, backupLabel: "🔍 Backup B2: Rumus Matematika Lengkap →",
+        notes: "Agar diskusi lintas-disiplin tetap ringkas, seluruh logika perhitungan SROI dapat diringkas dalam 4 tahap penyaringan kausal hingga tersisa dampak bersih yang dapat dipertanggungjawabkan.",
+        visual: `
+          <div class="space-y-4">
+            <svg viewBox="0 0 760 120" class="w-full h-auto">
+              <rect x="6" y="12" width="172" height="96" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+              <text x="92" y="38" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e2761">1. Nilai Kotor</text>
+              <text x="92" y="60" text-anchor="middle" font-size="11" fill="#475569">Jml Orang Membaik</text>
+              <text x="92" y="77" text-anchor="middle" font-size="11" fill="#475569">× Nilai Rupiah Setara</text>
+              <text x="92" y="96" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">Mis: Rp 100 Juta</text>
+
+              <line x1="182" y1="60" x2="200" y2="60" stroke="#1e2761" stroke-width="2" /><polygon points="198,55 207,60 198,65" fill="#1e2761" />
+
+              <rect x="210" y="12" width="172" height="96" rx="12" fill="#fef2f2" stroke="#fecaca" stroke-width="1.5" />
+              <text x="296" y="38" text-anchor="middle" font-size="13" font-weight="bold" fill="#990011">2. Potong Klaim Lebih</text>
+              <text x="296" y="60" text-anchor="middle" font-size="11" fill="#475569">− Pulih Sendiri (DW)</text>
+              <text x="296" y="77" text-anchor="middle" font-size="11" fill="#475569">− Peran Pihak Lain (ATT)</text>
+              <text x="296" y="96" text-anchor="middle" font-size="11" font-weight="bold" fill="#990011">Tersisa: Rp 60 Juta</text>
+
+              <line x1="386" y1="60" x2="404" y2="60" stroke="#1e2761" stroke-width="2" /><polygon points="402,55 411,60 402,65" fill="#1e2761" />
+
+              <rect x="414" y="12" width="168" height="96" rx="12" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5" />
+              <text x="498" y="38" text-anchor="middle" font-size="13" font-weight="bold" fill="#065a82">3. Efek Multi-Tahun</text>
+              <text x="498" y="60" text-anchor="middle" font-size="11" fill="#475569">+ Sisa Manfaat Thn 2–3</text>
+              <text x="498" y="77" text-anchor="middle" font-size="11" fill="#475569">(dikurangi peluruhan)</text>
+              <text x="498" y="96" text-anchor="middle" font-size="11" font-weight="bold" fill="#065a82">Total: Rp 130 Juta</text>
+
+              <line x1="586" y1="60" x2="604" y2="60" stroke="#1e2761" stroke-width="2" /><polygon points="602,55 611,60 602,65" fill="#1e2761" />
+
+              <rect x="614" y="12" width="140" height="96" rx="12" fill="#1e2761" />
+              <text x="684" y="38" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">4. Rasio SROI</text>
+              <text x="684" y="60" text-anchor="middle" font-size="11" fill="#cadcfc">Rp 130 Jt ÷ Biaya</text>
+              <text x="684" y="77" text-anchor="middle" font-size="11" fill="#cadcfc">(Mis. Biaya Rp 50 Jt)</text>
+              <text x="684" y="97" text-anchor="middle" font-size="13" font-weight="bold" fill="#93c5fd">= 2,60 : 1</text>
+            </svg>
+            <p class="text-sm text-[#475569] text-center"><strong>Aturan Emas:</strong> Hitung hanya orang yang <strong>benar-benar mengalami perubahan</strong> (melewati batas skor membaik), bukan sekadar jumlah daftar hadir peserta!</p>
+          </div>`
+      },
+      {
+        isBackup: false, theme: "light", block: "Blok II • Tiga Jebakan Umum", timing: "25–29 mnt", kicker: "Kejujuran Akuntansi Dampak",
+        title: "3 Kesalahan yang Membuat Hitungan SROI Ditolak Reviewer",
+        citation: `Pathak &amp; Dattani (2014) ${doiLink("10.1108/sej-06-2012-0019")} • Friend dkk. (2026) ${doiLink("10.3390/bs16020194")} • Bosco (2019) ${doiLink("10.1016/j.maturitas.2019.02.005")}`,
+        notes: "Tiga kesalahan klasik: (1) menghitung dua kali hal yang sama, (2) menyembunyikan biaya ruangan/waktu dosen/relawan sehingga rasio tampak besar palsu, dan (3) menyembunyikan efek samping negatif.",
+        visual: `
+          <div class="grid grid-cols-3 gap-4 text-sm">
+            <div class="p-4 rounded-xl bg-[#fef2f2] border border-[#fecaca] space-y-2">
+              <div class="font-bold text-[#990011] text-base">1. Menghitung Ganda</div>
+              <p class="text-[#1e293b] leading-relaxed">Jika terapi menurunkan <strong>kecemasan</strong> lalu membuat <strong>tidur lebih nyenyak</strong>, pilih salah satu saja! Itu satu rantai perubahan yang sama.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-[#f8fafc] border border-[#e2e8f0] space-y-2">
+              <div class="font-bold text-[#1e2761] text-base">2. Melupakan Biaya Tersembunyi</div>
+              <p class="text-[#475569] leading-relaxed">Waktu dosen, jam kerja relawan, dan pinjam ruangan gratis <strong>wajib dihitung sebagai Biaya Input</strong>. Di studi NHS (2026), memasukkan biaya ruang &amp; overhead memangkas SROI dari 4,27 menjadi 2,35.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-[#f8fafc] border border-[#e2e8f0] space-y-2">
+              <div class="font-bold text-[#065a82] text-base">3. Mengabaikan Dampak Negatif</div>
+              <p class="text-[#475569] leading-relaxed">86,8% studi lupa mencatat efek negatif. Jika peserta kelelahan atau fasilitator stres menghadapi grup besar, kurangkan nilainya secara jujur (Bosco &amp; Schneider, 2019).</p>
+            </div>
+          </div>`
+      },
+      {
+        isBackup: false, theme: "light", block: "Blok II • Mengubah Skor Jadi Rupiah", timing: "29–34 mnt", kicker: "Strategi Valuasi (Tahap 3)",
+        title: "3 Cara Sah Memberi Nilai Rupiah pada Perubahan Psikososial",
+        citation: `Frijters dkk. (2024) ${doiLink("10.1057/s41599-024-03229-5")} • <a href="https://assets.publishing.service.gov.uk/media/60fa9169d3bf7f0448719daf/Wellbeing_guidance_for_appraisal_-_supplementary_Green_Book_guidance.pdf" target="_blank" rel="noopener" class="underline">HM Treasury (2021)</a>`,
+        backupIdx: 20, backupLabel: "🔍 Backup B3: Rumus WELLBY & Pita SWEMWBS →",
+        notes: "Peneliti tidak mengarang harga. Pilih satu dari tiga jembatan valuasi ini yang paling dekat dengan jenis outcome riset Anda.",
+        visual: `
+          <div class="grid grid-cols-3 gap-4 text-sm">
+            <div class="p-4 rounded-xl bg-[#f8fafc] border border-[#e2e8f0] space-y-2">
+              <div class="px-2 py-0.5 rounded bg-[#dbeafe] text-[#1e2761] font-bold text-xs inline-block">Cara 1 • Paling Konkret</div>
+              <div class="font-bold text-base text-[#1e2761]">Penghematan Biaya Nyata</div>
+              <p class="text-[#475569] leading-relaxed">Berapa biaya layanan RS/BPJS, hari bolos kerja, atau ongkos transpor warga yang <strong>berhasil dicegah</strong> berkat intervensi Anda?</p>
+            </div>
+            <div class="p-4 rounded-xl bg-[#f8fafc] border border-[#e2e8f0] space-y-2">
+              <div class="px-2 py-0.5 rounded bg-[#ccfbf1] text-[#0f766e] font-bold text-xs inline-block">Cara 2 • Paling Populer</div>
+              <div class="font-bold text-base text-[#0f766e]">Biaya Layanan Setara</div>
+              <p class="text-[#475569] leading-relaxed">Jika warga harus membeli manfaat serupa di luar (mis. paket 6 sesi konseling psikolog, kursus keterampilan, atau klub lansia), berapa tarif lokalnya?</p>
+            </div>
+            <div class="p-4 rounded-xl bg-[#f8fafc] border border-[#e2e8f0] space-y-2">
+              <div class="px-2 py-0.5 rounded bg-[#fef3c7] text-[#92400e] font-bold text-xs inline-block">Cara 3 • Standar Kebijakan</div>
+              <div class="font-bold text-base text-[#92400e]">Skala Kepuasan Hidup (WELLBY)</div>
+              <p class="text-[#475569] leading-relaxed">Kenaikan <strong>+1 poin kepuasan hidup (0–10) selama 1 tahun</strong>. Setelah disesuaikan daya beli Indonesia, bernilai sekitar <strong>Rp 18 Juta/tahun</strong> (jangan dikali kurs mentah Inggris Rp 260 Jt!).</p>
+            </div>
+          </div>`
+      },
+      {
+        isBackup: false, theme: "navy", block: "Blok II • Patokan Resmi Indonesia", timing: "34–39 mnt", kicker: "Sumber Data Rupiah Terpercaya",
+        title: "5 Dokumen Resmi Indonesia untuk Mengambil Angka Rupiah &amp; Diskonto",
+        citation: `Permenkes 3/2023 • PMK 32/2025 • BPS Sakernas &amp; SPTK • <a href="https://socialinvestment.id/artikel/discount-rate-yang-tepat-untuk-sroi-di-indonesia/" target="_blank" rel="noopener" class="underline underline-offset-2 hover:opacity-80">SII (SRTP Indonesia)</a>`,
+        backupIdx: 22, backupLabel: "🔍 Backup B5: Mengapa SRTP 6,1% > BI-Rate? →",
+        notes: "Kelima dokumen regulasi dan statistik resmi Indonesia ini menjadi rujukan utama apabila reviewer jurnal atau komite hibah menanyakan dasar angka Rupiah maupun tingkat diskonto 6,1%.",
+        visual: `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+            <div class="p-3.5 rounded-xl bg-white/10 border border-white/20">
+              <div class="font-bold text-[#93c5fd]">1. Kesehatan &amp; Psikiatri — Permenkes No. 3 Tahun 2023</div>
+              <p class="text-[#e2e8f0] mt-0.5">Standar Tarif Pelayanan Kesehatan JKN (paket <strong>INA-CBGs</strong> rawat jalan/inap kode diagnosis jiwa <code>F00–F99</code> menurut kelas RS) &amp; Perda Tarif Poliklinik Psikologi RSUD.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white/10 border border-white/20">
+              <div class="font-bold text-[#93c5fd]">2. Produktivitas &amp; Hari Kerja — BPS Sakernas</div>
+              <p class="text-[#e2e8f0] mt-0.5">Publikasi resmi <em>Rata-rata Upah/Gaji Bersih Sebulan</em> BPS (~Rp 3,04 Jt/bln nasional atau spesifik provinsi/pendidikan) untuk menghitung nilai hari sakit &amp; penurunan fokus kerja.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white/10 border border-white/20">
+              <div class="font-bold text-[#93c5fd]">3. Biaya Waktu Tim &amp; Ahli — PMK SBM Kemenkeu</div>
+              <p class="text-[#e2e8f0] mt-0.5"><strong>PMK No. 39/2024 (TA 2025)</strong> &amp; <strong>PMK No. 32/2025 (TA 2026)</strong> tentang Standar Biaya Masukan untuk menilai jam kerja peneliti, narasumber, &amp; petugas lapangan.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#065a82] border border-white/25">
+              <div class="font-bold text-[#ccfbf1]">4. Kepuasan Hidup &amp; Tingkat Diskonto Sosial (SRTP)</div>
+              <p class="text-white mt-0.5">• Kuesioner 0–10: <strong>Survei Pengukuran Tingkat Kebahagiaan (SPTK) BPS</strong> &amp; panel <strong>IFLS</strong>.<br/>• Diskonto multi-tahun Indonesia: gunakan <strong>SRTP ≈ 6,1%</strong> (kajian ADB/Kemenkeu; lebih stabil daripada BI-Rate yang fluktuatif).</p>
+            </div>
+          </div>`
+      },
+      {
+        isBackup: false, theme: "light", block: "Blok II • Kejujuran Kausalitas", timing: "39–43 mnt", kicker: "Cara Menentukan Potongan Klaim",
+        title: "Bagaimana Mengetahui 'Tanpa Program' (DW) &amp; 'Peran Pihak Lain' (ATT)?",
+        citation: `Hutchinson dkk. (2019) ${doiLink("10.1136/bmjopen-2019-029789")} • Engel dkk. (2026) ${doiLink("10.1177/14713012261507465")}`,
+        notes: "Deadweight dan Attribution bukan angka tebakan dari langit. Ada 3 cara praktis mengambilnya langsung dari desain penelitian kita.",
+        visual: `
+          <div class="grid grid-cols-3 gap-4 text-sm">
+            <div class="p-4 rounded-xl bg-[#f8fafc] border border-[#e2e8f0] space-y-2">
+              <div class="font-bold text-[#1e2761] text-base">Cara Terbaik: Kelompok Kontrol</div>
+              <p class="text-[#475569] leading-relaxed">Jika di kelompok terapi 75% peserta pulih, sedangkan di kelompok <em>waitlist</em> (tanpa terapi) <strong>25% pulih sendiri</strong>, maka potongan <em>Deadweight</em> Anda persis <strong>25%</strong>.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-[#f8fafc] border border-[#e2e8f0] space-y-2">
+              <div class="font-bold text-[#065a82] text-base">Cara Praktis: Data Historis</div>
+              <p class="text-[#475569] leading-relaxed">Lihat tren sebelum Anda datang. Di SOEL Papua Barat, Pasar Nikiwar <strong>vakum 11 tahun</strong> tanpa aktivitas, sehingga peluang hidup sendiri tanpa fasilitasi sangat kecil (DW 15%).</p>
+            </div>
+            <div class="p-4 rounded-xl bg-[#f8fafc] border border-[#e2e8f0] space-y-2">
+              <div class="font-bold text-[#0f766e] text-base">Cara Survei: 2 Pertanyaan Post-Test</div>
+              <p class="text-[#475569] leading-relaxed">Tanyakan langsung ke peserta di akhir program: <em>"Apakah Anda juga memakai layanan/bantuan pihak lain?"</em> (Di studi aplikasi BrainTrack 2026, 14,5% memakai aplikasi lain → ATT = 14,5%).</p>
+            </div>
+          </div>`
+      },
+      {
+        isBackup: false, theme: "light", block: "Blok III • Bukti Kasus Indonesia", timing: "43–48 mnt", kicker: "6 Studi Terpublikasi ber-DOI di Indonesia",
+        title: "Peta Kasus Nyata SROI di Indonesia Lintas-Bidang",
+        citation: `${doiLink("10.22146/jsds.19248")} • ${doiLink("10.31849/yqqde954")} • ${doiLink("10.24198/share.v11i1.33210")} • ${doiLink("10.20473/mgi.v21i1.103-114")} • <a href="https://kesans.rifainstitute.com/index.php/kesans/article/view/744" target="_blank" rel="noopener" class="underline underline-offset-2 hover:opacity-80">KESANS (2026)</a>`,
+        backupIdx: 24, backupLabel: "🔍 Backup B7: Audit Kritis Studi Indonesia →",
+        notes: "Ini 6 studi Indonesia ber-DOI dari UGM, UI, Unpad, Unair, dan Jombang yang relevan langsung dengan psikologi sosial/disabilitas, pendidikan remaja marjinal, budaya lokal, dan kesehatan komunitas.",
+        visual: `
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs sm:text-sm">
+            <div class="p-3.5 rounded-xl bg-[#f8fafc] border border-[#e2e8f0]">
+              <div class="font-bold text-[#1e2761]">1. Disabilitas Boyolali (UGM, 2025)</div>
+              <p class="text-[#475569] mt-1">Kelompok <em>Kresna Patra</em>: pelatihan &amp; kerja tetap 67 penyandang disabilitas + kepercayaan diri → <strong class="font-mono text-[#065a82]">2,50 : 1</strong> (${doiLink("10.22146/jsds.19248", "JSDS")}).</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#f8fafc] border border-[#e2e8f0]">
+              <div class="font-bold text-[#1e2761]">2. Bimbel Remaja Cipinang (UI, 2025)</div>
+              <p class="text-[#475569] mt-1">Perbandingan bimbel pemuda marjinal Jaktim: <strong>Tatap Muka <span class="font-mono text-[#065a82]">10,8 : 1</span></strong> vs <strong>Daring <span class="font-mono text-[#065a82]">5,26 : 1</span></strong> (${doiLink("10.31849/yqqde954", "Nelson")}).</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#f8fafc] border border-[#e2e8f0]">
+              <div class="font-bold text-[#1e2761]">3. Budaya Batik Kujur (Unpad, 2021)</div>
+              <p class="text-[#475569] mt-1">Transformasi kebanggaan sejarah leluhur &amp; kohesi sosial warga → <strong class="font-mono text-[#065a82]">5,39 : 1</strong> (${doiLink("10.24198/share.v11i1.33210", "Share")}).</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#f8fafc] border border-[#e2e8f0]">
+              <div class="font-bold text-[#1e2761]">4. Gizi &amp; Puskesmas (Unair, 2026)</div>
+              <p class="text-[#475569] mt-1"><em>Desa Bebas Stunting</em> (<strong class="font-mono text-[#065a82]">2,20 : 1</strong>, ${doiLink("10.20473/mgi.v21i1.103-114", "MGI")}) &amp; 24 Puskesmas (<strong class="font-mono text-[#065a82]">1,37 : 1</strong>).</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#f8fafc] border border-[#e2e8f0]">
+              <div class="font-bold text-[#1e2761]">5. Kesehatan Adat Baduy (2026)</div>
+              <p class="text-[#475569] mt-1">Layanan optometri primer memulihkan produktivitas kerja warga Baduy → <strong class="font-mono text-[#065a82]">2,46 : 1</strong> (<a href="https://kesans.rifainstitute.com/index.php/kesans/article/view/744" target="_blank" rel="noopener" class="underline underline-offset-2 hover:opacity-80">KESANS</a>).</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#f8fafc] border border-[#e2e8f0]">
+              <div class="font-bold text-[#1e2761]">6. Santri Tani &amp; Sekolah (2026)</div>
+              <p class="text-[#475569] mt-1">Jombang (termasuk terapi ternak 2 warga ODGJ: <strong class="font-mono text-[#065a82]">4,57 : 1</strong>, ${doiLink("10.1088/1755-1315/1625/1/012009", "IOP")}) &amp; 40 sekolah Ketapang (<strong class="font-mono text-[#065a82]">5,62 : 1</strong>, ${doiLink("10.56393/mindset.v6i2.4227", "Mindset")}).</p>
+            </div>
+          </div>`
+      },
+      {
+        isBackup: false, theme: "light", block: "Blok III • Contoh Hitungan 1 (Klinis)", timing: "48–52 mnt", kicker: "Psikologi Klinis &amp; Kesehatan Mental",
+        title: "Contoh Klinis: Terapi Kelompok Staf RS (40 Orang)",
+        citation: `Konstruksi Rupiah berbasis Permenkes 3/2023 &amp; BPS • Pembanding: Friend dkk. (2026) ${doiLink("10.3390/bs16020194")}`,
+        backupIdx: 21, backupLabel: "🔍 Backup B4: Tabel Asli NHS Mindfulness 2026 →",
+        notes: "Perhatikan betapa mudahnya mengikuti contoh ini: dari 40 perawat yang ikut CBT kelompok, hanya 30 orang yang melewati ambang pulih klinis yang kita kalikan dengan proksi paket konseling. Catatan jika ditanya: 30/40 (75%) adalah ilustrasi batas atas; pada tingkat pemulihan CBT yang lebih konservatif (20/40 = 50%), rasio Tahun 1 tetap positif di kisaran 2,16 : 1.",
+        visual: `
+          <div class="space-y-3 text-sm">
+            <div class="grid grid-cols-3 gap-3.5">
+              <div class="p-4 rounded-xl bg-[#f8fafc] border border-[#e2e8f0] space-y-1">
+                <div class="text-xs font-bold uppercase text-[#64748b]">1. Total Biaya Input</div>
+                <div class="text-xl font-bold font-mono text-[#1e2761]">Rp 20,0 Juta</div>
+                <p class="text-xs text-[#475569]">40 jam psikolog klinis (@Rp 350rb) + cetak modul &amp; nilai sewa ruang RS (Rp 6 Jt).</p>
+              </div>
+              <div class="p-4 rounded-xl bg-[#f8fafc] border border-[#e2e8f0] space-y-1">
+                <div class="text-xs font-bold uppercase text-[#64748b]">2. Dua Perubahan Nyata</div>
+                <div class="text-xl font-bold font-mono text-[#065a82]">Rp 96,0 Juta (Kotor)</div>
+                <p class="text-xs text-[#475569]">• <strong>30 dari 40 orang</strong> pulih cemas × Rp 2,4 Jt (tarif 6 sesi terapi) = 72 Jt.<br/>• Absen sakit turun 2 hari × 40 staf × Rp 300rb = 24 Jt.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-[#1e2761] text-white space-y-1">
+                <div class="text-xs font-bold uppercase text-[#93c5fd]">3. Hasil Setelah Potongan</div>
+                <div class="text-xl font-bold font-mono">Thn 1 = 2,88 : 1</div>
+                <p class="text-xs text-[#cadcfc]">Dipangkas pulih alami 25% &amp; peran keluarga 20% → Bersih <strong>Rp 57,6 Jt</strong> (3 Thn @ SRTP 6,1% = <strong>5,65 : 1</strong>).</p>
+              </div>
+            </div>
+            <div class="p-3 rounded-xl bg-[#eff6ff] border border-[#bfdbfe] text-xs text-[#1e293b]">
+              <strong>Pelajaran Penting dari Studi NHS Wales (Friend dkk., 2026, N=39):</strong> Pilihan kuesioner mengubah hasil secara drastis! Pada peserta yang sama, skala klinis <em>SWEMWBS</em> menghasilkan <strong>£2,35 – £4,27 : £1</strong>, sedangkan <em>Social Value Bank</em> menghasilkan <strong>£6,82 – £12,65 : £1</strong>. Selalu gunakan skala konservatif sebagai acuan utama.
+            </div>
+          </div>`
+      },
+      {
+        isBackup: false, theme: "light", block: "Blok III • Contoh Hitungan 2 (Sains &amp; Alat Ukur)", timing: "52–56 mnt", kicker: "Psikometri &amp; Eksperimen",
+        title: "Bagaimana Jika Riset Saya Mengembangkan Alat Ukur atau Aplikasi?",
+        citation: `Engel dkk. (2026), Aplikasi BrainTrack Demensia (N=2.339) • ${doiLink("10.1177/14713012261507465")}`,
+        backupIdx: 21, backupLabel: "🔍 Backup B4: Tabel 5 Outcome BrainTrack →",
+        notes: "Untuk riset psikometri atau pengembangan instrumen yang tidak memiliki cut-off klinis biner, pendekatan proporsional 0/25/50/75% dari BrainTrack (2026) merupakan opsi metodologis yang sangat solid.",
+        visual: `
+          <div class="grid grid-cols-2 gap-4 text-sm">
+            <div class="p-4 rounded-xl bg-[#f8fafc] border border-[#e2e8f0] space-y-2">
+              <div class="font-bold text-[#1e2761] text-base">Jalur A: Alat Ukur Menghemat Waktu Klinisi (Forecast SROI)</div>
+              <p class="text-[#475569] leading-relaxed">Misal Anda memvalidasi <strong>skala skrining singkat</strong> yang memangkas waktu wawancara <strong>15 menit per pasien</strong> tanpa menurunkan akurasi:</p>
+              <div class="p-2.5 rounded-lg bg-white border font-mono text-xs">1.000 skrining/thn × 0,25 jam × Rp 150.000/jam = <strong>Rp 37,5 Jt/thn waktu ahli terselamatkan</strong></div>
+            </div>
+            <div class="p-4 rounded-xl bg-[#f8fafc] border border-[#e2e8f0] space-y-2">
+              <div class="font-bold text-[#065a82] text-base">Jalur B: Skala Tanpa Cut-Off Klinis (Metode BrainTrack 2026)</div>
+              <p class="text-[#475569] leading-relaxed">Tambahkan 1 pertanyaan sesudah skala literasi/stigma: <em>"Apakah pengetahuan Anda membaik karena aplikasi ini?"</em></p>
+              <div class="p-2.5 rounded-lg bg-white border font-mono text-xs">Tidak = 0% | Sedikit = 25% | Sedang = 50% | Banyak = 75%</div>
+              <p class="text-xs text-[#475569]">Rata-rata persentase dikalikan jumlah pengguna aktif menjadi <strong>jumlah orang berubah</strong> (BrainTrack 5 Thn = <strong>5,07 : 1</strong>).</p>
+            </div>
+          </div>`
+      },
+      {
+        isBackup: false, theme: "navy", block: "Blok III • Contoh Hitungan 3 (Terapan UI)", timing: "56–61 mnt", kicker: "Studi Nyata Tim 11 Ekspedisi Patriot UI 2026",
+        title: "SOEL Papua Barat: Mengapa Program Komunitas Butuh Horison 3 Tahun?",
+        citation: "Laporan Akhir SOEL Werianggi–Werabur (2026), Subbab 4.4.7 (Ilustrasi Biaya Rp 120 Jt, SRTP 6,1%)",
+        notes: "Lihat grafik tangga (waterfall) ini: di Tahun 1 nilai bersih Rp 91 Jt tampak masih di bawah biaya Rp 120 Jt (rasio 0,76 : 1). Tetapi karena Pasar Nikiwar dan KUB terus berjalan di Tahun 2 dan 3, dalam 3 tahun nilainya menembus Rp 189,3 Jt (1,58 : 1)!",
+        visual: `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center text-xs sm:text-sm">
+            <div class="lg:col-span-5 space-y-2">
+              <div class="p-3 rounded-xl bg-white/10 border border-white/15"><strong>1. Modal Manusia:</strong> 16 operator naik skor (4,07→4,68) × kursus setara Rp 3,0 Jt = <strong>Rp 48,0 Jt</strong></div>
+              <div class="p-3 rounded-xl bg-white/10 border border-white/15"><strong>2. Usaha &amp; Pangan:</strong> 8 anggota KUB + 5 grup hidroponik aktif × Rp 3,6 Jt/thn = <strong>Rp 46,8 Jt</strong></div>
+              <div class="p-3 rounded-xl bg-white/10 border border-white/15"><strong>3. Pasar Nikiwar:</strong> Aktif lagi setelah 11 thn vakum; 10 pedagang hemat transpor × Rp 4,8 Jt = <strong>Rp 48,0 Jt</strong></div>
+            </div>
+            <div class="lg:col-span-7 bg-white rounded-xl p-3.5 text-[#0f172a]">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                <div class="text-xs font-bold text-[#1e2761]">Visualisasi Tangga Nilai Sosial SOEL (Juta Rupiah)</div>
+              </div>
+              <svg viewBox="0 0 440 165" class="w-full h-auto">
+                <!-- Garis Impas Biaya 120 Jt -->
+                <line x1="28" y1="68" x2="425" y2="68" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5,4" />
+                <!-- Bar 1: Kotor 142.8 -->
+                <rect x="42" y="54" width="66" height="86" rx="5" fill="#94a3b8" />
+                <text x="75" y="48" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#334155">142,8 Jt</text>
+                <text x="75" y="154" text-anchor="middle" font-size="10" fill="#475569">Kotor Thn 1</text>
+                <!-- Bar 2: Potongan DW 15% & ATT 25% -->
+                <rect x="138" y="54" width="66" height="31" rx="5" fill="#fca5a5" />
+                <text x="171" y="48" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#990011">−51,8 Jt</text>
+                <text x="171" y="154" text-anchor="middle" font-size="10" fill="#990011">DW &amp; Mitra</text>
+                <!-- Bar 3: Bersih Thn 1 (91.0 Jt = 0.76:1) -->
+                <rect x="234" y="85" width="66" height="55" rx="5" fill="#065a82" />
+                <text x="267" y="79" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#065a82">91,0 Jt (0,76×)</text>
+                <text x="267" y="154" text-anchor="middle" font-size="10" fill="#0f172a">Bersih Thn 1</text>
+                <!-- Bar 4: Kumulatif PV 3 Tahun @ SRTP 6.1% (189.3 Jt = 1.58:1) -->
+                <rect x="334" y="26" width="72" height="114" rx="5" fill="#0f766e" />
+                <text x="370" y="19" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f766e">189,3 Jt (1,58×)</text>
+                <text x="370" y="154" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f766e">Total PV 3 Thn</text>
+              </svg>
+              <div class="mt-2 pt-1.5 border-t border-[#e2e8f0] flex items-center justify-center gap-2 text-xs font-semibold text-[#dc2626]">
+                <span class="inline-block w-6 border-t-2 border-dashed border-[#dc2626]"></span>
+                <span>Garis Impas Biaya Input: Rp 120 Jt (Rasio 1,0 : 1)</span>
+              </div>
+            </div>
+          </div>`
+      },
+      {
+        isBackup: false, theme: "light", block: "Blok III • Contoh Hitungan 4 (Humaniora)", timing: "61–65 mnt", kicker: "Seni, Sejarah Lisan &amp; Komunitas Lansia",
+        title: "Contoh Humaniora: Jangan Membesar-besarkan Harga, Jujurlah pada Beban",
+        citation: `SIBA Batik Kujur ${doiLink("10.24198/share.v11i1.33210")} • Bosco &amp; Schneider (2019) ${doiLink("10.1016/j.maturitas.2019.02.005")}`,
+        backupIdx: 23, backupLabel: "🔍 Backup B6: Rincian 13 Proksi Imagine Arts →",
+        notes: "Di riset humaniora/budaya, teladani studi Imagine Arts di 17 panti wreda (Bosco & Schneider, 2019): mereka menolak harga bank nilai sosial yang mahal, hanya memakai harga layanan harian lokal, memasukkan jam relawan ke sisi biaya, dan mengurangi nilai stres seniman!",
+        visual: `
+          <div class="grid grid-cols-2 gap-4 text-sm">
+            <div class="p-4 rounded-xl bg-[#f8fafc] border border-[#e2e8f0] space-y-2">
+              <div class="font-bold text-[#1e2761] text-base">Teladan Kejujuran: Imagine Arts (267 Lansia)</div>
+              <p class="text-[#475569] leading-relaxed">• <strong>Menolak angka bombastis:</strong> Penurunan kesepian lansia dihargai setara biaya layanan <em>day care</em> pemda, bukan puluhan juta Poundsterling.</p>
+              <p class="text-[#475569] leading-relaxed">• <strong>Mencatat efek negatif:</strong> 6 seniman kewalahan memandu grup besar → nilainya <strong>dikurangkan (−£778)</strong>.</p>
+              <p class="text-[#1e2761] font-semibold">• Rasio akhir: <strong>1,07 : 1</strong> (khusus lansia/staf) hingga <strong>1,20 : 1</strong> (semua pihak) dan lolos jurnal medis Q1!</p>
+            </div>
+            <div class="p-4 rounded-xl bg-[#eff6ff] border border-[#bfdbfe] space-y-2">
+              <div class="font-bold text-[#065a82] text-base">Penerapan di Riset Budaya/Lansia Indonesia</div>
+              <p class="text-[#1e293b] leading-relaxed">• <strong>Input:</strong> Dana hibah Rp 30 Jt + 100 jam relawan mahasiswa (@Rp 50rb = Rp 5 Jt) = <strong>Rp 35 Jt</strong>.</p>
+              <p class="text-[#1e293b] leading-relaxed">• <strong>Outcome:</strong> 24 dari 30 lansia turun kesepian (skala UCLA + narasi) × iuran klub/sanggar lansia lokal Rp 3 Jt/thn = Rp 72 Jt kotor.</p>
+              <p class="text-[#065a82] font-semibold">• Setelah dipotong DW 20% &amp; ATT 25% → Bersih Thn 1 = <strong>1,23 : 1</strong> (3 Thn = <strong>2,56 : 1</strong>).</p>
+            </div>
+          </div>`
+      },
+      {
+        isBackup: false, theme: "teal", block: "Blok IV • KLINIK PRAKTIK LANGSUNG", timing: "65–77 mnt (12 Menit)", kicker: "Latihan Interaktif Peserta",
+        title: "Simulasi Bersama (12 Menit): Memetakan 1 Studi Kasus Riset di Ruangan Ini",
+        citation: "Dapat dibuka melalui tombol di bawah atau tab 'Klinik Riset Peserta' pada bilah atas",
+        notes: "Sebagai latihan kolaboratif, kita dapat mengambil satu contoh proyek riset atau pengabdian milik Prof. atau Bapak/Ibu di ruangan ini untuk disimulasikan langsung di Meja Klinik selama 12 menit.",
+        visual: `
+          <div class="space-y-4 text-sm">
+            <div class="grid grid-cols-3 gap-3.5">
+              <div class="p-4 rounded-xl bg-white/10 border border-white/20 space-y-1.5">
+                <div class="font-mono text-xs text-[#ccfbf1] font-bold">MENIT 01–04 • LANGKAH 1</div>
+                <div class="font-bold text-base">Tentukan Siapa &amp; Berapa</div>
+                <p class="text-[#e2e8f0] text-xs sm:text-sm">Pilih 1 riset/pengabdian Anda. Siapa penerima manfaat utamanya, alat ukur apa yang dipakai, dan <strong>berapa orang yang diperkirakan benar-benar membaik</strong>?</p>
+              </div>
+              <div class="p-4 rounded-xl bg-white/10 border border-white/20 space-y-1.5">
+                <div class="font-mono text-xs text-[#ccfbf1] font-bold">MENIT 05–08 • LANGKAH 2</div>
+                <div class="font-bold text-base">Pasangkan Proksi Lokal</div>
+                <p class="text-[#e2e8f0] text-xs sm:text-sm">Pilih 1 padanan Rupiah yang wajar: tarif konseling/INA-CBGs, hari kerja terselamatkan (upah BPS), atau biaya kursus lokal setara. Jangan lupa taksir total biaya + jam tim!</p>
+              </div>
+              <div class="p-4 rounded-xl bg-white/10 border border-white/20 space-y-1.5">
+                <div class="font-mono text-xs text-[#ccfbf1] font-bold">MENIT 09–12 • LANGKAH 3</div>
+                <div class="font-bold text-base">Uji Langsung di Proyektor</div>
+                <p class="text-[#e2e8f0] text-xs sm:text-sm">Satu sukarelawan menyebutkan angkanya, lalu kita masukkan bersama ke <strong>Meja Klinik</strong> untuk melihat grafik tangga dan rasionya secara <em>real-time</em>!</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+              <button onclick="switchMode('clinic')" class="px-5 py-2.5 rounded-xl bg-white text-[#0f766e] font-bold text-sm shadow-lg hover:bg-[#f0fdfa]">Buka Meja Klinik Riset Peserta Sekarang →</button>
+              <button onclick="switchMode('calc')" class="px-4 py-2.5 rounded-xl bg-black/25 text-white border border-white/25 font-semibold text-sm hover:bg-black/35">Atau Buka Lab Sensitivitas &amp; WELLBY</button>
+            </div>
+          </div>`
+      },
+      {
+        isBackup: false, theme: "light", block: "Blok V • Kebijakan Kampus", timing: "77–83 mnt", kicker: "Tata Kelola Riset &amp; Intervensi",
+        title: "Jebakan KPI Kampus ('Wajib SROI ≥ 1') &amp; Solusi Dua Tingkat",
+        citation: `10.1332/204080513x661554 (berbayar) • Maier dkk. (2015) ${doiLink("10.1007/s11266-014-9490-x")} • Corvo dkk. (2022) ${doiLink("10.1108/medar-05-2021-1307")}`,
+        backupIdx: 26, backupLabel: "🔍 Backup B9: Rubrik Skor Kematangan (0–100) →",
+        notes: "Slide penting untuk pimpinan fakultas/LPPM: jangan pukul rata semua riset dengan kewajiban SROI >= 1 dalam 1 tahun anggaran, karena akan mendorong peneliti memanipulasi harga proksi. Klik Backup B9 untuk rubrik penilaian Tier 2 (0–100).",
+        visual: `
+          <div class="grid grid-cols-2 gap-4 text-sm">
+            <div class="p-4 rounded-xl bg-[#fef2f2] border border-[#fecaca] space-y-2">
+              <div class="font-bold text-[#990011] text-base">Mengapa Syarat Tunggal 'SROI ≥ 1' Keliru?</div>
+              <p class="text-[#1e293b] leading-relaxed">• <strong>Menghukum rintisan kelembagaan:</strong> Program seperti SOEL butuh investasi awal besar di Tahun 1 (0,76 : 1) sebelum panen dampak di Tahun 2–3 (1,58 : 1).</p>
+              <p class="text-[#1e293b] leading-relaxed">• <strong>Tidak boleh diadu antar-bidang:</strong> Maier dkk. (2015) membuktikan rasio pemadam kebakaran (10,2) tidak bisa dipakai memotong dana pendampingan korban kekerasan (2,4).</p>
+            </div>
+            <div class="p-4 rounded-xl bg-[#eff6ff] border border-[#bfdbfe] space-y-2">
+              <div class="font-bold text-[#1e2761] text-base">Solusi: Standar Evaluasi Dua Tingkat (Tier 1 vs. Tier 2)</div>
+              <p class="text-[#1e293b] leading-relaxed">• <strong>Definisi Tier 1 (Evaluasi Moneter Penuh — Terapan &amp; Klinis):</strong> Untuk riset/program dengan <em>outcome</em> nyata yang sudah terukur dan sah dimonetisasi. Laporkan <strong>rentang rasio SROI 3 tahun</strong> (konservatif s/d moderat), bukan angka tunggal Tahun 1.</p>
+              <p class="text-[#1e293b] leading-relaxed">• <strong>Definisi Tier 2 (Evaluasi Kematangan — Sains Dasar, Alat Ukur, Humaniora, Pilot):</strong> Untuk riset fundamental/rintisan yang belum etis atau belum matang diberi harga Rupiah. Laporkan <strong>Skor Kematangan Bukti Outcome (0–100)</strong> + <em>Forecast SROI</em>.</p>
+            </div>
+          </div>`
+      },
+      {
+        isBackup: false, theme: "navy", block: "Blok V • Penutup &amp; Langkah Lanjut", timing: "83–90 mnt", kicker: "Siap Sejak Proposal",
+        title: "3 Langkah Sederhana Agar Proposal Hibah Anda Siap-SROI",
+        citation: "Templat tabel 6 kolom siap-salin tersedia di tab 'Matriks Proposal'",
+        backupIdx: 25, backupLabel: "🔍 Lihat Daftar Backup Teknis (B1–B9) →",
+        notes: "Sebagai penutup diskusi: estimasi SROI yang kredibel selalu dirancang sejak tahap perumusan proposal dan pengumpulan data, bukan disusun secara post-hoc di akhir laporan.",
+        visual: `
+          <div class="space-y-4 text-sm">
+            <div class="grid grid-cols-3 gap-4">
+              <div class="p-4 rounded-xl bg-white/10 border border-white/20 space-y-1.5">
+                <div class="font-bold text-base text-[#93c5fd]">1. Sebelum Turun Lapangan</div>
+                <p class="text-[#e2e8f0] leading-relaxed">Tambahkan kolom <strong>Sumber Proksi Lokal</strong> di tabel luaran proposal, dan catat buku jam kerja tim/relawan sejak bulan pertama.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-white/10 border border-white/20 space-y-1.5">
+                <div class="font-bold text-base text-[#93c5fd]">2. Di Kuesioner Akhir (Post-Test)</div>
+                <p class="text-[#e2e8f0] leading-relaxed">Sisipkan <strong>3 pertanyaan singkat</strong>: kemungkinan pulih sendiri (DW), bantuan pihak lain yang dipakai (ATT), serta beban/efek negatif.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-white/10 border border-white/20 space-y-1.5">
+                <div class="font-bold text-base text-[#93c5fd]">3. Saat Menulis Laporan/Jurnal</div>
+                <p class="text-[#e2e8f0] leading-relaxed">Sajikan <strong>rentang sensitivitas</strong> (mis. 1,4 s/d 2,1 : 1) berdampingan dengan ukuran efek statistik dan kutipan suara partisipan.</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap justify-center gap-3 pt-1">
+              <button onclick="switchMode('matrix')" class="px-4 py-2 rounded-lg bg-white text-[#1e2761] font-bold text-xs sm:text-sm">Lihat Templat Matriks Proposal →</button>
+              <button onclick="jumpToSlide(18)" class="px-4 py-2 rounded-lg bg-white/15 text-white border border-white/25 font-semibold text-xs sm:text-sm">Buka 9 Slide Backup Teknis (B1–B9) →</button>
+            </div>
+          </div>`
+      },
+
+      // ==================== SLIDE BACKUP TEKNIS B1 - B8 (INDEX 18..25) ====================
+      {
+        isBackup: true, theme: "light", block: "Backup Teknis B1", timing: "Lampiran Slide 2", kicker: "Persamaan Ekonomi Kesejahteraan",
+        title: "B1. Perbandingan Persamaan Social CEA, Social CBA &amp; SROI",
+        citation: `Frijters dkk. (2024, Pers. 1–2) ${doiLink("10.1057/s41599-024-03229-5")} • Banke-Thomas dkk. (2015) ${doiLink("10.1186/s12889-015-1935-7")}`,
+        notes: "Backup untuk pertanyaan ekonom/reviewer kuantitatif mengenai beda Social Unit Cost (SUC), Net Present Social Value (NPSV), dan rasio SROI.",
+        visual: `
+          <div class="space-y-3 text-xs sm:text-sm">
+            <div class="p-3.5 rounded-xl bg-[#f8fafc] border border-[#e2e8f0]">
+              <div class="font-bold text-[#1e2761] mb-1">1. Social Cost-Effectiveness Analysis (Frijters dkk., 2024):</div>
+              <div class="font-mono bg-white p-2 rounded border">Biaya Unit Sosial (SUC) = NPV<sub>r</sub>(Biaya Bersih Publik) ÷ NPV<sub>ρ</sub>(Tambahan WELLBY)</div>
+              <p class="text-[#475569] mt-1">Biaya didiskonto pada <em>r</em> = 3,5%, sedangkan aliran WELLBY non-moneter didiskonto pada <em>ρ</em> = 1,5%. Di Inggris, intervensi efisien jika SUC &lt; £13.000/WELLBY (biaya produksi marjinal NHS ≈ £2.500/WELLBY).</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#f8fafc] border border-[#e2e8f0]">
+              <div class="font-bold text-[#065a82] mb-1">2. Pembatasan Valuasi Stakeholder (Banke-Thomas dkk., 2015, N=40):</div>
+              <p class="text-[#475569]">Libatkan 4 kelompok (<em>Beneficiaries, Implementers, Promoters, Funders</em>) saat memetakan Theory of Change, tetapi batasi penjumlahan moneter utama pada <strong>Beneficiaries</strong> (atau pisahkan rasio <em>Beneficiaries Only</em> vs <em>All Stakeholders</em>) agar sejalan dengan CBA/CUA.</p>
+            </div>
+          </div>`
+      },
+      {
+        isBackup: true, theme: "navy", block: "Backup Teknis B2", timing: "Lampiran Slide 6", kicker: "Persamaan Matematis Lengkap",
+        title: "B2. Rumus Lengkap Nilai Bersih, Multiplikatif vs. Aditif &amp; PV",
+        citation: `Pathak &amp; Dattani (2014) ${doiLink("10.1108/sej-06-2012-0019")} • Engel dkk. (2026) ${doiLink("10.1177/14713012261507465")}`,
+        notes: "Penjelasan teknis mengapa sebagian studi memakai pengurang multiplikatif dan sebagian memakai pengurang aditif.",
+        visual: `
+          <div class="grid grid-cols-2 gap-3 text-xs sm:text-sm">
+            <div class="p-4 rounded-xl bg-white/10 border border-white/20 space-y-2">
+              <div class="font-bold text-[#93c5fd]">A. Dampak Bersih Tahun 1</div>
+              <div class="font-mono bg-black/25 p-2 rounded">Multiplikatif (Standar SVI/HACT):<br/>Net<sub>1</sub> = Kotor × (1−DW)(1−ATT)(1−DISP)</div>
+              <div class="font-mono bg-black/25 p-2 rounded">Aditif (mis. Engel dkk., 2026):<br/>Net<sub>1</sub> = Kotor × (1 − DW − ATT − DISP)</div>
+              <p class="text-[#cadcfc] text-xs">Selalu nyatakan bentuk mana yang dipakai. Multiplikatif mencegah nilai bersih menjadi negatif ketika DW dan ATT sama-sama tinggi.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-white/10 border border-white/20 space-y-2">
+              <div class="font-bold text-[#93c5fd]">B. Proyeksi Nilai Sekarang (Present Value)</div>
+              <div class="font-mono bg-black/25 p-2 rounded">Tahun ke-t: Net<sub>t</sub> = Net<sub>1</sub> × (1 − Drop-off)<sup>t−1</sup><br/>PV = Net<sub>1</sub>/(1+r)<sup>1</sup> + Net<sub>2</sub>/(1+r)<sup>2</sup> + ... + Net<sub>T</sub>/(1+r)<sup>T</sup></div>
+              <div class="font-mono bg-black/25 p-2 rounded">NPV = PV − PV(Input)<br/>Rasio SROI = PV ÷ PV(Input)</div>
+              <p class="text-[#cadcfc] text-xs">Untuk horison &gt;5 tahun, Pathak &amp; Dattani (2014) menyarankan <em>Terminal Value</em> TV<sub>5</sub> = CF<sub>5</sub> / (r − g) dengan laju peluruhan <em>g</em> &lt; 0.</p>
+            </div>
+          </div>`
+      },
+      {
+        isBackup: true, theme: "light", block: "Backup Teknis B3", timing: "Lampiran Slide 8", kicker: "Ekonometrika WELLBY &amp; Pita SWEMWBS",
+        title: "B3. Turunan Nilai WELLBY (HM Treasury 2021) &amp; 12 Pita SWEMWBS",
+        citation: `<a href="https://assets.publishing.service.gov.uk/media/60fa9169d3bf7f0448719daf/Wellbeing_guidance_for_appraisal_-_supplementary_Green_Book_guidance.pdf" target="_blank" rel="noopener" class="underline">HM Treasury (2021, hal. 54–62)</a> • Friend dkk. (2026, Tabel 1) ${doiLink("10.3390/bs16020194")}`,
+        notes: "Tabel dan rumus lengkap jika ada peserta yang menanyakan asal angka £13.000/WELLBY, cara konversi skala Likert, atau 12 pita skor SWEMWBS.",
+        visual: `
+          <div class="space-y-2.5 text-xs">
+            <div class="grid grid-cols-2 gap-3">
+              <div class="p-3 rounded-xl bg-[#f8fafc] border border-[#e2e8f0] space-y-1">
+                <div class="font-bold text-[#1e2761]">Turunan 1,0 WELLBY = £13.000 (Harga UK 2019)</div>
+                <div>• <strong>Batas Bawah (QALY Pivot):</strong> £70.158 ÷ (8,0 sehat − 1,0 titik nol) = <strong>£10.000</strong></div>
+                <div>• <strong>Batas Atas (Income MRS Fujiwara):</strong> Pendapatan £30.673 ÷ koefisien ln(pendapatan) 1,96 = <strong>£16.000</strong></div>
+                <div>• <strong>Konversi Skala k level ke 0–10 (11 level):</strong> β<sub>11</sub> = β<sub>k</sub> × (11 / k)</div>
+                <div>• <strong>Compensating Surplus (|ΔLS| &gt; 0,5):</strong> CS = M × [1 − exp(−ΔLS / 1,96)]</div>
+                <div>• <strong>Transfer Daya Beli (η = 1,3):</strong> V<sub>ID</sub> = V<sub>UK</sub> × PPP × (PDB<sub>ID</sub> / PDB<sub>UK</sub>)<sup>1,3</sup></div>
+              </div>
+              <div class="p-3 rounded-xl bg-[#f8fafc] border border-[#e2e8f0] space-y-1.5">
+                <div class="font-bold text-[#065a82]">12 Pita Skor SWEMWBS (7–35) → HACT Calculator v1.0</div>
+                <div class="grid grid-cols-3 gap-1 font-mono text-[11px]">
+                  <div class="p-1 bg-white border rounded">7–14: £0</div><div class="p-1 bg-white border rounded">15–16: £9.639</div><div class="p-1 bg-white border rounded">17–18: £12.255</div>
+                  <div class="p-1 bg-white border rounded">19–20: £17.561</div><div class="p-1 bg-white border rounded">21–22: £21.049</div><div class="p-1 bg-white border rounded">23–24: £22.944</div>
+                  <div class="p-1 bg-white border rounded">25–26: £24.225</div><div class="p-1 bg-white border rounded">27–28: £24.877</div><div class="p-1 bg-white border rounded">29–30: £25.480</div>
+                  <div class="p-1 bg-white border rounded">31–32: £25.856</div><div class="p-1 bg-white border rounded">33–34: £26.175</div><div class="p-1 bg-white border rounded">35: £26.793</div>
+                </div>
+                <div class="text-[11px] text-[#475569]">Selisih (T2 − T1) dihitung per individu × 0,73 (DW 27%); skor turun wajib dikurangkan!</div>
+              </div>
+            </div>
+          </div>`
+      },
+      {
+        isBackup: true, theme: "light", block: "Backup Teknis B4", timing: "Lampiran Slide 12–13", kicker: "Data Asli PDF Klinis &amp; Digital 2026",
+        title: "B4. Rincian Angka NHS Mindfulness (N=39) &amp; BrainTrack (N=2.339)",
+        citation: `Friend dkk. (2026) ${doiLink("10.3390/bs16020194")} • Engel dkk. (2026) ${doiLink("10.1177/14713012261507465")}`,
+        notes: "Tabel angka lengkap dari dua studi terbaru 2026 untuk rujukan presisi metodologis.",
+        visual: `
+          <div class="grid grid-cols-2 gap-3 text-xs">
+            <div class="p-3.5 rounded-xl bg-[#f8fafc] border border-[#e2e8f0] space-y-1.5">
+              <div class="font-bold text-[#1e2761]">NHS Mindfulness (Friend dkk., 2026, 1 Bln, r=0%)</div>
+              <div>• <strong>Mikro-biaya:</strong> 339,5 jam @£48 + 3.968 mil @£0,45 = £18.081,60 (<strong>£463,63/org</strong>); +25% overhead NHS, +32% on-costs, ruang £4.725 = <strong>£868,95/org</strong>.</div>
+              <div>• <strong>Hemat CSRI + iPCQ:</strong> £9,41 + £79,10 (Base) / £140,40 (Overhead). Rumus <em>presenteeism</em>: Hari terganggu × (1 − Efisiensi/10) × Jam × Upah.</div>
+              <div>• <strong>SWEMWBS (22,9→26,3):</strong> £1.890,05/org → <strong>£4,27 (Base)</strong> vs <strong>£2,35 (Overhead)</strong>.</div>
+              <div>• <strong>HACT SVB:</strong> £5.775,97/org (retensi 52,01%) → <strong>£12,65 (Base)</strong> vs <strong>£6,82 (Overhead)</strong>.</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#f8fafc] border border-[#e2e8f0] space-y-1.5">
+              <div class="font-bold text-[#065a82]">BrainTrack App (Engel dkk., 2026, 5 Thn, r=5,0%)</div>
+              <div>• <strong>Populasi aktif:</strong> ~17.370 pengguna; Input PV 5 Thn = AU$1.872.488.</div>
+              <div>• <strong>5 Outcome (×0,8461 setelah DISP 0,93% &amp; ATT 14,46%):</strong> Literasi 27,1% (4.712×$228), Pengetahuan 30,2% (5.244×$199), Stigma 23,9% (4.149×$13), Motivasi 31,0% (5.393×$252), Cari bantuan GP 12,6% (2.184×$25).</div>
+              <div>• <strong>Bersih Thn 1:</strong> AU$3,04 Jt (<strong>1,77 : 1</strong>); <strong>PV 5 Thn (Drop 20%):</strong> AU$9,49 Jt (<strong>5,07 : 1</strong>; rentang sensitivitas <strong>0,86 s/d 23,74 : 1</strong>).</div>
+            </div>
+          </div>`
+      },
+      {
+        isBackup: true, theme: "light", block: "Backup Teknis B5", timing: "Lampiran Slide 9", kicker: "Akuntansi Tingkat Diskonto",
+        title: "B5. Mengapa SRTP Indonesia (6,1%) Lebih Tepat daripada BI-Rate?",
+        citation: `Pathak &amp; Dattani (2014, Tabel I) ${doiLink("10.1108/sej-06-2012-0019")} • <a href="https://socialinvestment.id/artikel/discount-rate-yang-tepat-untuk-sroi-di-indonesia/" target="_blank" rel="noopener" class="underline underline-offset-2 hover:opacity-80">SII (SRTP Indonesia)</a> • Maier dkk. (2015)`,
+        notes: "Penjelasan lengkap bagi reviewer ekonomi/akuntansi mengenai pemilihan discount rate di Indonesia.",
+        visual: `
+          <div class="space-y-2.5 text-xs">
+            <table class="w-full text-left border-collapse">
+              <thead><tr class="bg-[#1e2761] text-white"><th class="p-2">Acuan Diskonto</th><th class="p-2">Angka</th><th class="p-2">Kapan Sah Dipakai &amp; Catatan Kritis</th></tr></thead>
+              <tbody class="divide-y divide-[#e2e8f0]">
+                <tr><td class="p-2 font-semibold">SRTP Indonesia (Ramsey: ρ + θ·g)</td><td class="p-2 font-mono font-bold">6,1% – 6,19%</td><td class="p-2"><strong>Rekomendasi utama di Indonesia</strong> (kajian ADB/Kemenkeu &amp; SII 2026): mencerminkan preferensi waktu sosial jangka panjang yang stabil.</td></tr>
+                <tr><td class="p-2 font-semibold">BI-Rate (Suku Bunga Kebijakan)</td><td class="p-2 font-mono font-bold">~6,0%</td><td class="p-2">Dipakai Setio dkk. (2026), tetapi dikritik karena merupakan instrumen moneter jangka pendek yang fluktuatif &amp; memuat ekspektasi inflasi.</td></tr>
+                <tr><td class="p-2 font-semibold">SRTP Green Book UK / Utilitas WELLBY</td><td class="p-2 font-mono font-bold">3,5% / 1,5%</td><td class="p-2">3,5% hanya untuk harga riil konstan UK; mencampurnya dgn arus kas nominal saat inflasi 3,5% <strong>menggelembungkan SROI +15% (10 thn) s/d +30% (20 thn)</strong> (Pathak &amp; Dattani, 2014).</td></tr>
+              </tbody>
+            </table>
+          </div>`
+      },
+      {
+        isBackup: true, theme: "light", block: "Backup Teknis B6", timing: "Lampiran Slide 15", kicker: "Data Asli PDF Humaniora &amp; Green Prescribing",
+        title: "B6. Rincian Proksi Imagine Arts (2019) &amp; Green Prescribing (2023)",
+        citation: `Bosco &amp; Schneider (2019) ${doiLink("10.1016/j.maturitas.2019.02.005")} • Makanjuola dkk. (2023) ${doiLink("10.3390/ijerph20126111")}`,
+        notes: "Rincian proksi pasar konservatif pada studi lansia dan pemotongan ekstrim koefisien survei pada Green Social Prescribing.",
+        visual: `
+          <div class="grid grid-cols-2 gap-3 text-xs">
+            <div class="p-3.5 rounded-xl bg-[#f8fafc] border border-[#e2e8f0] space-y-1">
+              <div class="font-bold text-[#1e2761]">Imagine Arts (Bosco &amp; Schneider, 2019 — Input £240.567)</div>
+              <div>• Isolasi turun (n=181): 7 sesi <em>day care</em> pemda @£59 = £413/lansia.</div>
+              <div>• Kesehatan mental (n=156): 6 sesi <em>Singing for the Brain</em> = £111,24.</div>
+              <div>• Mobilitas (n=105): 4 sesi fisioterapi = £240 | Kognisi (n=168): 7 sesi CST = £105.</div>
+              <div>• Staf &amp; koordinator: kursus terapi kreatif 1–2 hari (£120–£300).</div>
+              <div>• <strong>Outcome negatif 6 seniman:</strong> −£160 × 6 × 0,81 = <strong>−£777,60</strong>.</div>
+              <div>• 12 skenario uji sensitivitas seluruhnya positif (<strong>1,02 s/d 1,19 : 1</strong>).</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#f8fafc] border border-[#e2e8f0] space-y-1">
+              <div class="font-bold text-[#065a82]">Green Prescribing (Makanjuola dkk., 2023 — £706/peserta)</div>
+              <div>• Alokasi <strong>17% overhead organisasi</strong> + amortisasi laptop/HP 5 thn = £74.129/thn.</div>
+              <div>• Potongan survei peserta sangat ketat: (1−0,49 DW)(1−0,47 ATT)(1−0,17 DISP) = <strong>hanya 22,43% nilai kotor yang diklaim</strong>!</div>
+              <div>• Kunjungan psikiater naik (+5 kunjungan) sehingga penghematan CSRI NHS tercatat jujur sebesar <strong>−£52/thn (−£1/peserta)</strong>.</div>
+              <div>• Rasio akhir: <strong>£4,37</strong> (ambang ketat) – <strong>£4,90</strong> (SVB) – <strong>£5,36</strong> (SWEMWBS).</div>
+            </div>
+          </div>`
+      },
+      {
+        isBackup: true, theme: "light", block: "Backup Teknis B7", timing: "Lampiran Slide 11", kicker: "Bedah Metodologi Publikasi Lokal",
+        title: "B7. Audit Teknis Studi SROI Indonesia: Kekuatan &amp; Celah Menuju Q1",
+        citation: `Nurlaili dkk. (2026) ${doiLink("10.1088/1755-1315/1625/1/012009")} • Setio dkk. (2026) ${doiLink("10.56393/mindset.v6i2.4227")}`,
+        notes: "Gunakan audit ini untuk menunjukkan bagaimana studi lokal yang sudah kaya proksi tinggal dipoles di 3 titik teknis agar tembus jurnal Q1 internasional.",
+        visual: `
+          <div class="grid grid-cols-2 gap-3 text-xs">
+            <div class="p-3.5 rounded-xl bg-[#eff6ff] border border-[#bfdbfe] space-y-1.5">
+              <div class="font-bold text-[#1e2761]">Kekuatan Kontekstual Studi Indonesia</div>
+              <div>• <strong>Nurlaili dkk. (2026, Santri Tani, Input Rp 45 Jt → 4,57:1):</strong> Sangat transparan membuka 12 harga proksi lokal Jombang (harga cempe Rp 1,35 Jt, kursus ternak Rp 1,6 Jt, biaya admin KUR Rp 500rb, terapi ternak 2 warga ODGJ Rp 27,41 Jt/thn, sewa lahan Rp 1.177/m², honor Imam/Ustadz Rp 450–500rb/bln).</div>
+              <div>• <strong>Nelson (UI, 2025, Cipinang):</strong> Desain komparatif dua modalitas (luring 10,8:1 vs daring 5,26:1) yang jauh lebih informatif bagi pengambil kebijakan dibanding studi program tunggal.</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#fef2f2] border border-[#fecaca] space-y-1.5">
+              <div class="font-bold text-[#990011]">3 Celah Teknis yang Wajib Diperbaiki untuk Jurnal Q1</div>
+              <div>1. <strong>Jangan Lupakan Diskonto &amp; Drop-off Multi-Tahun:</strong> Nurlaili (2026) memakai diskonto 0% selama 24 bulan dan menyamakan Net Outcome tak-terdiskonto dengan NPV.</div>
+              <div>2. <strong>Buka Tabel Proksi &amp; % DW/ATT:</strong> Setio dkk. (2026, Ketapang, 5,62:1) sudah memakai diskonto 6%, tetapi tidak menampilkan rincian nilai Rp proksi dan angka % DW/ATT di tabel naskah.</div>
+              <div>3. <strong>Wajib Uji Sensitivitas:</strong> Kedua studi belum menyertakan rentang skenario terburuk–terbaik.</div>
+            </div>
+          </div>`
+      },
+      {
+        isBackup: true, theme: "light", block: "Backup Teknis B8", timing: "Lampiran Slide 5 &amp; 18", kicker: "Checklist Peer-Review &amp; Pustaka Utama",
+        title: "B8. Standar Kualitas Krlev (12-Item), Hutchinson (21-Item) &amp; Referensi",
+        citation: `Krlev dkk. (2013, rata-rata 5,4/12) ${doiLink("10.11588/heidok.00018758")} • Hutchinson dkk. (2019, rata-rata 65%, κ=0,738) ${doiLink("10.1136/bmjopen-2019-029789")}`,
+        notes: "Checklist pamungkas dan tautan cepat ke pustaka utama.",
+        visual: `
+          <div class="grid grid-cols-2 gap-3 text-[11px] leading-relaxed">
+            <div class="p-3 rounded-xl bg-[#f8fafc] border border-[#e2e8f0] space-y-1">
+              <div class="font-bold text-[#1e2761] text-xs">6 Syarat Lolos Audit Krlev &amp; Hutchinson:</div>
+              <div>✓ 1. Ada pembanding objektif (kontrol/waitlist) atau pre-post longitudinal</div>
+              <div>✓ 2. Peta Dampak (<em>Impact Map</em>) bebas penghitungan ganda</div>
+              <div>✓ 3. Indikator menggabungkan kuantitas &amp; ambang kualitas perubahan</div>
+              <div>✓ 4. Sumber proksi lokal &amp; biaya overhead/relawan dibuka transparan</div>
+              <div>✓ 5. Outcome negatif diperiksa &amp; dikurangkan secara jujur</div>
+              <div>✓ 6. Rentang uji sensitivitas dilaporkan sesuai standar <strong>CHEERS</strong></div>
+            </div>
+            <div class="p-3 rounded-xl bg-[#f8fafc] border border-[#e2e8f0] space-y-0.5">
+              <div class="font-bold text-[#065a82] text-xs">Tautan Cepat Pustaka Kunci (OA &amp; Berbayar):</div>
+              <div>• Global: ${doiLink("10.1186/s12889-015-1935-7", "Banke-Thomas 2015")} | ${doiLink("10.3389/fpubh.2022.965148", "Kadel 2022")} | ${doiLink("10.1108/medar-05-2021-1307", "Corvo 2022")} | ${doiLink("10.1057/s41599-024-03229-5", "Frijters WELLBY 2024")}</div>
+              <div>• Empiris UK/AU: ${doiLink("10.3390/bs16020194", "Friend NHS 2026")} | ${doiLink("10.1177/14713012261507465", "Engel BrainTrack 2026")} | ${doiLink("10.3390/ijerph20126111", "Makanjuola 2023")} | ${doiLink("10.1016/j.maturitas.2019.02.005", "Bosco 2019")}</div>
+              <div>• Kritik &amp; Akuntansi: ${doiLink("10.1108/sej-06-2012-0019", "Pathak & Dattani 2014")} | ${doiLink("10.1007/s11266-014-9490-x", "Maier 2015")} | ${doiLink("10.1080/14719037.2012.698857", "Millar & Hall 2013")}</div>
+              <div>• Indonesia: ${doiLink("10.22146/jsds.19248", "Halimah 2025")} | ${doiLink("10.31849/yqqde954", "Nelson UI 2025")} | ${doiLink("10.24198/share.v11i1.33210", "Batik Kujur")} | ${doiLink("10.20473/mgi.v21i1.103-114", "MGI Unair 2026")} | <a href="https://kesans.rifainstitute.com/index.php/kesans/article/view/744" target="_blank" rel="noopener" class="underline underline-offset-2 hover:opacity-80">KESANS Baduy 2026</a> | <a href="https://socialinvestment.id/artikel/discount-rate-yang-tepat-untuk-sroi-di-indonesia/" target="_blank" rel="noopener" class="underline underline-offset-2 hover:opacity-80">SRTP SII</a></div>
+              <div>• Berbayar: 10.1080/17533015.2015.1065574 | 10.1177/1359105314557502 | 10.1016/j.evalprogplan.2016.11.008 | 10.1332/204080513x661554</div>
+            </div>
+          </div>`
+      },
+      {
+        isBackup: true, theme: "light", block: "Backup Teknis B9", timing: "Lampiran Slide 17", kicker: "Rubrik Penilaian Tier 1 vs Tier 2",
+        title: "B9. Definisi Tier 1 vs. Tier 2 &amp; Rubrik Skor Kematangan Bukti (0–100)",
+        citation: `Laporan Dampak Sosial FPsi-UI (Tangga Bukti 7-Level) • Laporan Akhir SOEL UI (2026, Skor 59/100)`,
+        notes: "Rubrik ini menjawab bagaimana Tier 1 dan Tier 2 didefinisikan serta dinilai secara objektif tanpa memaksakan rasio SROI prematur, sekaligus menjelaskan arti skor 59/100 pada studi SOEL Papua Barat.",
+        visual: `
+          <div class="space-y-2.5 text-xs">
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="p-2.5 rounded-xl bg-[#dcfce7] border border-[#bbf7d0] text-[#14532d]">
+                <strong>Definisi TIER 1 (Moneter Penuh):</strong> Riset terapan/klinis dengan <em>outcome</em> terukur &amp; proksi lokal sah → wajib laporkan <strong>rentang SROI 3 tahun</strong> + suara stakeholder (Tangga Bukti Level 7).
+              </div>
+              <div class="p-2.5 rounded-xl bg-[#eff6ff] border border-[#bfdbfe] text-[#1e3a8a]">
+                <strong>Definisi TIER 2 (Kematangan Bukti):</strong> Sains dasar, psikometri, humaniora, &amp; pilot yang belum layak dimonetisasi → laporkan <strong>Skor Kematangan (0–100)</strong> + <em>Forecast SROI</em> (Tangga Bukti Level 1–6).
+              </div>
+            </div>
+            <div class="grid grid-cols-4 gap-2.5">
+              <div class="p-3 rounded-xl bg-[#f8fafc] border border-[#e2e8f0] space-y-1">
+                <div class="font-bold text-[#1e2761]">1. Kekuatan Bukti (0–25)</div>
+                <div>• Output / hadir saja: <strong>5</strong></div>
+                <div>• Pre-post skala valid: <strong>15</strong></div>
+                <div>• Ada kelompok kontrol: <strong>25</strong></div>
+              </div>
+              <div class="p-3 rounded-xl bg-[#f8fafc] border border-[#e2e8f0] space-y-1">
+                <div class="font-bold text-[#065a82]">2. Adopsi Mitra (0–25)</div>
+                <div>• Baru prototipe / modul: <strong>10</strong></div>
+                <div>• Uji coba terbatas: <strong>18</strong></div>
+                <div>• Dipakai aktif mitra/klinik: <strong>25</strong></div>
+              </div>
+              <div class="p-3 rounded-xl bg-[#f8fafc] border border-[#e2e8f0] space-y-1">
+                <div class="font-bold text-[#0f766e]">3. Kesiapan Data SROI (0–25)</div>
+                <div>• Hanya kas hibah: <strong>5</strong></div>
+                <div>• Ada log jam/in-kind: <strong>15</strong></div>
+                <div>• Lengkap dgn DW/ATT: <strong>25</strong></div>
+              </div>
+              <div class="p-3 rounded-xl bg-[#f8fafc] border border-[#e2e8f0] space-y-1">
+                <div class="font-bold text-[#92400e]">4. Keberlanjutan (0–25)</div>
+                <div>• Berhenti saat hibah usai: <strong>5</strong></div>
+                <div>• Ada kader/SOP lokal: <strong>15</strong></div>
+                <div>• Mandiri &gt;1 tahun: <strong>25</strong></div>
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-2.5">
+              <div class="p-2.5 rounded-lg bg-[#fef2f2] border border-[#fecaca]"><strong>Skor 0–39 (Rintisan):</strong> Cukup laporkan Reach, Output, &amp; proses (Tangga Bukti Level 1–2). Jangan hitung SROI.</div>
+              <div class="p-2.5 rounded-lg bg-[#eff6ff] border border-[#bfdbfe]"><strong>Skor 40–69 (Sedang — mis. SOEL 59/100):</strong> Layak menyusun <em>Forecast / Hybrid SROI 3 Tahun</em> + uji sensitivitas.</div>
+              <div class="p-2.5 rounded-lg bg-[#dcfce7] border border-[#bbf7d0]"><strong>Skor 70–100 (Matang • Tier 1):</strong> Siap diaudit dengan <em>Evaluative SROI</em> penuh (rentang 3 tahun + suara stakeholder).</div>
+            </div>
+            <div class="text-[11px] text-[#475569] italic">Catatan Metodologis: SVI internasional tidak menerbitkan skor 0–100; rubrik 4×25 di atas merupakan usulan operasionalisasi internal fakultas yang mengadaptasi skor kematangan SOEL UI dan Tangga Bukti 7-Level FPsi-UI.</div>
+          </div>`
+      }
+    ];
+
+    const MAIN_COUNT = 18;
+    let current = 0;
+    let notesOpen = false;
+
+    function initJumpMenu() {
+      const sel = document.getElementById("slide-jump");
+      const mainOpts = [];
+      const backupOpts = [];
+      slides.forEach((s, idx) => {
+        const cleanTitle = s.title.replace(/&amp;/g, "&").replace(/<[^>]+>/g, "");
+        if (!s.isBackup) {
+          mainOpts.push(`<option value="${idx}">${idx + 1}. ${cleanTitle}</option>`);
+        } else {
+          backupOpts.push(`<option value="${idx}">[Backup] ${cleanTitle}</option>`);
+        }
+      });
+      sel.innerHTML = `<optgroup label="Slide Utama (1–18)">${mainOpts.join("")}</optgroup><optgroup label="Slide Backup Teknis (B1–B9)">${backupOpts.join("")}</optgroup>`;
+    }
+
+    function jumpToSlide(idx) {
+      const target = Number(idx);
+      if (!slides[current].isBackup && slides[target].isBackup) {
+        lastMainIndex = current;
+      }
+      current = target;
+      renderSlide();
+    }
+
+    function openLinkedBackup() {
+      const s = slides[current];
+      if (typeof s.backupIdx === "number") {
+        lastMainIndex = current;
+        current = s.backupIdx;
+        renderSlide();
+      }
+    }
+
+    function returnToMainSlide() {
+      current = lastMainIndex || 0;
+      renderSlide();
+    }
+
+    function renderSlide() {
+      const s = slides[current];
+      const frame = document.getElementById("slide-frame");
+      const themes = {
+        navy: "relative w-full min-h-[600px] aspect-[16/9] rounded-2xl shadow-2xl overflow-hidden flex flex-col justify-between p-7 sm:p-11 transition-colors duration-300 bg-[#1e2761] text-white",
+        teal: "relative w-full min-h-[600px] aspect-[16/9] rounded-2xl shadow-2xl overflow-hidden flex flex-col justify-between p-7 sm:p-11 transition-colors duration-300 bg-[#065a82] text-white",
+        light: "relative w-full min-h-[600px] aspect-[16/9] rounded-2xl shadow-2xl overflow-hidden flex flex-col justify-between p-7 sm:p-11 transition-colors duration-300 bg-white text-[#0f172a]"
+      };
+      frame.className = themes[s.theme || "light"];
+
+      const badge = document.getElementById("deck-badge");
+      if (s.isBackup) {
+        badge.textContent = "BACKUP TEKNIS";
+        badge.className = "px-2.5 py-1 rounded-md bg-[#f59e0b] text-[#0f172a] font-bold tracking-wide";
+        document.getElementById("slide-counter").textContent = `B${current - MAIN_COUNT + 1} / 9`;
+      } else {
+        badge.textContent = "SLIDE UTAMA";
+        badge.className = "px-2.5 py-1 rounded-md bg-[#1e2761] text-[#cadcfc] font-semibold tracking-wide";
+        document.getElementById("slide-counter").textContent = `${current + 1} / ${MAIN_COUNT}`;
+      }
+
+      document.getElementById("slide-jump").value = String(current);
+      document.getElementById("slide-block").textContent = s.block;
+      document.getElementById("slide-timing").textContent = s.timing;
+      document.getElementById("slide-kicker").textContent = s.kicker;
+      document.getElementById("slide-title").innerHTML = s.title;
+      document.getElementById("slide-visual").innerHTML = s.visual;
+      document.getElementById("slide-citation").innerHTML = s.citation;
+      document.getElementById("slide-notes").textContent = s.notes;
+
+      const btnBackup = document.getElementById("btn-open-backup");
+      if (typeof s.backupIdx === "number") {
+        btnBackup.textContent = s.backupLabel || "🔍 Buka Backup Teknis →";
+        btnBackup.classList.remove("hidden");
+      } else {
+        btnBackup.classList.add("hidden");
+      }
+
+      document.getElementById("btn-return-main").classList.toggle("hidden", !s.isBackup);
+
+      const pct = s.isBackup ? 100 : ((current + 1) / MAIN_COUNT) * 100;
+      document.getElementById("progress-bar").style.width = `${pct}%`;
+    }
+
+    function prevSlide() { if (current > 0) { current--; renderSlide(); } }
+    function nextSlide() { if (current < slides.length - 1) { current++; renderSlide(); } }
+    function toggleNotes() {
+      notesOpen = !notesOpen;
+      document.getElementById("notes-panel").classList.toggle("hidden", !notesOpen);
+    }
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    }
+
+    function switchMode(mode) {
+      document.getElementById("view-deck").classList.toggle("hidden", mode !== "deck");
+      document.getElementById("view-clinic").classList.toggle("hidden", mode !== "clinic");
+      document.getElementById("view-calc").classList.toggle("hidden", mode !== "calc");
+      document.getElementById("view-matrix").classList.toggle("hidden", mode !== "matrix");
+      document.getElementById("view-faq").classList.toggle("hidden", mode !== "faq");
+      const active = "px-3 py-1.5 rounded-md font-medium bg-[#3b82f6] text-white";
+      const idle = "px-3 py-1.5 rounded-md font-medium bg-[#1e293b] text-[#cbd5e1] hover:bg-[#334155]";
+      const clinicActive = "px-3 py-1.5 rounded-md font-medium bg-[#14b8a6] text-[#0f172a] font-bold";
+      const clinicIdle = "px-3 py-1.5 rounded-md font-medium bg-[#0f766e] text-white hover:bg-[#115e59]";
+      document.getElementById("tab-deck").className = mode === "deck" ? active : idle;
+      document.getElementById("tab-clinic").className = mode === "clinic" ? clinicActive : clinicIdle;
+      document.getElementById("tab-calc").className = mode === "calc" ? active : idle;
+      document.getElementById("tab-matrix").className = mode === "matrix" ? active : idle;
+      document.getElementById("tab-faq").className = mode === "faq" ? active : idle;
+    }
+
+    // ==================== MEJA KLINIK RISET PESERTA ====================
+    function loadClinicExample(type) {
+      const ex = {
+        klinis: { title: "Kelompok Konseling Stres Kerja Perawat RSUD", cost: 35, o1n: "Skor Burnout / GAD-7 pulih", o1q: 28, o1p: 1.8, o2n: "Hari absen sakit berkurang", o2q: 35, o2p: 0.6, dw: 20, att: 20, drop: 25 },
+        psikometri: { title: "Validasi Alat Skrining Singkat Kesehatan Mental Kampus", cost: 45, o1n: "Hemat 15 mnt waktu psikolog/mahasiswa", o1q: 800, o1p: 0.05, o2n: "Rujukan dini tepat sasaran", o2q: 40, o2p: 1.5, dw: 15, att: 25, drop: 20 },
+        humaniora: { title: "Sanggar Tutur Sejarah Lisan & Lansia Nusantara", cost: 30, o1n: "Lansia turun skor kesepian (UCLA)", o1q: 25, o1p: 2.4, o2n: "Pemuda fasilitator terlatih arsip", o2q: 10, o2p: 1.5, dw: 20, att: 25, drop: 25 }
+      }[type];
+      document.getElementById("cl-title").value = ex.title;
+      document.getElementById("cl-cost").value = ex.cost;
+      document.getElementById("cl-o1-name").value = ex.o1n;
+      document.getElementById("cl-o1-qty").value = ex.o1q;
+      document.getElementById("cl-o1-px").value = ex.o1p;
+      document.getElementById("cl-o2-name").value = ex.o2n;
+      document.getElementById("cl-o2-qty").value = ex.o2q;
+      document.getElementById("cl-o2-px").value = ex.o2p;
+      document.getElementById("cl-dw").value = ex.dw;
+      document.getElementById("cl-att").value = ex.att;
+      document.getElementById("cl-drop").value = ex.drop;
+      calcClinic();
+    }
+
+    function calcClinic() {
+      const title = document.getElementById("cl-title").value || "Simulasi Riset Peserta";
+      const cost = Math.max(1, Number(document.getElementById("cl-cost").value) || 1);
+      const q1 = Math.max(0, Number(document.getElementById("cl-o1-qty").value) || 0);
+      const p1 = Math.max(0, Number(document.getElementById("cl-o1-px").value) || 0);
+      const q2 = Math.max(0, Number(document.getElementById("cl-o2-qty").value) || 0);
+      const p2 = Math.max(0, Number(document.getElementById("cl-o2-px").value) || 0);
+      const dw = Number(document.getElementById("cl-dw").value) / 100;
+      const att = Number(document.getElementById("cl-att").value) / 100;
+      const drop = Number(document.getElementById("cl-drop").value) / 100;
+      const r = 0.061; // SRTP Indonesia 6.1%
+
+      document.getElementById("cl-dw-lbl").textContent = Math.round(dw * 100) + "%";
+      document.getElementById("cl-att-lbl").textContent = Math.round(att * 100) + "%";
+      document.getElementById("cl-drop-lbl").textContent = Math.round(drop * 100) + "%";
+      document.getElementById("cl-out-title").textContent = title;
+
+      const gross = q1 * p1 + q2 * p2;
+      const retain = (1 - dw) * (1 - att);
+      const net1 = gross * retain;
+      const cut = gross - net1;
+      const pv1 = net1 / (1 + r);
+      const pv2 = (net1 * (1 - drop)) / Math.pow(1 + r, 2);
+      const pv3 = (net1 * Math.pow(1 - drop, 2)) / Math.pow(1 + r, 3);
+      const pv3Total = pv1 + pv2 + pv3;
+
+      const ratio1 = pv1 / cost;
+      const ratio3 = pv3Total / cost;
+
+      document.getElementById("cl-gross").textContent = `Rp ${gross.toFixed(1)} Jt`;
+      document.getElementById("cl-r1").textContent = `${ratio1.toFixed(2)} : 1`;
+      document.getElementById("cl-r3").textContent = `${ratio3.toFixed(2)} : 1`;
+
+      // Draw SVG Waterfall
+      const maxV = Math.max(gross, pv3Total, cost, 10) * 1.22;
+      const w = 440, h = 155, padT = 22, padB = 26, plotH = h - padT - padB;
+      const yCost = padT + plotH * (1 - cost / maxV);
+      const bars = [
+        { label: "Nilai Kotor", val: gross, x: 40, color: "#64748b" },
+        { label: "Potongan DW/ATT", val: cut, x: 140, color: "#ef4444" },
+        { label: "Bersih Thn 1", val: net1, x: 240, color: "#065a82" },
+        { label: "Total PV 3 Thn", val: pv3Total, x: 340, color: "#0f766e" }
+      ].map(b => {
+        const bh = Math.max(2, (b.val / maxV) * plotH);
+        const by = padT + plotH - bh;
+        return `<rect x="${b.x}" y="${by.toFixed(1)}" width="62" height="${bh.toFixed(1)}" rx="5" fill="${b.color}" />
+                <text x="${b.x + 31}" y="${(by - 5).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0f172a">${b.val.toFixed(1)}</text>
+                <text x="${b.x + 31}" y="${h - 8}" text-anchor="middle" font-size="9.5" fill="#475569">${b.label}</text>`;
+      }).join("");
+
+      document.getElementById("cl-waterfall").innerHTML = `
+        <svg viewBox="0 0 ${w} ${h}" class="w-full h-auto">
+          ${bars}
+          <line x1="25" y1="${yCost.toFixed(1)}" x2="420" y2="${yCost.toFixed(1)}" stroke="#b91c1c" stroke-width="1.8" stroke-dasharray="5,4" />
+          <text x="418" y="${Math.max(12, yCost - 5).toFixed(1)}" text-anchor="end" font-size="10" font-weight="bold" fill="#b91c1c">Biaya Input: ${cost} Jt (Impas 1,0)</text>
+        </svg>`;
+
+      let verdict = "";
+      if (ratio1 >= 1) {
+        verdict = `Sejak Tahun 1 nilai kini bersih (PV Rp ${pv1.toFixed(1)} Jt, didiskonto 6,1%) sudah melampaui biaya input (${ratio1.toFixed(2)} : 1), dan meningkat menjadi ${ratio3.toFixed(2)} : 1 dalam 3 tahun. Masuk kategori <strong>Tier 1 (Evaluative/Hybrid SROI)</strong>.`;
+      } else if (ratio3 >= 1) {
+        verdict = `Di Tahun 1 rasio PV masih ${ratio1.toFixed(2)} : 1 karena biaya awal besar, namun melampaui titik impas dalam 3 tahun (${ratio3.toFixed(2)} : 1). Sangat khas untuk program penguatan kapasitas/kelembagaan — gunakan <strong>Horison 3 Tahun</strong> di laporan hibah.`;
+      } else {
+        verdict = `Rasio 3 tahun sebesar ${ratio3.toFixed(2)} : 1. Jika ini riset dasar, pengembangan instrumen awal, atau eksplorasi humaniora, laporkan menggunakan <strong>Tier 2 (Skor Kematangan Outcome 0–100 + Narasi Kualitatif)</strong> tanpa perlu memaksakan harga proksi.`;
+      }
+      document.getElementById("cl-verdict").innerHTML = verdict;
+    }
+
+    // ==================== TAB 3 SIMULATOR & WELLBY ====================
+    let currentUnit = "Jt Rp";
+    function applyPreset() {
+      const presets = {
+        soel: { unit: "Jt Rp", inputs: 120, gross: 143, dw: 15, att: 25, disp: 0, drop: 25, disc: 6.1 },
+        cipinang: { unit: "Jt Rp", inputs: 206, gross: 1350, dw: 15, att: 20, disp: 0, drop: 25, disc: 6.1 },
+        santri: { unit: "Jt Rp", inputs: 45, gross: 322, dw: 15, att: 25, disp: 0, drop: 25, disc: 6.1 },
+        nhs_swemwbs: { unit: "£/org", inputs: 464, gross: 2710, dw: 27, att: 0, disp: 0, drop: 70, disc: 3.5 },
+        arts: { unit: "£rb", inputs: 241, gross: 160, dw: 17, att: 19, disp: 0, drop: 20, disc: 3.5 }
+      };
+      const c = presets[document.getElementById("preset-select").value];
+      currentUnit = c.unit;
+      document.querySelectorAll(".unit-lbl").forEach(el => el.textContent = c.unit);
+      document.getElementById("in-inputs").value = c.inputs;
+      document.getElementById("in-gross").value = c.gross;
+      document.getElementById("in-dw").value = c.dw;
+      document.getElementById("in-att").value = c.att;
+      document.getElementById("in-disp").value = c.disp;
+      document.getElementById("in-drop").value = c.drop;
+      document.getElementById("in-disc").value = c.disc;
+      recalc();
+    }
+
+    function recalc() {
+      const inputs = Number(document.getElementById("in-inputs").value);
+      const gross = Number(document.getElementById("in-gross").value);
+      const dw = Number(document.getElementById("in-dw").value) / 100;
+      const att = Number(document.getElementById("in-att").value) / 100;
+      const disp = Number(document.getElementById("in-disp").value) / 100;
+      const drop = Number(document.getElementById("in-drop").value) / 100;
+      const r = Number(document.getElementById("in-disc").value) / 100;
+
+      document.getElementById("val-inputs").textContent = inputs;
+      document.getElementById("val-gross").textContent = gross;
+      document.getElementById("val-dw").textContent = Math.round(dw * 100) + "%";
+      document.getElementById("val-att").textContent = Math.round(att * 100) + "%";
+      document.getElementById("val-disp").textContent = Math.round(disp * 100) + "%";
+      document.getElementById("val-drop").textContent = Math.round(drop * 100) + "%";
+      document.getElementById("val-disc").textContent = (r * 100).toFixed(1) + "%";
+
+      const retain = (1 - dw) * (1 - att) * (1 - disp);
+      const netY1 = gross * retain;
+      const y1 = netY1 / (1 + r);
+      const y2 = (netY1 * (1 - drop)) / Math.pow(1 + r, 2);
+      const y3 = (netY1 * Math.pow(1 - drop, 2)) / Math.pow(1 + r, 3);
+      const cum1 = y1, cum2 = y1 + y2, cum3 = y1 + y2 + y3;
+      const r1 = y1 / inputs, r3 = cum3 / inputs, npv = cum3 - inputs;
+
+      document.getElementById("out-retain").textContent = (retain * 100).toFixed(1) + "%";
+      document.getElementById("out-ratio-y1").textContent = `${r1.toFixed(2)} : 1`;
+      document.getElementById("out-ratio-3y").textContent = `${r3.toFixed(2)} : 1`;
+      document.getElementById("out-npv").textContent = `${npv >= 0 ? "+" : ""}${npv.toFixed(1)}`;
+
+      const maxV = Math.max(cum3, inputs) * 1.18, w = 460, h = 140, padB = 26, padT = 18, plotH = h - padB - padT;
+      const yInput = padT + plotH * (1 - inputs / maxV);
+      const bars = [
+        { label: "PV Thn 1", val: cum1, x: 60, color: "#1e2761" },
+        { label: "Kum. Thn 2", val: cum2, x: 190, color: "#065a82" },
+        { label: "Kum. Thn 3", val: cum3, x: 320, color: "#0f766e" }
+      ].map(b => {
+        const bh = (b.val / maxV) * plotH, by = padT + plotH - bh;
+        return `<rect x="${b.x}" y="${by.toFixed(1)}" width="70" height="${bh.toFixed(1)}" rx="6" fill="${b.color}" /><text x="${b.x + 35}" y="${(by - 5).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">${b.val.toFixed(1)}</text><text x="${b.x + 35}" y="${h - 7}" text-anchor="middle" font-size="11" fill="#64748b">${b.label}</text>`;
+      }).join("");
+      document.getElementById("pv-chart").innerHTML = `<svg viewBox="0 0 ${w} ${h}" class="w-full max-w-lg h-auto">${bars}<line x1="30" y1="${yInput.toFixed(1)}" x2="430" y2="${yInput.toFixed(1)}" stroke="#b91c1c" stroke-width="2" stroke-dasharray="5,4" /><text x="430" y="${(yInput - 5).toFixed(1)}" text-anchor="end" font-size="11" font-weight="bold" fill="#b91c1c">Biaya: ${inputs} (Impas 1,0)</text></svg>`;
+      document.getElementById("calc-interpretation").textContent = r3 >= 1
+        ? `Nilai 3 tahun melampaui biaya input (${r3.toFixed(2)} : 1; selisih bersih +${npv.toFixed(1)} ${currentUnit}) pada diskonto ${(r * 100).toFixed(1)}%.`
+        : `Nilai 3 tahun di bawah titik impas (${r3.toFixed(2)} : 1). Pertimbangkan pelaporan Kematangan Outcome Tier 2.`;
+    }
+
+    function recalcWellby() {
+      const dls = Number(document.getElementById("wb-dls").value);
+      const dur = Number(document.getElementById("wb-dur").value);
+      const ppp = Number(document.getElementById("wb-ppp").value);
+      const eta = Number(document.getElementById("wb-eta").value);
+
+      document.getElementById("wb-dls-v").textContent = "+" + dls.toFixed(2);
+      document.getElementById("wb-dur-v").textContent = dur.toFixed(2) + " thn";
+      document.getElementById("wb-ppp-v").textContent = ppp.toLocaleString("id-ID");
+      document.getElementById("wb-eta-v").textContent = eta.toFixed(2);
+
+      const incRatio = Math.pow(0.2821, eta);
+      const unitCentral = (13000 * ppp * incRatio) / 1e6;
+      const unitLow = (10000 * ppp * incRatio) / 1e6;
+      const unitHigh = (16000 * ppp * incRatio) / 1e6;
+
+      const valLinear = dls * dur * unitCentral;
+      const mLocal = (30673 * ppp * incRatio) / 1e6;
+      const valCS = mLocal * (1 - Math.exp(-dls / 1.96)) * dur;
+
+      document.getElementById("wb-unit").textContent = `Rp ${unitCentral.toFixed(1)} Jt`;
+      document.getElementById("wb-range").textContent = `[${unitLow.toFixed(1)} – ${unitHigh.toFixed(1)} Jt]`;
+      document.getElementById("wb-lin").textContent = `Rp ${valLinear.toFixed(2)} Jt`;
+      document.getElementById("wb-cs").textContent = `Rp ${valCS.toFixed(2)} Jt`;
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
+      if (e.key === "ArrowRight") nextSlide();
+      if (e.key === "ArrowLeft") prevSlide();
+    });
+
+    initJumpMenu();
+    renderSlide();
+    calcClinic();
+    recalc();
+    recalcWellby();
+  </script>
+</body>
+</html>
