@@ -539,6 +539,68 @@
       gap: 1.25rem;
     }
 
+    .intro-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.9rem;
+    }
+
+    @media (min-width: 820px) {
+      .intro-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .intro-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 0.65rem;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .intro-card h3 {
+      margin: 0 0 0.35rem;
+      font-size: 0.98rem;
+      color: var(--text-main);
+    }
+
+    .intro-card p {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.75rem;
+    }
+
+    @media (min-width: 720px) {
+      .glossary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .glossary-item {
+      padding: 0.75rem 0.9rem;
+      border-radius: 0.55rem;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .glossary-item strong {
+      color: var(--text-main);
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
     footer {
       margin-top: 2.25rem;
       padding-top: 1rem;
@@ -567,13 +629,65 @@
     </header>
 
     <nav class="main-tabs" role="tablist" aria-label="Main Workspace Views">
-      <button id="tab-calc" type="button" role="tab" class="tab-btn" aria-selected="true" aria-controls="panel-calc">1. Calculator &amp; Helper</button>
+      <button id="tab-intro" type="button" role="tab" class="tab-btn" aria-selected="true" aria-controls="panel-intro">Start Here</button>
+      <button id="tab-calc" type="button" role="tab" class="tab-btn" aria-selected="false" aria-controls="panel-calc">1. Calculator &amp; Helper</button>
       <button id="tab-csv" type="button" role="tab" class="tab-btn" aria-selected="false" aria-controls="panel-csv">2. Pre/Post Cohort CSV</button>
       <button id="tab-guide" type="button" role="tab" class="tab-btn" aria-selected="false" aria-controls="panel-guide">3. Proxies &amp; Grant Guide</button>
     </nav>
 
+    <!-- TAB 0: START HERE / INTRODUCTION -->
+    <section id="panel-intro" class="tab-panel stack-gap" role="tabpanel" aria-labelledby="tab-intro">
+      <div class="panel">
+        <h2 id="intro-welcome-title">Welcome to the AgentSROI Psychology &amp; Social Humanities Lab</h2>
+        <p id="intro-welcome-desc" class="muted" style="margin:0; font-size:0.95rem;">
+          Social Return on Investment (SROI) translates psychological, educational, workplace, and community outcomes into monetary value compared against total program cost. You do not need an economics background or Python to use this tool: choose a starting path below, test conservative vs. optimistic assumptions, and export an auditable JSON summary.
+        </p>
+      </div>
+
+      <div class="panel">
+        <h2 id="intro-paths-title">Which Workflow Fits Your Study?</h2>
+        <div class="intro-grid">
+          <div class="intro-card">
+            <div>
+              <h3 id="intro-p1-title">1. Have Costs &amp; Outcome Estimates</h3>
+              <p id="intro-p1-desc">Enter your total budget (cash + in-kind time) and add one or more stakeholder outcome rows. Not sure what percentages to pick? Open the 4-Step Proxy Helper inside the calculator.</p>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+              <button id="btn-go-calc" type="button" class="btn btn-primary">Open Calculator</button>
+              <button id="btn-go-helper" type="button" class="btn">Open 4-Step Helper</button>
+            </div>
+          </div>
+
+          <div class="intro-card">
+            <div>
+              <h3 id="intro-p2-title">2. Have Pre/Post Participant Scores</h3>
+              <p id="intro-p2-desc">Upload a CSV with pre_score and post_score (PHQ-9, GAD-7, WHO-5, SWEMWBS, MBI-EE, ONS-4, or any custom scale). If you include a control group, Deadweight is estimated automatically.</p>
+            </div>
+            <div>
+              <button id="btn-go-csv" type="button" class="btn btn-primary">Open Cohort CSV</button>
+            </div>
+          </div>
+
+          <div class="intro-card">
+            <div>
+              <h3 id="intro-p3-title">3. Early Pilot, Survey, or Grant Proposal</h3>
+              <p id="intro-p3-desc">Running a cross-sectional survey or foundational pilot without Year-1 monetary impact? Switch to Tier 2 (Maturity Score + 3-Year Forecast) or check Indonesian official proxies &amp; grant templates.</p>
+            </div>
+            <div>
+              <button id="btn-go-guide" type="button" class="btn">Proxies &amp; Grant Guide</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2 id="intro-glossary-title">Quick Guide to the SROI Discounts (Counterfactuals)</h2>
+        <div id="intro-glossary-grid" class="glossary-grid"></div>
+      </div>
+    </section>
+
     <!-- TAB 1: CALCULATOR & DECISION HELPER -->
-    <section id="panel-calc" class="tab-panel" role="tabpanel" aria-labelledby="tab-calc">
+    <section id="panel-calc" class="tab-panel hidden" role="tabpanel" aria-labelledby="tab-calc">
       <div class="quickstart-bar">
         <div class="field">
           <label for="inp-preset-select" id="lbl-preset-select">Start Blank or Load a Worked Example</label>
@@ -1050,9 +1164,30 @@
       en: {
         title: "AgentSROI: Psychology & Social Humanities Lab",
         subtitle: "Calculate SROI for any study in three steps: set your project, test sensitivity, or analyze participant scores.",
+        tabIntro: "Start Here",
         tabCalc: "1. Calculator & Helper",
         tabCsv: "2. Pre/Post Cohort CSV",
         tabGuide: "3. Proxies & Grant Guide",
+        introWelcomeTitle: "Welcome to the AgentSROI Psychology & Social Humanities Lab",
+        introWelcomeDesc: "Social Return on Investment (SROI) translates psychological, educational, workplace, and community outcomes into monetary value compared against total program cost. You do not need an economics background or Python to use this tool: choose a starting path below, test conservative vs. optimistic assumptions, and export an auditable JSON summary.",
+        introPathsTitle: "Which Workflow Fits Your Study?",
+        introP1Title: "1. Have Costs & Outcome Estimates",
+        introP1Desc: "Enter your total budget (cash + in-kind time) and add one or more stakeholder outcome rows. Not sure what percentages to pick? Open the 4-Step Proxy Helper inside the calculator.",
+        btnGoCalc: "Open Calculator",
+        btnGoHelper: "Open 4-Step Helper",
+        introP2Title: "2. Have Pre/Post Participant Scores",
+        introP2Desc: "Upload a CSV with pre_score and post_score (PHQ-9, GAD-7, WHO-5, SWEMWBS, MBI-EE, ONS-4, or any custom scale). If you include a control group, Deadweight is estimated automatically.",
+        btnGoCsv: "Open Cohort CSV",
+        introP3Title: "3. Early Pilot, Survey, or Grant Proposal",
+        introP3Desc: "Running a cross-sectional survey or foundational pilot without Year-1 monetary impact? Switch to Tier 2 (Maturity Score + 3-Year Forecast) or check Indonesian official proxies & grant templates.",
+        btnGoGuide: "Proxies & Grant Guide",
+        introGlossaryTitle: "Quick Guide to the SROI Discounts (Counterfactuals)",
+        introGlossaryItems: [
+          ["Deadweight (DW)", "How much of the improvement would have happened anyway without your program (e.g., natural recovery, or control-group change)."],
+          ["Attribution (ATT)", "How much of the change was caused by other actors or programs (family support, concurrent therapy, medication, or campus services)."],
+          ["Displacement (DISP) & Drop-off", "Displacement checks whether your benefit pushed a problem elsewhere. Drop-off is the annual decay of benefits after Year 1."],
+          ["Discount Rate (r) & Tier 1 vs Tier 2", "Converts future benefits to Present Value (6.1% IDR SRTP, 3.5% GBP). Use Tier 1 for multi-year valuation, or Tier 2 for early pilots and non-experimental studies."]
+        ],
         presetLbl: "Start Blank or Load a Worked Example",
         pillarLbl: "Psychology Field Defaults",
         helperBtn: "Not sure? 4-Step Proxy Helper",
@@ -1155,9 +1290,30 @@
       id: {
         title: "AgentSROI: Lab SROI Psikologi & Sosial-Humaniora",
         subtitle: "Hitung SROI untuk riset apa saja dalam tiga langkah: atur proyek, uji sensitivitas, atau analisis skor peserta.",
+        tabIntro: "Mulai di Sini",
         tabCalc: "1. Kalkulator & Asisten",
         tabCsv: "2. Analisis CSV Kohort",
         tabGuide: "3. Proksi & Panduan Hibah",
+        introWelcomeTitle: "Selamat Datang di Lab SROI Psikologi & Sosial-Humaniora (AgentSROI)",
+        introWelcomeDesc: "Social Return on Investment (SROI) menerjemahkan dampak psikologis, pendidikan, tempat kerja, dan komunitas menjadi nilai ekonomi dibanding total biaya program. Anda tidak perlu latar belakang ekonomi atau Python: pilih alur di bawah ini, uji skenario konservatif hingga optimis, lalu ekspor ringkasan JSON yang siap diaudit.",
+        introPathsTitle: "Alur Mana yang Sesuai dengan Studi Anda?",
+        introP1Title: "1. Sudah Punya Estimasi Biaya & Outcome",
+        introP1Desc: "Masukkan total anggaran (tunai + waktu in-kind) dan tambahkan satu atau lebih baris outcome pemangku kepentingan. Bingung memilih persentase diskon? Buka Asisten Proksi 4 Langkah di dalam kalkulator.",
+        btnGoCalc: "Buka Kalkulator",
+        btnGoHelper: "Buka Asisten 4 Langkah",
+        introP2Title: "2. Punya Data Skor Pre/Post Peserta (CSV)",
+        introP2Desc: "Unggah file CSV berisi kolom pre_score dan post_score (PHQ-9, GAD-7, WHO-5, SWEMWBS, MBI-EE, ONS-4, atau skala kustom). Jika ada kelompok kontrol, Deadweight dihitung otomatis.",
+        btnGoCsv: "Buka Analisis CSV",
+        introP3Title: "3. Pilot Awal, Survei, atau Proposal Hibah",
+        introP3Desc: "Menjalankan survei potong-lintang atau pilot awal tanpa nilai Rupiah Tahun 1? Gunakan Tier 2 (Skor Kematangan + Proyeksi 3 Tahun) atau lihat daftar proksi resmi Indonesia & panduan proposal hibah.",
+        btnGoGuide: "Proksi & Panduan Hibah",
+        introGlossaryTitle: "Panduan Singkat Diskon SROI (Kontrafaktual)",
+        introGlossaryItems: [
+          ["Deadweight (DW)", "Persentase perbaikan yang tetap akan terjadi meski program Anda tidak ada (misalnya pemulihan alami atau perubahan pada kelompok kontrol)."],
+          ["Attribution (ATT)", "Persentase perubahan yang berasal dari pihak atau program lain (dukungan keluarga, terapi bersamaan, obat, atau layanan kampus)."],
+          ["Displacement (DISP) & Drop-off", "Displacement mengecek apakah manfaat menggeser masalah ke tempat lain. Drop-off adalah peluruhan manfaat per tahun setelah Tahun 1."],
+          ["Tingkat Diskonto (r) & Tier 1 vs Tier 2", "Menghitung Present Value manfaat masa depan (6,1% SRTP IDR, 3,5% GBP). Pilih Tier 1 untuk valuasi multi-tahun, atau Tier 2 untuk pilot awal dan studi non-eksperimental."]
+        ],
         presetLbl: "Mulai Proyek Kosong atau Muat Contoh Terverifikasi",
         pillarLbl: "Default Bidang Psikologi",
         helperBtn: "Bingung Proksi? Buka Asisten 4 Langkah",
@@ -1262,7 +1418,7 @@
     const state = {
       lang: "en",
       theme: "dark",
-      activeTab: "calc",
+      activeTab: "intro",
       presetId: "custom_project",
       tier2: false,
       outcomes: [{ name: "Outcome 1", qty: 1, proxy: 0, isNegative: false }],
@@ -1294,7 +1450,7 @@
 
     function switchTab(tabKey) {
       state.activeTab = tabKey;
-      ["calc", "csv", "guide"].forEach((k) => {
+      ["intro", "calc", "csv", "guide"].forEach((k) => {
         el(`tab-${k}`).setAttribute("aria-selected", String(k === tabKey));
         el(`panel-${k}`).classList.toggle("hidden", k !== tabKey);
       });
@@ -1744,9 +1900,25 @@
       el("ui-title").textContent = t.title;
       el("ui-subtitle").textContent = t.subtitle;
       el("btn-lang").textContent = `ID / EN: ${state.lang.toUpperCase()}`;
+      el("tab-intro").textContent = t.tabIntro;
       el("tab-calc").textContent = t.tabCalc;
       el("tab-csv").textContent = t.tabCsv;
       el("tab-guide").textContent = t.tabGuide;
+      el("intro-welcome-title").textContent = t.introWelcomeTitle;
+      el("intro-welcome-desc").textContent = t.introWelcomeDesc;
+      el("intro-paths-title").textContent = t.introPathsTitle;
+      el("intro-p1-title").textContent = t.introP1Title;
+      el("intro-p1-desc").textContent = t.introP1Desc;
+      el("btn-go-calc").textContent = t.btnGoCalc;
+      el("btn-go-helper").textContent = t.btnGoHelper;
+      el("intro-p2-title").textContent = t.introP2Title;
+      el("intro-p2-desc").textContent = t.introP2Desc;
+      el("btn-go-csv").textContent = t.btnGoCsv;
+      el("intro-p3-title").textContent = t.introP3Title;
+      el("intro-p3-desc").textContent = t.introP3Desc;
+      el("btn-go-guide").textContent = t.btnGoGuide;
+      el("intro-glossary-title").textContent = t.introGlossaryTitle;
+      el("intro-glossary-grid").innerHTML = t.introGlossaryItems.map(([k, v]) => `<div class="glossary-item"><strong>${k}</strong>${v}</div>`).join("");
       el("lbl-preset-select").textContent = t.presetLbl;
       el("lbl-pillar").textContent = t.pillarLbl;
       el("btn-toggle-helper").textContent = t.helperBtn;
@@ -1825,9 +1997,18 @@
     }
 
     // Event wiring
+    el("tab-intro").addEventListener("click", () => switchTab("intro"));
     el("tab-calc").addEventListener("click", () => switchTab("calc"));
     el("tab-csv").addEventListener("click", () => switchTab("csv"));
     el("tab-guide").addEventListener("click", () => switchTab("guide"));
+    el("btn-go-calc").addEventListener("click", () => switchTab("calc"));
+    el("btn-go-helper").addEventListener("click", () => {
+      switchTab("calc");
+      el("helper-drawer").classList.remove("hidden");
+      el("btn-toggle-helper").setAttribute("aria-expanded", "true");
+    });
+    el("btn-go-csv").addEventListener("click", () => switchTab("csv"));
+    el("btn-go-guide").addEventListener("click", () => switchTab("guide"));
 
     el("btn-lang").addEventListener("click", () => {
       state.lang = state.lang === "en" ? "id" : "en";
