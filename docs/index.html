@@ -469,6 +469,65 @@
       margin-top: 0.9rem;
     }
 
+    .outcome-list {
+      display: grid;
+      gap: 0.65rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .outcome-row {
+      padding: 0.65rem 0.75rem;
+      border-radius: 0.55rem;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    .outcome-row-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .outcome-row-nums {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) auto;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .btn-icon {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 0.65rem;
+      border-radius: 0.5rem;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .btn-icon:hover {
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .gross-summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      padding: 0.5rem 0.75rem;
+      border-radius: 0.5rem;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 0.85rem;
+    }
+
     .source-note {
       margin-top: 0.9rem;
       font-size: 0.8125rem;
@@ -610,14 +669,22 @@
             </div>
           </div>
 
-          <div class="form-grid two-col" style="margin-bottom:0.9rem;">
+          <div class="form-grid" style="margin-bottom:0.85rem;">
             <div class="field">
               <label for="inp-inputs" id="lbl-inputs">Total Inputs (Cash + In-Kind)</label>
               <input id="inp-inputs" type="number" min="1" step="any" />
             </div>
-            <div class="field">
-              <label for="inp-gross" id="lbl-gross">Gross Year-1 Outcome Value</label>
-              <input id="inp-gross" type="number" min="0" step="any" />
+          </div>
+
+          <div style="margin-bottom:0.85rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.45rem;">
+              <span id="lbl-outcomes-list" style="font-size:0.84rem; font-weight:600; color:var(--text-muted);">Outcomes (Stakeholder Pathways)</span>
+              <button id="btn-add-outcome" type="button" class="btn" style="min-height:36px; padding:0.35rem 0.7rem; font-size:0.8rem;">+ Add Outcome</button>
+            </div>
+            <div id="outcomes-container" class="outcome-list"></div>
+            <div class="gross-summary">
+              <span id="lbl-gross-summary">Total Gross Year-1 Value</span>
+              <strong id="val-gross-total" style="font-family:var(--font-mono); color:var(--text-main);">Rp 0</strong>
             </div>
           </div>
 
@@ -647,17 +714,13 @@
               <button id="btn-tier2" type="button" class="btn" aria-pressed="false">Tier 2: Maturity + Forecast</button>
             </div>
 
-            <div class="form-grid two-col">
+            <div class="form-grid">
               <div class="field">
                 <label for="inp-retention" id="lbl-retention">Counterfactual Mode</label>
                 <select id="inp-retention">
                   <option value="multiplicative">SVI Multiplicative</option>
                   <option value="additive">Audit Additive (BrainTrack)</option>
                 </select>
-              </div>
-              <div class="field">
-                <label for="inp-negative" id="lbl-negative">Negative Outcome (Gross)</label>
-                <input id="inp-negative" type="number" min="0" step="any" value="0" />
               </div>
             </div>
 
@@ -873,6 +936,11 @@
         label_id: "Contoh: SOEL 2026 (Papua Barat, 1,58:1)",
         currency: "IDR", retentionMode: "multiplicative", discountYear1: true,
         inputs: 120000000, gross: 142800000, negative: 0,
+        outcomes: [
+          { name: "Human Capital (Operators)", qty: 16, proxy: 3000000, isNegative: false },
+          { name: "Organizational & Resilience (KUB)", qty: 13, proxy: 3600000, isNegative: false },
+          { name: "Institutional Market (Pasar Nikiwar)", qty: 10, proxy: 4800000, isNegative: false }
+        ],
         dw: 15, att: 25, disp: 0, drop: 25, horizon: 3, rate: 6.1,
         tier2: false, ev: 60, rd: 55, ad: 62,
         source_en: "Source: Tim 11 Ekspedisi Patriot UI (2026), Subbab 4.4.7. Year 1 = 0.76:1, 3-Yr = 1.58:1 (6.0%) to 1.65:1 (3.5%).",
@@ -884,6 +952,11 @@
         label_id: "Contoh: Mindfulness NHS (Klinis GBP, 12,65:1)",
         currency: "GBP", retentionMode: "multiplicative", discountYear1: false,
         inputs: 18081.6, gross: 436545.93, negative: 0,
+        outcomes: [
+          { name: "Depression/Anxiety Relief (SVB)", qty: 9, proxy: 36766, isNegative: false },
+          { name: "High Confidence & Control (SVB)", qty: 4, proxy: 25550, isNegative: false },
+          { name: "CSRI NHS + iPCQ Productivity", qty: 1, proxy: 3451.93, isNegative: false }
+        ],
         dw: 27, att: 25, disp: 5, drop: 0, horizon: 1, rate: 3.5,
         tier2: false, ev: 85, rd: 80, ad: 75,
         source_en: "Source: Friend et al. (2026), Behavioral Sciences, DOI 10.3390/bs16020194. Base SVB = 12.65:1; SWEMWBS = 4.27:1.",
@@ -950,6 +1023,10 @@
         label_id: "Contoh: Imagine Arts (Dampak Negatif, GBP)",
         currency: "GBP", retentionMode: "multiplicative", discountYear1: true,
         inputs: 240567, gross: 155000, negative: 960,
+        outcomes: [
+          { name: "Residents, Staff & Providers", qty: 1, proxy: 155000, isNegative: false },
+          { name: "Artist Loss of Control (Negative)", qty: 6, proxy: 160, isNegative: true }
+        ],
         dw: 17, att: 19, disp: 0, drop: 20, horizon: 4, rate: 3.5,
         tier2: false, ev: 78, rd: 75, ad: 70,
         source_en: "Source: Bosco & Schneider (2019), Maturitas, DOI 10.1016/j.maturitas.2019.02.005. Includes -GBP 777.60 artist distress.",
@@ -1001,7 +1078,13 @@
         tier1: "Tier 1: Multi-Year SROI",
         tier2: "Tier 2: Maturity + Forecast",
         retention: "Counterfactual Mode",
-        negative: "Negative Outcome (Gross)",
+        outcomesLbl: "Outcomes (Stakeholder Pathways)",
+        addOutcomeBtn: "+ Add Outcome",
+        grossSummaryLbl: "Total Gross Year-1 Value",
+        outcomeNamePh: "Outcome / Stakeholder",
+        outcomeQtyLbl: "Qty",
+        outcomeProxyLbl: "Unit Proxy",
+        outcomeNegLbl: "Neg",
         disp: "Displacement (DISP)",
         dy1: "Discount Year 1 at t=1 (Green Book / SOEL standard)",
         negChecked: "Confirmed participants were screened for negative outcomes",
@@ -1100,7 +1183,13 @@
         tier1: "Tier 1: SROI Multi-Tahun",
         tier2: "Tier 2: Skor Kematangan + Proyeksi",
         retention: "Rumus Kontrafaktual",
-        negative: "Dampak Negatif (Kotor)",
+        outcomesLbl: "Outcome (Jalur Pemangku Kepentingan)",
+        addOutcomeBtn: "+ Tambah Outcome",
+        grossSummaryLbl: "Total Nilai Kotor Tahun 1",
+        outcomeNamePh: "Outcome / Pemangku Kepentingan",
+        outcomeQtyLbl: "Jml",
+        outcomeProxyLbl: "Proksi Satuan",
+        outcomeNegLbl: "Neg",
         disp: "Displacement (DISP)",
         dy1: "Diskonto Tahun 1 pada t=1 (standar Green Book / SOEL)",
         negChecked: "Peserta telah ditanyai potensi dampak negatif",
@@ -1175,6 +1264,7 @@
       activeTab: "calc",
       presetId: "custom_project",
       tier2: false,
+      outcomes: [{ name: "Outcome 1", qty: 1, proxy: 0, isNegative: false }],
       lastCohort: null,
       lastCsvText: ""
     };
@@ -1244,14 +1334,88 @@
       return { pv, npv, ratio, ret };
     }
 
+    function getOutcomesTotals() {
+      let grossPos = 0;
+      let grossNeg = 0;
+      for (const o of state.outcomes) {
+        const val = Math.abs((Number(o.qty) || 0) * (Number(o.proxy) || 0));
+        if (o.isNegative) grossNeg += val;
+        else grossPos += val;
+      }
+      return { grossPos, grossNeg, netGross: grossPos - grossNeg };
+    }
+
+    function renderOutcomes() {
+      const container = el("outcomes-container");
+      const t = I18N[state.lang];
+      container.innerHTML = state.outcomes.map((o, idx) => `
+        <div class="outcome-row" data-idx="${idx}">
+          <div class="outcome-row-top">
+            <input type="text" class="oc-name" data-idx="${idx}" value="${String(o.name).replace(/"/g, "&quot;")}" placeholder="${t.outcomeNamePh}" aria-label="${t.outcomeNamePh} ${idx + 1}" />
+            <button type="button" class="btn-icon oc-del" data-idx="${idx}" aria-label="Remove outcome ${idx + 1}" ${state.outcomes.length <= 1 ? "disabled" : ""}>×</button>
+          </div>
+          <div class="outcome-row-nums">
+            <div class="field">
+              <label>${t.outcomeQtyLbl}</label>
+              <input type="number" class="oc-qty" data-idx="${idx}" min="0" step="any" value="${o.qty}" />
+            </div>
+            <div class="field">
+              <label>${t.outcomeProxyLbl}</label>
+              <input type="number" class="oc-proxy" data-idx="${idx}" min="0" step="any" value="${o.proxy}" />
+            </div>
+            <label class="checkbox-row" style="min-height:44px; padding-top:1.1rem;">
+              <input type="checkbox" class="oc-neg" data-idx="${idx}" ${o.isNegative ? "checked" : ""} />
+              <span>${t.outcomeNegLbl}</span>
+            </label>
+          </div>
+        </div>
+      `).join("");
+
+      container.querySelectorAll(".oc-name").forEach((inp) => {
+        inp.addEventListener("input", (ev) => {
+          state.outcomes[Number(ev.target.dataset.idx)].name = ev.target.value;
+        });
+      });
+      container.querySelectorAll(".oc-qty").forEach((inp) => {
+        inp.addEventListener("input", (ev) => {
+          state.outcomes[Number(ev.target.dataset.idx)].qty = parseFloat(ev.target.value) || 0;
+          updateCalculation();
+        });
+      });
+      container.querySelectorAll(".oc-proxy").forEach((inp) => {
+        inp.addEventListener("input", (ev) => {
+          state.outcomes[Number(ev.target.dataset.idx)].proxy = parseFloat(ev.target.value) || 0;
+          updateCalculation();
+        });
+      });
+      container.querySelectorAll(".oc-neg").forEach((inp) => {
+        inp.addEventListener("change", (ev) => {
+          state.outcomes[Number(ev.target.dataset.idx)].isNegative = ev.target.checked;
+          updateCalculation();
+        });
+      });
+      container.querySelectorAll(".oc-del").forEach((btn) => {
+        btn.addEventListener("click", (ev) => {
+          const i = Number(ev.target.dataset.idx);
+          if (state.outcomes.length > 1) {
+            state.outcomes.splice(i, 1);
+            renderOutcomes();
+            updateCalculation();
+          }
+        });
+      });
+    }
+
     function readParams() {
+      const totals = getOutcomesTotals();
       return {
         projectName: el("inp-project-name").value.trim() || "Untitled SROI Project",
         currency: el("inp-currency").value,
         retentionMode: el("inp-retention").value,
         inputs: Math.max(1, parseFloat(el("inp-inputs").value) || 1),
-        gross: Math.max(0, parseFloat(el("inp-gross").value) || 0),
-        negative: Math.max(0, parseFloat(el("inp-negative").value) || 0),
+        gross: totals.grossPos,
+        negative: totals.grossNeg,
+        outcomes: state.outcomes.map((o) => ({ ...o })),
         horizon: parseInt(el("inp-horizon").value, 10) || 1,
         dw: (parseFloat(el("inp-dw").value) || 0) / 100,
         att: (parseFloat(el("inp-att").value) || 0) / 100,
@@ -1312,6 +1476,7 @@
 
     function updateCalculation() {
       const p = readParams();
+      el("val-gross-total").textContent = formatMoney(p.gross - p.negative, p.currency);
       el("val-horizon").textContent = `${p.horizon} ${state.lang === "id" ? "thn" : "yr"}`;
       el("val-dw").textContent = `${Math.round(p.dw * 100)}%`;
       el("val-att").textContent = `${(p.att * 100).toFixed(p.att * 100 % 1 === 0 ? 0 : 2)}%`;
@@ -1381,8 +1546,17 @@
       el("inp-currency").value = pr.currency;
       el("inp-retention").value = pr.retentionMode;
       el("inp-inputs").value = pr.inputs;
-      el("inp-gross").value = pr.gross;
-      el("inp-negative").value = pr.negative;
+      if (Array.isArray(pr.outcomes) && pr.outcomes.length > 0) {
+        state.outcomes = pr.outcomes.map((o) => ({ ...o }));
+      } else {
+        state.outcomes = [{
+          name: pr.id === "custom_project" ? "Outcome 1" : (state.lang === "id" ? pr.label_id : pr.label_en),
+          qty: 1,
+          proxy: pr.gross || 0,
+          isNegative: false
+        }];
+      }
+      renderOutcomes();
       el("inp-horizon").value = pr.horizon;
       el("inp-dw").value = pr.dw;
       el("inp-att").value = pr.att;
@@ -1585,7 +1759,9 @@
       el("lbl-currency").textContent = t.currency;
       el("lbl-horizon").textContent = t.horizon;
       el("lbl-inputs").textContent = t.inputs;
-      el("lbl-gross").textContent = t.gross;
+      el("lbl-outcomes-list").textContent = t.outcomesLbl;
+      el("btn-add-outcome").textContent = t.addOutcomeBtn;
+      el("lbl-gross-summary").textContent = t.grossSummaryLbl;
       el("lbl-dw").textContent = t.dw;
       el("lbl-att").textContent = t.att;
       el("lbl-drop").textContent = t.drop;
@@ -1594,7 +1770,6 @@
       el("btn-tier1").textContent = t.tier1;
       el("btn-tier2").textContent = t.tier2;
       el("lbl-retention").textContent = t.retention;
-      el("lbl-negative").textContent = t.negative;
       el("lbl-disp").textContent = t.disp;
       el("lbl-dy1").textContent = t.dy1;
       el("lbl-neg-checked").textContent = t.negChecked;
@@ -1636,6 +1811,7 @@
       el("grant-guide-tbody").innerHTML = t.grantGuideRows.map(([a, b, c]) => `<tr><td><strong>${a}</strong></td><td>${b}</td><td>${c}</td></tr>`).join("");
 
       renderPresetSelect();
+      renderOutcomes();
       const pr = PRESETS.find((x) => x.id === state.presetId);
       if (pr) el("case-source").textContent = state.lang === "id" ? pr.source_id : pr.source_en;
       renderCsvStatus(state.lastCohort, null);
@@ -1713,10 +1889,16 @@
     });
 
     [
-      "inp-project-name", "inp-retention", "inp-inputs", "inp-gross", "inp-negative",
+      "inp-project-name", "inp-retention", "inp-inputs",
       "inp-horizon", "inp-dw", "inp-att", "inp-disp", "inp-drop",
       "inp-rate", "inp-dy1", "inp-neg-checked", "inp-nominal", "inp-ev", "inp-rd", "inp-ad"
     ].forEach((id) => el(id).addEventListener("input", updateCalculation));
+
+    el("btn-add-outcome").addEventListener("click", () => {
+      state.outcomes.push({ name: `Outcome ${state.outcomes.length + 1}`, qty: 1, proxy: 0, isNegative: false });
+      renderOutcomes();
+      updateCalculation();
+    });
 
     function runCsvRecompute() {
       const isCustom = el("csv-scale").value === "CUSTOM";
@@ -1765,11 +1947,20 @@
 
     el("btn-csv-apply").addEventListener("click", () => {
       if (!state.lastCohort) return;
+      const unitProxy = Math.max(0, parseFloat(el("csv-unit-proxy").value) || 0);
       if (state.lastCohort.isSwemwbs) {
         el("inp-currency").value = "GBP";
         el("inp-rate").value = 3.5;
+        state.outcomes = [{ name: "SWEMWBS Cohort Gain (GBP)", qty: 1, proxy: Math.round(state.lastCohort.grossVal), isNegative: false }];
+      } else {
+        state.outcomes = [{
+          name: `${state.lastCohort.scale} Responders`,
+          qty: state.lastCohort.nImproved,
+          proxy: unitProxy,
+          isNegative: false
+        }];
       }
-      el("inp-gross").value = Math.round(state.lastCohort.grossVal);
+      renderOutcomes();
       if (state.lastCohort.estDw !== null) {
         el("inp-dw").value = Math.round(state.lastCohort.estDw * 100);
       }
