@@ -18,6 +18,7 @@ from sroi_calc import (
     default_discount_rate,
     generate_grant_matrix,
     get_pillar_defaults,
+    get_ui_proxy,
     ipcq_presenteeism_cost,
     likert_slope_rescale,
     recommend_design,
@@ -252,6 +253,12 @@ class TestWorkedCases(unittest.TestCase):
         self.assertEqual(rec["deadweight"], 0.27)
         self.assertEqual(rec["attribution"], 0.45)
         self.assertAlmostEqual(rec["discount_rate"], 0.061)
+
+    def test_sb_ui_2026_proxies(self):
+        c = get_ui_proxy("konselor_psikolog_klinis_jam")
+        self.assertEqual(c["amount_idr"], 175_000)
+        p = get_ui_proxy("ketua_peneliti_pengabdi_bulan")
+        self.assertEqual(p["amount_idr"], 3_600_000)
 
 
 if __name__ == "__main__":

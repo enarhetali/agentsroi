@@ -1069,9 +1069,9 @@
         thSrc: "Official Source",
         refSurveyTitle: "3 Endline Counterfactual Survey Items",
         proxies: [
-          ["Clinical & Psychiatric Services", "Permenkes No. 3/2023 (JKN INA-CBGs F00-F99) & RSUD Psychology Polyclinic tariffs"],
+          ["Clinical & Psychiatric Services", "Permenkes No. 3/2023 (JKN INA-CBGs F00-F99), RSUD tariff, & SB UI No. 24/2026 (Psychologist Counseling Rp 500k/event; Therapy Rp 2.0M/participant; Clinical Psychologist Rp 175k/hr)"],
           ["Productivity & Sick Days (iPCQ)", "BPS Sakernas net monthly wage (~Rp 3.04M/mo national baseline)"],
-          ["Researcher & Field Staff Time (Inputs)", "PMK No. 39/2024 (SBM TA 2025) & PMK No. 32/2025 (SBM TA 2026)"],
+          ["Researcher & Field Staff Time (Inputs)", "PMK No. 39/2024 & 32/2025 (SBM), plus SB UI No. 24/2026 (Lead Rp 3.6M/mo, Member Rp 2.4M/mo, Research Asst Rp 25k/hr, Field Asst Rp 80k/day)"],
           ["Subjective Wellbeing (0-10 LS)", "BPS SPTK & IFLS; PPP-WELLBY calibrated to ~Rp 18.0M / WELLBY"],
           ["Multi-Year Social Discount Rate", "Indonesia SRTP ~6.1% (ADB/Kemenkeu/SII 2026)"]
         ],
@@ -1153,9 +1153,9 @@
         thSrc: "Sumber Resmi",
         refSurveyTitle: "3 Pertanyaan Kontrafaktual Kuesioner Akhir",
         proxies: [
-          ["Layanan Klinis & Psikiatri", "Permenkes No. 3/2023 (INA-CBGs F00-F99) & Perda Tarif Poliklinik Psikologi RSUD"],
+          ["Layanan Klinis & Psikiatri", "Permenkes No. 3/2023 (INA-CBGs F00-F99), Tarif RSUD, & SB UI No. 24/2026 (Jasa Konseling Psikolog Rp 500rb/K; Terapi Rp 2Jt/peserta; Psikolog Klinis Rp 175rb/jam)"],
           ["Produktivitas & Hari Sakit (iPCQ)", "BPS Sakernas rata-rata upah bersih (~Rp 3,04 Jt/bulan nasional)"],
-          ["Biaya Waktu Peneliti & Petugas (Input)", "PMK No. 39/2024 (SBM TA 2025) & PMK No. 32/2025 (SBM TA 2026)"],
+          ["Biaya Waktu Peneliti & Petugas (Input)", "PMK No. 39/2024 & 32/2025 (SBM), serta SB UI No. 24/2026 (Ketua Rp 3,6Jt/bln, Anggota Rp 2,4Jt/bln, Pembantu Peneliti Rp 25rb/jam, Lapangan Rp 80rb/hari)"],
           ["Kesejahteraan Subjektif (Skala 0-10)", "BPS SPTK & IFLS; kalibrasi PPP-WELLBY ~Rp 18,0 Jt / WELLBY"],
           ["Tingkat Diskonto Sosial Multi-Tahun", "SRTP Indonesia ~6,1% (ADB/Kemenkeu/SII 2026)"]
         ],
@@ -1327,8 +1327,8 @@
 
       const proxies = {
         clinical_symptom: {
-          en: cur === "IDR" ? "Permenkes No. 3/2023 (INA-CBGs F00-F99) or RSUD Psychology Polyclinic tariff" : "Avoided private/NHS therapy sessions or HACT SVB mental health threshold",
-          id: cur === "IDR" ? "Permenkes No. 3/2023 (INA-CBGs F00-F99) atau tarif konseling Poliklinik Psikologi RSUD" : "Penghematan biaya sesi terapi atau ambang HACT SVB"
+          en: cur === "IDR" ? "Permenkes No. 3/2023 (INA-CBGs F00-F99), RSUD tariff, or SB UI No. 24/2026 (Psychologist Counseling Rp 500k/event; Therapy Rp 2.0M/participant; Clinical Psychologist Rp 175k/hr)" : "Avoided private/NHS therapy sessions or HACT SVB mental health threshold",
+          id: cur === "IDR" ? "Permenkes No. 3/2023 (INA-CBGs F00-F99), tarif RSUD, atau SB UI No. 24/2026 (Jasa Konseling Psikolog Rp 500rb/K; Terapi Rp 2Jt/peserta; Psikolog Klinis Rp 175rb/jam)" : "Penghematan biaya sesi terapi atau ambang HACT SVB"
         },
         wellbeing_ls: {
           en: cur === "IDR" ? "BPS SPTK / IFLS 0-10 Life Satisfaction via PPP-WELLBY (~Rp 18.0M/WELLBY)" : "HM Treasury WELLBY (£13,000 central) or SWEMWBS 12-band lookup",

@@ -104,6 +104,34 @@ BUILTIN_SCALES: Dict[str, ScaleSpec] = {
 }
 
 
+# Official Standar Biaya Universitas Indonesia (Peraturan Rektor UI No. 24/2026)
+# Effective 1 September 2026 — usable for both Inputs and Psychology Service Proxies
+SB_UI_2026_PROXIES: Dict[str, Dict[str, Any]] = {
+    "jasa_konseling_psikolog": {"amount_idr": 500_000, "unit": "O/K", "ref": "Lampiran I No. 6 (p. 6)"},
+    "konselor_psikolog_klinis_jam": {"amount_idr": 175_000, "unit": "O/J", "ref": "Lampiran V No. 3d (p. 87)"},
+    "pemeriksaan_psikologis": {"amount_idr": 3_000_000, "unit": "O/Peserta", "ref": "Lampiran V No. 11a (p. 101)"},
+    "konseling_terapi_peserta": {"amount_idr": 2_000_000, "unit": "O/Peserta", "ref": "Lampiran V No. 11b (p. 101)"},
+    "wawancara_fgd_psikolog": {"amount_idr": 750_000, "unit": "O/Peserta", "ref": "Lampiran V No. 11c (p. 101)"},
+    "instruktur_tes_psikologi": {"amount_idr": 500_000, "unit": "O/Sesi", "ref": "Lampiran V No. 11e (p. 101)"},
+    "ketua_peneliti_pengabdi_bulan": {"amount_idr": 3_600_000, "unit": "O/B", "ref": "Lampiran III No. 2 (p. 42)"},
+    "anggota_peneliti_pengabdi_bulan": {"amount_idr": 2_400_000, "unit": "O/B", "ref": "Lampiran III No. 2 (p. 42)"},
+    "pembantu_peneliti_jam": {"amount_idr": 25_000, "unit": "O/J", "ref": "Lampiran III No. 2 (p. 43)"},
+    "pembantu_lapangan_hari": {"amount_idr": 80_000, "unit": "O/H", "ref": "Lampiran III No. 2 (p. 43)"},
+    "petugas_survei_responden": {"amount_idr": 8_000, "unit": "O/Responden", "ref": "Lampiran III No. 2 (p. 43)"},
+    "biaya_responden": {"amount_idr": 50_000, "unit": "O/Responden", "ref": "Lampiran III No. 2 (p. 43)"},
+    "narasumber_s3_nasional_jam": {"amount_idr": 1_300_000, "unit": "O/J", "ref": "Lampiran V No. 5 (p. 92)"},
+    "fasilitator_nasional_sesi": {"amount_idr": 650_000, "unit": "O/Sesi", "ref": "Lampiran V No. 5 (p. 93)"},
+}
+
+
+def get_ui_proxy(key: str) -> Dict[str, Any]:
+    """Return an official Peraturan Rektor UI No. 24/2026 (SB UI 2026) rate entry."""
+    k = key.lower().strip()
+    if k not in SB_UI_2026_PROXIES:
+        raise ValueError(f"Unknown SB UI 2026 key '{key}'. Choose from: {list(SB_UI_2026_PROXIES)}")
+    return dict(SB_UI_2026_PROXIES[k])
+
+
 def get_pillar_defaults(pillar: str) -> Dict[str, Any]:
     """Return empirically grounded counterfactual defaults for a Psychology pillar."""
     key = pillar.lower().strip()
@@ -596,7 +624,7 @@ def recommend_design(
     proxy_map = {
         "clinical_symptom": {
             "proxy_family": "Healthcare Cost Savings / Market Equivalent",
-            "idr_source": "Permenkes No. 3/2023 (JKN INA-CBGs F00-F99) or RSUD Psychology Polyclinic tariff",
+            "idr_source": "Permenkes No. 3/2023 (INA-CBGs F00-F99), RSUD tariff, or SB UI No. 24/2026 (Konseling Psikolog Rp 500rb/K; Terapi Rp 2jt/peserta; Psikolog Klinis Rp 175rb/jam)",
             "intl_source": "NHS/CSRI avoided therapy sessions or HACT SVB mental health threshold",
         },
         "wellbeing_ls": {
