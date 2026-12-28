@@ -4,41 +4,49 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AgentSROI: Psychology &amp; Social Humanities SROI Toolkit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-page: #0f172a;
-      --bg-surface: #1e293b;
-      --bg-elevated: #0f172a;
+      --bg-page: #0b1120;
+      --bg-surface: #131c31;
+      --bg-elevated: #0b1120;
       --bg-brand: #1e2761;
       --text-main: #f8fafc;
       --text-muted: #cbd5e1;
       --text-subtle: #94a3b8;
-      --border-subtle: #334155;
+      --border-subtle: #26334d;
       --accent-teal: #0f766e;
       --accent-teal-hover: #115e59;
       --accent-blue: #3b82f6;
       --accent-amber: #f59e0b;
       --focus-ring: #60a5fa;
       --danger: #f87171;
-      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --shadow-card: 0 8px 24px rgba(2, 6, 23, 0.35);
+      --hero-bg: linear-gradient(135deg, rgba(30, 39, 97, 0.92), rgba(15, 118, 110, 0.38));
+      --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
 
     html[data-theme="light"] {
-      --bg-page: #f8fafc;
+      --bg-page: #f4f7fb;
       --bg-surface: #ffffff;
-      --bg-elevated: #f1f5f9;
+      --bg-elevated: #f8fafc;
       --bg-brand: #1e2761;
       --text-main: #0f172a;
       --text-muted: #334155;
       --text-subtle: #475569;
-      --border-subtle: #cbd5e1;
+      --border-subtle: #dbe3ef;
       --accent-teal: #0f766e;
       --accent-teal-hover: #0d5c56;
       --accent-blue: #2563eb;
       --accent-amber: #b45309;
       --focus-ring: #1d4ed8;
       --danger: #b91c1c;
+      --shadow-card: 0 6px 20px rgba(15, 23, 42, 0.06);
+      --hero-bg: linear-gradient(135deg, #eef2ff, #ecfdf5);
     }
 
     *, *::before, *::after {
@@ -50,8 +58,25 @@
       font-family: var(--font-sans);
       background-color: var(--bg-page);
       color: var(--text-main);
-      line-height: 1.5;
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      content: "";
+      display: block;
+      height: 4px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--accent-teal), var(--accent-blue), var(--accent-amber));
+    }
+
+    h1, h2, h3, .kpi-val {
+      font-family: var(--font-display);
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-val, .val-readout, td {
+      font-variant-numeric: tabular-nums;
     }
 
     a[href], button, summary, select, input[type="range"], input[type="checkbox"], label[for] {
@@ -135,25 +160,33 @@
       color: #ffffff;
     }
 
-    /* Primary 3-Tab Navigation */
+    /* Primary Tab Navigation */
     nav.main-tabs {
-      display: flex;
+      display: inline-flex;
       flex-wrap: wrap;
-      gap: 0.5rem;
+      gap: 0.4rem;
       margin-top: 1.15rem;
-      padding-bottom: 0.75rem;
-      border-bottom: 1px solid var(--border-subtle);
+      padding: 0.35rem;
+      border-radius: 0.85rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      max-width: 100%;
     }
 
     .tab-btn {
       min-height: 44px;
-      padding: 0.55rem 1.05rem;
-      border-radius: 0.5rem;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-surface);
+      padding: 0.5rem 1.05rem;
+      border-radius: 0.6rem;
+      border: 1px solid transparent;
+      background: transparent;
       color: var(--text-muted);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-main);
     }
 
     .tab-btn[aria-selected="true"] {
@@ -205,10 +238,16 @@
     .panel {
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
-      border-radius: 0.75rem;
-      padding: 1.15rem;
+      border-radius: 1rem;
+      padding: 1.25rem;
+      box-shadow: var(--shadow-card);
       min-width: 0;
       max-width: 100%;
+    }
+
+    .hero-card {
+      background: var(--hero-bg);
+      border-color: var(--accent-blue);
     }
 
     .panel h2 {
@@ -554,12 +593,74 @@
     .intro-card {
       background: var(--bg-elevated);
       border: 1px solid var(--border-subtle);
-      border-radius: 0.65rem;
-      padding: 1rem;
+      border-radius: 0.85rem;
+      padding: 1.05rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 0.75rem;
+      gap: 0.8rem;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .intro-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-blue);
+    }
+
+    .tier-compare-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.9rem;
+    }
+
+    @media (min-width: 760px) {
+      .tier-compare-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .tier-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--accent-blue);
+      border-radius: 0.85rem;
+      padding: 1.05rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.7rem;
+    }
+
+    .tier-card.tier2-accent {
+      border-left-color: var(--accent-amber);
+    }
+
+    .tier-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.16);
+      color: var(--text-main);
+      margin-bottom: 0.45rem;
+    }
+
+    .tier-card.tier2-accent .tier-badge {
+      background: rgba(245, 158, 11, 0.18);
+    }
+
+    .tier-card h3 {
+      margin: 0 0 0.35rem;
+      font-size: 1rem;
+      color: var(--text-main);
+    }
+
+    .tier-card p {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--text-muted);
     }
 
     .intro-card h3 {
@@ -637,11 +738,38 @@
 
     <!-- TAB 0: START HERE / INTRODUCTION -->
     <section id="panel-intro" class="tab-panel stack-gap" role="tabpanel" aria-labelledby="tab-intro">
-      <div class="panel">
+      <div class="panel hero-card">
         <h2 id="intro-welcome-title">Welcome to the AgentSROI Psychology &amp; Social Humanities Toolkit</h2>
         <p id="intro-welcome-desc" class="muted" style="margin:0; font-size:0.95rem;">
           Social Return on Investment (SROI) translates psychological, educational, workplace, and community outcomes into monetary value compared against total program cost. You do not need an economics background or Python to use this tool: choose a starting path below, test conservative vs. optimistic assumptions, and export an auditable JSON summary.
         </p>
+      </div>
+
+      <div class="panel">
+        <h2 id="intro-tiers-title">Tier 1 vs. Tier 2: How Your Study Type Affects the SROI</h2>
+        <p id="intro-tiers-desc" style="margin:0 0 0.9rem; font-size:0.88rem; color:var(--text-muted);">
+          Most university grants fund standard research (surveys, scale validation, or early pilots) rather than full-scale service delivery. Choosing the right tier keeps your SROI honest and defensible.
+        </p>
+        <div class="tier-compare-grid">
+          <div class="tier-card">
+            <div>
+              <span id="intro-t1-badge" class="tier-badge">Active Intervention / Matching Fund</span>
+              <h3 id="intro-t1-title">Tier 1: Multi-Year Evaluative SROI</h3>
+              <p id="intro-t1-desc">Use when your study delivers an active intervention (therapy, training, community program) with measurable participant change and defensible monetary proxies. Effect on SROI: directly computes Year 1..N Present Value, NPV, and SROI Ratio after counterfactual discounts.</p>
+            </div>
+          </div>
+
+          <div class="tier-card tier2-accent">
+            <div>
+              <span id="intro-t2-badge" class="tier-badge">Standard Research Grant / Survey / Pilot</span>
+              <h3 id="intro-t2-title">Tier 2: Outcome Maturity + 3-Year Forecast</h3>
+              <p id="intro-t2-desc">Built for standard academic grants (foundational studies, cross-sectional surveys, psychometrics, Year-1 pilots) where outputs are knowledge or tools rather than immediate Rupiah impact. Effect on SROI: avoids a misleading &lt;1.0:1 Year-1 ratio by scoring Evidence, Readiness &amp; Adoption (0-100) plus a 3-Year Forecast SROI once adopted.</p>
+            </div>
+            <div>
+              <button id="btn-go-tier2" type="button" class="btn btn-primary">Try Tier 2 Mode in Calculator</button>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div class="panel">
@@ -822,12 +950,13 @@
             </div>
           </div>
 
-          <details class="accordion">
+          <details id="adv-accordion" class="accordion">
             <summary id="adv-summary">Advanced Options (Displacement, Negative Outcomes, Tier 2)</summary>
             <div class="mode-row" role="group" aria-label="Evaluation Tier">
               <button id="btn-tier1" type="button" class="btn" aria-pressed="true">Tier 1: Multi-Year SROI</button>
               <button id="btn-tier2" type="button" class="btn" aria-pressed="false">Tier 2: Maturity + Forecast</button>
             </div>
+            <p id="tier-explain" style="margin:0.15rem 0 0.8rem; font-size:0.82rem; color:var(--text-muted);"></p>
 
             <div class="form-grid">
               <div class="field">
@@ -1170,6 +1299,17 @@
         tabGuide: "3. Proxies & Grant Guide",
         introWelcomeTitle: "Welcome to the AgentSROI Psychology & Social Humanities Toolkit",
         introWelcomeDesc: "Social Return on Investment (SROI) translates psychological, educational, workplace, and community outcomes into monetary value compared against total program cost. You do not need an economics background or Python to use this tool: choose a starting path below, test conservative vs. optimistic assumptions, and export an auditable JSON summary.",
+        introTiersTitle: "Tier 1 vs. Tier 2: How Your Study Type Affects the SROI",
+        introTiersDesc: "Most university grants fund standard research (surveys, scale validation, or early pilots) rather than full-scale service delivery. Choosing the right tier keeps your SROI honest and defensible.",
+        introT1Badge: "Active Intervention / Matching Fund",
+        introT1Title: "Tier 1: Multi-Year Evaluative SROI",
+        introT1Desc: "Use when your study delivers an active intervention (therapy, training, community program) with measurable participant change and defensible monetary proxies. Effect on SROI: directly computes Year 1..N Present Value, NPV, and SROI Ratio after counterfactual discounts.",
+        introT2Badge: "Standard Research Grant / Survey / Pilot",
+        introT2Title: "Tier 2: Outcome Maturity + 3-Year Forecast",
+        introT2Desc: "Built for standard academic grants (foundational studies, cross-sectional surveys, psychometrics, Year-1 pilots) where outputs are knowledge or tools rather than immediate Rupiah impact. Effect on SROI: avoids a misleading <1.0:1 Year-1 ratio by scoring Evidence, Readiness & Adoption (0-100) plus a 3-Year Forecast SROI once adopted.",
+        btnGoTier2: "Try Tier 2 Mode in Calculator",
+        tier1Explain: "Tier 1 active: calculates Year 1..N Present Value, NPV, and SROI Ratio directly from your outcomes.",
+        tier2Explain: "Tier 2 active (Standard Research Mode): scores Research Maturity (0-100) and projects a 3-Year Forecast SROI once adopted.",
         introPathsTitle: "Which Workflow Fits Your Study?",
         introP1Title: "1. Have Costs & Outcome Estimates",
         introP1Desc: "Enter your total budget (cash + in-kind time) and add one or more stakeholder outcome rows. Not sure what percentages to pick? Open the 4-Step Proxy Helper inside the calculator.",
@@ -1296,6 +1436,17 @@
         tabGuide: "3. Proksi & Panduan Hibah",
         introWelcomeTitle: "Selamat Datang di Kalkulator SROI Psikologi & Sosial-Humaniora (AgentSROI)",
         introWelcomeDesc: "Social Return on Investment (SROI) menerjemahkan dampak psikologis, pendidikan, tempat kerja, dan komunitas menjadi nilai ekonomi dibanding total biaya program. Anda tidak perlu latar belakang ekonomi atau Python: pilih alur di bawah ini, uji skenario konservatif hingga optimis, lalu ekspor ringkasan JSON yang siap diaudit.",
+        introTiersTitle: "Tier 1 vs. Tier 2: Pengaruh Jenis Studi terhadap SROI Anda",
+        introTiersDesc: "Sebagian besar hibah riset kampus mendanai penelitian standar (survei, validasi skala, atau pilot awal), bukan layanan skala penuh. Memilih tier yang tepat menjaga angka SROI tetap jujur dan dapat dipertanggungjawabkan.",
+        introT1Badge: "Intervensi Aktif / Matching Fund",
+        introT1Title: "Tier 1: SROI Evaluatif Multi-Tahun",
+        introT1Desc: "Gunakan saat studi menjalankan intervensi aktif (terapi, pelatihan, program komunitas) dengan perubahan peserta yang terukur dan proksi finansial yang kuat. Dampak ke SROI: menghitung langsung Present Value Tahun 1..N, NPV, dan Rasio SROI setelah diskon kontrafaktual.",
+        introT2Badge: "Hibah Riset Standar / Survei / Pilot",
+        introT2Title: "Tier 2: Skor Kematangan + Proyeksi 3 Tahun",
+        introT2Desc: "Dirancang untuk hibah riset standar (studi dasar, survei potong-lintang, psikometri, pilot Tahun 1) yang luarannya berupa pengetahuan atau instrumen, bukan penghematan Rupiah langsung. Dampak ke SROI: menghindari rasio Tahun 1 <1,0:1 yang menyesatkan dengan menilai Kekuatan Bukti, Kesiapan & Adopsi (0-100) serta Proyeksi SROI 3 Tahun saat diadopsi.",
+        btnGoTier2: "Coba Mode Tier 2 di Kalkulator",
+        tier1Explain: "Tier 1 aktif: menghitung langsung Present Value Tahun 1..N, NPV, dan Rasio SROI dari outcome Anda.",
+        tier2Explain: "Tier 2 aktif (Mode Riset Standar): menilai Skor Kematangan Riset (0-100) dan memproyeksikan Forecast SROI 3 Tahun saat diadopsi.",
         introPathsTitle: "Alur Mana yang Sesuai dengan Studi Anda?",
         introP1Title: "1. Sudah Punya Estimasi Biaya & Outcome",
         introP1Desc: "Masukkan total anggaran (tunai + waktu in-kind) dan tambahkan satu atau lebih baris outcome pemangku kepentingan. Bingung memilih persentase diskon? Buka Asisten Proksi 4 Langkah di dalam kalkulator.",
@@ -1683,6 +1834,8 @@
       el("btn-tier2").setAttribute("aria-pressed", String(enabled));
       el("tier2-panel").classList.toggle("hidden", !enabled);
       el("kpi-t2-box").style.display = enabled ? "block" : "none";
+      const t = I18N[state.lang];
+      if (el("tier-explain")) el("tier-explain").textContent = enabled ? t.tier2Explain : t.tier1Explain;
     }
 
     function renderPresetSelect() {
@@ -1906,6 +2059,16 @@
       el("tab-guide").textContent = t.tabGuide;
       el("intro-welcome-title").textContent = t.introWelcomeTitle;
       el("intro-welcome-desc").textContent = t.introWelcomeDesc;
+      el("intro-tiers-title").textContent = t.introTiersTitle;
+      el("intro-tiers-desc").textContent = t.introTiersDesc;
+      el("intro-t1-badge").textContent = t.introT1Badge;
+      el("intro-t1-title").textContent = t.introT1Title;
+      el("intro-t1-desc").textContent = t.introT1Desc;
+      el("intro-t2-badge").textContent = t.introT2Badge;
+      el("intro-t2-title").textContent = t.introT2Title;
+      el("intro-t2-desc").textContent = t.introT2Desc;
+      el("btn-go-tier2").textContent = t.btnGoTier2;
+      el("tier-explain").textContent = state.tier2 ? t.tier2Explain : t.tier1Explain;
       el("intro-paths-title").textContent = t.introPathsTitle;
       el("intro-p1-title").textContent = t.introP1Title;
       el("intro-p1-desc").textContent = t.introP1Desc;
@@ -2009,6 +2172,12 @@
     });
     el("btn-go-csv").addEventListener("click", () => switchTab("csv"));
     el("btn-go-guide").addEventListener("click", () => switchTab("guide"));
+    el("btn-go-tier2").addEventListener("click", () => {
+      switchTab("calc");
+      setTier2(true);
+      el("adv-accordion").open = true;
+      updateCalculation();
+    });
 
     el("btn-lang").addEventListener("click", () => {
       state.lang = state.lang === "en" ? "id" : "en";
