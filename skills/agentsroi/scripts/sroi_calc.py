@@ -637,6 +637,11 @@ def recommend_design(
             "idr_source": "BPS Sakernas net monthly wage (~Rp 3.04M/mo) * recovered productive days/hours",
             "intl_source": "iPCQ absenteeism + presenteeism hours * gross hourly wage",
         },
+        "educational_learning": {
+            "proxy_family": "Educational Attainment / Avoided Tutoring",
+            "idr_source": "Avoided remedial tutoring fee, school dropout prevention, or SB UI No. 24/2026 training/mentoring rate",
+            "intl_source": "Avoided private tutoring cost or education attainment value proxy",
+        },
         "social_community": {
             "proxy_family": "Market Replacement / Participatory Local Proxy",
             "idr_source": "Equivalent annual community/recreational group fee, local training cost, or avoided transport",

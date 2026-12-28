@@ -552,6 +552,7 @@
             <option value="clinical_symptom">Clinical symptom relief (PHQ-9, GAD-7, trauma)</option>
             <option value="wellbeing_ls">Subjective wellbeing / Life Satisfaction (0-10, SWEMWBS)</option>
             <option value="workplace_productivity">Workplace burnout / productivity (MBI, iPCQ)</option>
+            <option value="educational_learning">Educational / developmental (school climate, tutoring, self-efficacy)</option>
             <option value="social_community">Social cohesion, loneliness, or community skills</option>
             <option value="basic_pilot">Basic science / psychometrics / Year-1 pilot (Tier 2)</option>
           </select>
@@ -993,6 +994,38 @@
         tier2: false, ev: 65, rd: 72, ad: 70,
         source_en: "Source: Nurlaili et al. (2026), IOP EES, DOI 10.1088/1755-1315/1625/1/012009. Reported 4.57:1 (r=0%, drop-off=0%).",
         source_id: "Sumber: Nurlaili et al. (2026), IOP EES, DOI 10.1088/1755-1315/1625/1/012009. Rasio terlapor 4,57:1 (r=0%, drop-off=0%)."
+      },
+      {
+        id: "ketapang_edu",
+        meta: "Educational | IDR | Setio 2026",
+        title_en: "Ketapang School Leadership",
+        title_id: "Kepemimpinan Sekolah Ketapang",
+        currency: "IDR",
+        retentionMode: "multiplicative",
+        discountYear1: false,
+        inputs: 839675806,
+        gross: 7868416337,
+        negative: 0,
+        dw: 20, att: 25, disp: 0, drop: 0, horizon: 1, rate: 6.0,
+        tier2: false, ev: 70, rd: 75, ad: 78,
+        source_en: "Source: Setio et al. (2026), Mindset, DOI 10.56393/mindset.v6i2.4227 (40 schools, 4,522 students; PV Rp 4.72B / Rp 839.68M = 5.62:1 at 6% BI rate).",
+        source_id: "Sumber: Setio dkk. (2026), Mindset, DOI 10.56393/mindset.v6i2.4227 (40 sekolah, 4.522 siswa; PV Rp 4,72M / Rp 839,68Jt = 5,62:1 pada diskonto 6%)."
+      },
+      {
+        id: "cipinang_tutoring",
+        meta: "Educational | IDR | Nelson 2025",
+        title_en: "Cipinang Youth Tutoring (F2F)",
+        title_id: "Bimbel Remaja Cipinang (Tatap Muka)",
+        currency: "IDR",
+        retentionMode: "multiplicative",
+        discountYear1: false,
+        inputs: 205555556,
+        gross: 3468750000,
+        negative: 0,
+        dw: 20, att: 20, disp: 0, drop: 0, horizon: 1, rate: 6.1,
+        tier2: false, ev: 74, rd: 78, ad: 76,
+        source_en: "Source: Nelson (2025), Utamax, DOI 10.31849/yqqde954. Marginalized urban youth tutoring: Face-to-Face 10.80:1 (PV Rp 2.22B) vs. Online 5.26:1 (PV Rp 698.17M).",
+        source_id: "Sumber: Nelson (2025), Utamax, DOI 10.31849/yqqde954. Bimbel pemuda marjinal: Tatap Muka 10,80:1 (PV Rp 2,22M) vs. Daring 5,26:1 (PV Rp 698,17Jt)."
       }
     ];
 
@@ -1337,6 +1370,10 @@
         workplace_productivity: {
           en: cur === "IDR" ? "BPS Sakernas net wage (~Rp 3.04M/mo) * recovered iPCQ productive hours" : "iPCQ absenteeism + presenteeism hours * gross hourly wage",
           id: cur === "IDR" ? "Upah bersih BPS Sakernas (~Rp 3,04 Jt/bln) * jam kerja produktif iPCQ yang pulih" : "Jam absen & presenteisme iPCQ * upah per jam"
+        },
+        educational_learning: {
+          en: cur === "IDR" ? "Avoided remedial tutoring / training fee, school dropout prevention, or SB UI 2026 student mentoring rate" : "Avoided private tutoring cost or HACT/education attainment proxy",
+          id: cur === "IDR" ? "Penghematan biaya bimbingan belajar/remedial, pencegahan putus sekolah, atau standar pelatihan/pembimbingan SB UI 2026" : "Biaya les privat yang dihemat atau proksi capaian pendidikan"
         },
         social_community: {
           en: "Equivalent annual community/recreational group fee, training cost, or avoided transport",
