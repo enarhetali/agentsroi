@@ -33,3 +33,16 @@ Include these three items in your endline questionnaire so you do not have to gu
 
 ## 4. Recommended Proposal Phrasing for Tier 2 (Basic Science & Humanities)
 > *"Because this project is foundational [psychological science / humanities] research, Year-1 outputs are reported using an **Outcome Maturity Score (0–100)** across evidence strength, implementation readiness, and adoption potential, paired with a **3-Year Forecast SROI** once the validated instrument/archive is deployed in practice."*
+
+---
+
+## 5. Section-by-Section Upgrade for Standard Indonesian Grant Templates (e.g. *Hibah Kecil* vs. *PPI Global Reach / Matching Fund*)
+
+Based on standard DIRBT/UI and national grant templates (`A.3 Pendanaan`, `B. Signifikansi`, `C.2 Metode`, `C.3 Luaran`, `C.4 RAB`, `E. Hilirisasi & BMC`):
+
+| Proposal Section | What Standard Templates Have | Add for **Small Grant (Tier 2 / Pilot)** | Upgrade for **Bigger Grant (Tier 1 / Matching Fund, e.g. PPI Global Reach)** |
+| :--- | :--- | :--- | :--- |
+| **`A.3` & `C.4` (Inputs / RAB)** | `Dana UI` + `Mitra In-Cash` only | Log researcher & student **in-kind hours** using **SB UI 2026 / PMK SBM** rates so the SROI denominator is honest. | Add **Activity-Based Costing (ABC)** for shared lab/partner overhead, equipment amortization (e.g. 5-yr), and partner in-kind staff time. |
+| **`C.2` (Method & Data)** | Activity steps + output validation | Embed the **3 endline counterfactual items** (DW, ATT, Negative) in post-test; budget `Biaya Responden` (Rp 50k, SB UI 2026). | Include a **waitlist control / comparison group** + **3–6 month follow-up** wave to measure empirical Deadweight and Drop-off. |
+| **`C.3` (Luaran / Outputs)** | `Prototipe TKT`, `Publikasi Q1`, `Paten` | Report **Outcome Maturity Score (0–100)** + **3-Year Forecast SROI** (avoid forcing Year-1 `SROI >= 1`). | Add **6 SROI Outcome Columns** (Stakeholder, Material Outcome, Scale + $Q$, Local Proxy, DW/ATT, Drop-off) alongside TKT/IP outputs. |
+| **`E` (Hilirisasi & BMC)** | Market price, cost, BMC | Briefly name the target adopter (clinic/school/community) and the proxy family that will apply at scale. | Separate **Partner Financial ROI** (unit margin/licensing in BMC) from **Societal SROI** (beneficiary + health/education system value at `6.1%` SRTP, Conservative–Base–Optimistic). |
