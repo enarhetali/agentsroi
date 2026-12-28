@@ -658,6 +658,7 @@ def recommend_design(
         "pre_post_only": (0.27, "Use published spontaneous remission benchmark (e.g. 27% mental health) or endline DW survey item."),
         "anchored_likert": (0.00, "0% DW when item explicitly asks 'as a result of this program' (Engel et al., 2026)."),
         "dormant_baseline": (0.15, "Low baseline recovery (15%) when target group/market was previously dormant."),
+        "non_experimental": (0.35, "Conservative 35% DW for cross-sectional/correlational/observational surveys without a control group (or use Tier 2 Forecast if foundational)."),
     }
     att_map = {
         "standalone": (0.15, "15% ATT when intervention operates largely independently."),
@@ -668,6 +669,9 @@ def recommend_design(
     p_info = proxy_map.get(outcome_type, proxy_map["clinical_symptom"])
     dw_val, dw_note = dw_map.get(study_design, dw_map["pre_post_only"])
     att_val, att_note = att_map.get(co_interventions, att_map["moderate"])
+    if study_design == "non_experimental" and att_val < 0.35:
+        att_val = 0.35
+        att_note = f"{att_note} Floored at 35% for non-experimental/cross-sectional survey design."
     r_val = 0.0 if horizon_years <= 1 else default_discount_rate(currency)
     drop_val = 0.0 if horizon_years <= 1 else (0.20 if outcome_type == "social_community" else 0.25)
 

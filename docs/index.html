@@ -616,6 +616,7 @@
               <option value="pre_post_only">Single-group Pre-Post (no control)</option>
               <option value="anchored_likert">Attribution-anchored Likert ("as a result of program")</option>
               <option value="dormant_baseline">Previously dormant community / service baseline</option>
+              <option value="non_experimental">Non-experimental / Cross-sectional / Observational survey</option>
             </select>
           </div>
           <div class="field">
@@ -1606,24 +1607,28 @@
         }
       };
 
-      const dwMap = { rct_waitlist: 20, pre_post_only: 27, anchored_likert: 0, dormant_baseline: 15 };
+      const dwMap = { rct_waitlist: 20, pre_post_only: 27, anchored_likert: 0, dormant_baseline: 15, non_experimental: 35 };
       const attMap = { standalone: 15, moderate: 25, heavy_co_support: 45 };
       const dw = dwMap[design] ?? 20;
-      const att = attMap[co] ?? 25;
+      const baseAtt = attMap[co] ?? 25;
+      const att = design === "non_experimental" ? Math.max(baseAtt, 35) : baseAtt;
       const drop = horizon <= 1 ? 0 : (outcome === "social_community" || outcome === "educational_learning" ? 20 : 25);
       const rateDefaults = { IDR: 6.1, GBP: 3.5, AUD: 5.0, USD: 3.5 };
       const r = horizon <= 1 ? 0.0 : (rateDefaults[cur] ?? 3.5);
       const isTier2 = outcome === "basic_pilot";
+      const isNonExp = design === "non_experimental";
 
-      return { outcome, dw, att, drop, horizon, r, isTier2, proxyText: proxies[outcome][state.lang] || proxies[outcome].en };
+      return { outcome, dw, att, drop, horizon, r, isTier2, isNonExp, proxyText: proxies[outcome][state.lang] || proxies[outcome].en };
     }
 
     function renderWizard() {
       const rec = getWizardRecommendation();
       const box = el("wiz-result");
+      const nonExpNoteId = rec.isNonExp ? " (Desain non-eksperimental/survei: gunakan diskon konservatif >=35% atau mode Tier 2 jika belum ada intervensi)" : "";
+      const nonExpNoteEn = rec.isNonExp ? " (Non-experimental/survey design: uses conservative >=35% counterfactuals, or switch to Tier 2 if no intervention is deployed)" : "";
       box.innerHTML = state.lang === "id"
-        ? `<strong>Rekomendasi Proksi:</strong> ${rec.proxyText}<br/><strong>Parameter Disarankan:</strong> DW = <strong>${rec.dw}%</strong>, ATT = <strong>${rec.att}%</strong>, Drop-off = <strong>${rec.drop}%/thn</strong>, Diskonto <em>r</em> = <strong>${rec.r}%</strong>${rec.isTier2 ? " (Mode Tier 2 aktif)" : ""}.`
-        : `<strong>Recommended Proxy:</strong> ${rec.proxyText}<br/><strong>Suggested Parameters:</strong> DW = <strong>${rec.dw}%</strong>, ATT = <strong>${rec.att}%</strong>, Drop-off = <strong>${rec.drop}%/yr</strong>, Discount <em>r</em> = <strong>${rec.r}%</strong>${rec.isTier2 ? " (Tier 2 mode)" : ""}.`;
+        ? `<strong>Rekomendasi Proksi:</strong> ${rec.proxyText}<br/><strong>Parameter Disarankan:</strong> DW = <strong>${rec.dw}%</strong>, ATT = <strong>${rec.att}%</strong>, Drop-off = <strong>${rec.drop}%/thn</strong>, Diskonto <em>r</em> = <strong>${rec.r}%</strong>${rec.isTier2 ? " (Mode Tier 2 aktif)" : ""}${nonExpNoteId}.`
+        : `<strong>Recommended Proxy:</strong> ${rec.proxyText}<br/><strong>Suggested Parameters:</strong> DW = <strong>${rec.dw}%</strong>, ATT = <strong>${rec.att}%</strong>, Drop-off = <strong>${rec.drop}%/yr</strong>, Discount <em>r</em> = <strong>${rec.r}%</strong>${rec.isTier2 ? " (Tier 2 mode)" : ""}${nonExpNoteEn}.`;
     }
 
     function lookupSwemwbs(score) {

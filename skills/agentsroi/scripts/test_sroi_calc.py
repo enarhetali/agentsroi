@@ -254,6 +254,10 @@ class TestWorkedCases(unittest.TestCase):
         self.assertEqual(rec["attribution"], 0.45)
         self.assertAlmostEqual(rec["discount_rate"], 0.061)
 
+        non_exp = recommend_design("wellbeing_ls", "non_experimental", "moderate", "IDR", 3)
+        self.assertEqual(non_exp["deadweight"], 0.35)
+        self.assertEqual(non_exp["attribution"], 0.35)
+
     def test_sb_ui_2026_proxies(self):
         c = get_ui_proxy("konselor_psikolog_klinis_jam")
         self.assertEqual(c["amount_idr"], 175_000)
