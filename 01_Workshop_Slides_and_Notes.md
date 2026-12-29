@@ -226,7 +226,7 @@ Di banyak universitas, muncul tuntutan administratif satu indeks tunggal: "SROI 
   5. *Time Horizon & Annual Drop-off*
 * **Budget Rule:** Track realized spend + monetized in-kind/volunteer hours from Day 1.
 * **Post-Test Tip:** Embed 3 short items in your endline survey asking participants about Deadweight, Attribution, and Negative Outcomes.
-* *(Full copy-paste matrix for Clinical, Applied/Abdimas, Psychological Science, and Humanities in `05_Grant_Proposal_SROI_Matrix_Template.md`.)*
+* *(Full copy-paste matrix for Clinical, Applied/Pengmas, Psychological Science, and Humanities in `05_Grant_Proposal_SROI_Matrix_Template.md`.)*
 
 **Speaker Notes (Bahasa Indonesia):**
 Agar kita tidak kebingungan menghitung SROI di akhir hibah, desainnya harus masuk sejak penulisan proposal. Cukup tambahkan enam kolom ke matriks luaran/outcome standar hibah: pemangku kepentingan, instrumen ukur dan kuantitas, proksi finansial lokal, rencana *deadweight* dan atribusi, serta horison waktu. Catat juga jam kerja relawan atau *in-kind* universitas sejak hari pertama, dan sisipkan tiga pertanyaan singkat di kuesioner akhir agar *deadweight*, atribusi, dan dampak negatif terukur langsung dari peserta.
