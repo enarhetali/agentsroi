@@ -276,7 +276,7 @@
       font-weight: 700;
     }
 
-    input[type="number"], input[type="text"], select, input[type="file"] {
+    input[type="number"], input[type="text"], select, input[type="file"], textarea {
       width: 100%;
       max-width: 100%;
       min-height: 44px;
@@ -289,8 +289,14 @@
       font-size: 0.88rem;
     }
 
-    input[type="text"] {
+    input[type="text"], textarea {
       font-family: var(--font-sans);
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+      line-height: 1.5;
     }
 
     select {
@@ -1058,8 +1064,39 @@
       </div>
     </section>
 
-    <!-- TAB 2: PRE/POST COHORT CSV & CUSTOM SCALE ANALYZER -->
-    <section id="panel-csv" class="tab-panel hidden" role="tabpanel" aria-labelledby="tab-csv">
+    <!-- TAB 2: REPORT READER & COHORT CSV ANALYZER -->
+    <section id="panel-csv" class="tab-panel hidden stack-gap" role="tabpanel" aria-labelledby="tab-csv">
+      <div class="panel">
+        <h2 id="rep-heading">Report Reader &amp; 1-Click AI SROI Prompt (No Antigravity Needed)</h2>
+        <p id="rep-desc" style="margin:0 0 1rem; font-size:0.875rem; color:var(--text-muted);">
+          Upload a research report (.txt, .md, .pdf, .docx) or paste key sections below. The browser scans for budget, sample size (N), and study design to pre-fill the Calculator, and builds a ready-to-paste SROI prompt with Indonesian official proxies for ChatGPT, Gemini, or Claude.
+        </p>
+
+        <div class="form-grid" style="margin-bottom:0.85rem;">
+          <div class="field">
+            <label for="rep-file" id="lbl-rep-file">Upload Report File (.txt, .md, .pdf, .docx)</label>
+            <input id="rep-file" type="file" accept=".txt,.md,.csv,.pdf,.docx" />
+          </div>
+          <div class="field">
+            <label for="rep-text" id="lbl-rep-text">Or Paste Report Abstract, Method, Budget (RAB) &amp; Results</label>
+            <textarea id="rep-text" placeholder="Paste your laporan riset text here..."></textarea>
+          </div>
+        </div>
+
+        <div class="actions-row">
+          <button id="btn-rep-scan" type="button" class="btn">Scan Report &amp; Build Prompt</button>
+          <button id="btn-rep-apply" type="button" class="btn" disabled>Apply Detected Inputs to Calculator</button>
+          <button id="btn-rep-copy" type="button" class="btn btn-primary" disabled>Copy SROI Prompt for ChatGPT / Gemini / Claude</button>
+        </div>
+
+        <div id="rep-status" class="status-box" aria-live="polite"></div>
+
+        <details id="rep-prompt-details" class="accordion hidden">
+          <summary id="rep-prompt-summary">Preview Generated AI SROI Prompt</summary>
+          <textarea id="rep-prompt-preview" readonly style="margin-top:0.65rem; min-height:170px; font-family:var(--font-mono); font-size:0.8rem;"></textarea>
+        </details>
+      </div>
+
       <div class="panel">
         <h2 id="csv-heading">Pre/Post Cohort CSV &amp; Custom Scale Analyzer</h2>
         <p id="csv-desc" style="margin:0 0 1rem; font-size:0.875rem; color:var(--text-muted);">
@@ -1295,7 +1332,7 @@
         subtitle: "Calculate SROI for any study in three steps: set your project, test sensitivity, or analyze participant scores.",
         tabIntro: "Start Here",
         tabCalc: "1. Calculator & Helper",
-        tabCsv: "2. Pre/Post Cohort CSV",
+        tabCsv: "2. Report Reader & Cohort CSV",
         tabGuide: "3. Proxies & Grant Guide",
         introWelcomeTitle: "Welcome to the AgentSROI Psychology & Social Humanities Toolkit",
         introWelcomeDesc: "Social Return on Investment (SROI) translates psychological, educational, workplace, and community outcomes into monetary value compared against total program cost. You do not need an economics background or Python to use this tool: choose a starting path below, test conservative vs. optimistic assumptions, and export an auditable JSON summary.",
@@ -1400,6 +1437,17 @@
         csvSampleBtn: "Download Sample CSV",
         csvApplyBtn: "Apply Cohort to Calculator",
         csvEmpty: "No CSV uploaded yet. Upload a pre/post file or load the illustrative PHQ-9 cohort to test waitlist Deadweight calculation.",
+        repHeading: "Report Reader & 1-Click AI SROI Prompt (No Antigravity Needed)",
+        repDesc: "Upload a research report (.txt, .md, .pdf, .docx) or paste key sections below. The browser scans for budget, sample size (N), and study design to pre-fill the Calculator, and builds a ready-to-paste SROI prompt with Indonesian official proxies for ChatGPT, Gemini, or Claude.",
+        repFileLbl: "Upload Report File (.txt, .md, .pdf, .docx)",
+        repTextLbl: "Or Paste Report Abstract, Method, Budget (RAB) & Results",
+        repTextPh: "Paste your laporan riset text here...",
+        repScanBtn: "Scan Report & Build Prompt",
+        repApplyBtn: "Apply Detected Inputs to Calculator",
+        repCopyBtn: "Copy SROI Prompt for ChatGPT / Gemini / Claude",
+        repPromptSummary: "Preview Generated AI SROI Prompt",
+        repEmpty: "Upload a report file or paste text above, then click Scan Report & Build Prompt.",
+        repCopied: "Prompt copied! Paste it into ChatGPT, Gemini, or Claude.",
         refProxiesTitle: "Indonesian Official Proxy Sources",
         thNeed: "Valuation Need",
         thSrc: "Official Source",
@@ -1432,7 +1480,7 @@
         subtitle: "Hitung SROI untuk riset apa saja dalam tiga langkah: atur proyek, uji sensitivitas, atau analisis skor peserta.",
         tabIntro: "Mulai di Sini",
         tabCalc: "1. Kalkulator & Asisten",
-        tabCsv: "2. Analisis CSV Kohort",
+        tabCsv: "2. Pembaca Laporan & CSV",
         tabGuide: "3. Proksi & Panduan Hibah",
         introWelcomeTitle: "Selamat Datang di Kalkulator SROI Psikologi & Sosial-Humaniora (AgentSROI)",
         introWelcomeDesc: "Social Return on Investment (SROI) menerjemahkan dampak psikologis, pendidikan, tempat kerja, dan komunitas menjadi nilai ekonomi dibanding total biaya program. Anda tidak perlu latar belakang ekonomi atau Python: pilih alur di bawah ini, uji skenario konservatif hingga optimis, lalu ekspor ringkasan JSON yang siap diaudit.",
@@ -1537,6 +1585,17 @@
         csvSampleBtn: "Unduh Contoh CSV",
         csvApplyBtn: "Terapkan Kohort ke Kalkulator",
         csvEmpty: "Belum ada CSV diunggah. Unggah berkas pre/post atau muat contoh kohort PHQ-9 ilustratif untuk menguji perhitungan Deadweight kontrol.",
+        repHeading: "Pembaca Laporan & Prompt AI SROI 1-Klik (Tanpa Perlu Antigravity)",
+        repDesc: "Unggah laporan riset (.txt, .md, .pdf, .docx) atau tempel ringkasannya di bawah ini. Browser akan mendeteksi anggaran, jumlah sampel (N), dan desain studi untuk mengisi Kalkulator, serta membuat prompt SROI siap-tempel (lengkap dengan proksi resmi Indonesia) untuk ChatGPT, Gemini, atau Claude.",
+        repFileLbl: "Unggah File Laporan (.txt, .md, .pdf, .docx)",
+        repTextLbl: "Atau Tempel Abstrak, Metode, Anggaran (RAB) & Hasil Riset",
+        repTextPh: "Tempel teks laporan riset Anda di sini...",
+        repScanBtn: "Pindai Laporan & Buat Prompt",
+        repApplyBtn: "Terapkan Hasil Deteksi ke Kalkulator",
+        repCopyBtn: "Salin Prompt SROI untuk ChatGPT / Gemini / Claude",
+        repPromptSummary: "Pratinjau Prompt AI SROI yang Dihasilkan",
+        repEmpty: "Unggah file laporan atau tempel teks di atas, lalu klik Pindai Laporan & Buat Prompt.",
+        repCopied: "Prompt berhasil disalin! Tempelkan ke ChatGPT, Gemini, atau Claude.",
         refProxiesTitle: "Sumber Resmi Proksi Rupiah Indonesia",
         thNeed: "Kebutuhan Valuasi",
         thSrc: "Sumber Resmi",
@@ -2138,6 +2197,16 @@
       el("btn-csv-demo").textContent = t.csvDemoBtn;
       el("btn-csv-sample").textContent = t.csvSampleBtn;
       el("btn-csv-apply").textContent = t.csvApplyBtn;
+      el("rep-heading").textContent = t.repHeading;
+      el("rep-desc").textContent = t.repDesc;
+      el("lbl-rep-file").textContent = t.repFileLbl;
+      el("lbl-rep-text").textContent = t.repTextLbl;
+      el("rep-text").placeholder = t.repTextPh;
+      el("btn-rep-scan").textContent = t.repScanBtn;
+      el("btn-rep-apply").textContent = t.repApplyBtn;
+      el("btn-rep-copy").textContent = t.repCopyBtn;
+      el("rep-prompt-summary").textContent = t.repPromptSummary;
+      if (!state.lastReportScan) el("rep-status").textContent = t.repEmpty;
       el("ref-proxies-title").textContent = t.refProxiesTitle;
       el("th-need").textContent = t.thNeed;
       el("th-src").textContent = t.thSrc;
@@ -2321,6 +2390,161 @@
       }
       switchTab("calc");
       updateCalculation();
+    });
+
+    function loadScriptOnce(src) {
+      return new Promise((resolve, reject) => {
+        if (document.querySelector(`script[src="${src}"]`)) { resolve(); return; }
+        const s = document.createElement("script");
+        s.src = src;
+        s.onload = resolve;
+        s.onerror = () => reject(new Error(`Failed to load ${src}`));
+        document.head.appendChild(s);
+      });
+    }
+
+    async function extractReportText(file) {
+      const name = file.name.toLowerCase();
+      if (name.endsWith(".txt") || name.endsWith(".md") || name.endsWith(".csv")) {
+        return await file.text();
+      }
+      if (name.endsWith(".pdf")) {
+        await loadScriptOnce("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js");
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+        const buf = await file.arrayBuffer();
+        const pdf = await window.pdfjsLib.getDocument({ data: buf }).promise;
+        const pages = [];
+        for (let i = 1; i <= Math.min(pdf.numPages, 40); i += 1) {
+          const page = await pdf.getPage(i);
+          const content = await page.getTextContent();
+          pages.push(content.items.map((it) => it.str).join(" "));
+        }
+        return pages.join("\n\n");
+      }
+      if (name.endsWith(".docx")) {
+        await loadScriptOnce("https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js");
+        const buf = await file.arrayBuffer();
+        const res = await window.mammoth.extractRawText({ arrayBuffer: buf });
+        return res.value || "";
+      }
+      throw new Error("Unsupported file type. Use .txt, .md, .pdf, or .docx.");
+    }
+
+    function scanReportText(rawText) {
+      const text = (rawText || "").trim();
+      if (!text) return null;
+
+      let budgetIdr = null;
+      const rpMatches = [...text.matchAll(/(?:Rp\.?\s*|IDR\s*)([\d.,]+)\s*(juta|jt|miliar|milyar|ribu|rb)?/gi)];
+      const parsedBudgets = rpMatches.map((m) => {
+        let numStr = m[1].replace(/\./g, "").replace(",", ".");
+        let val = parseFloat(numStr);
+        if (Number.isNaN(val)) return 0;
+        const unit = (m[2] || "").toLowerCase();
+        if (unit === "juta" || unit === "jt") val *= 1e6;
+        else if (unit === "miliar" || unit === "milyar") val *= 1e9;
+        else if (unit === "ribu" || unit === "rb") val *= 1e3;
+        return val;
+      }).filter((v) => v >= 100000);
+      if (parsedBudgets.length > 0) budgetIdr = Math.max(...parsedBudgets);
+
+      let sampleN = null;
+      const nMatch = text.match(/\b[nN]\s*=\s*(\d{1,5})\b/) || text.match(/\b(\d{1,5})\s*(?:responden|partisipan|peserta|subjek|participants|subjects|students|mahasiswa|siswa)\b/i);
+      if (nMatch) sampleN = parseInt(nMatch[1], 10);
+
+      const lower = text.toLowerCase();
+      let design = "pre_post_only";
+      let dw = 27;
+      let att = 25;
+      let tier2 = false;
+      if (/\b(rct|randomized|randomised|waitlist|kelompok kontrol|control group)\b/.test(lower)) {
+        design = "rct_waitlist";
+        dw = 20;
+        att = 25;
+      } else if (/\b(cross[- ]?sectional|potong[- ]?lintang|survei|survey|correlational|korelasional|non[- ]?experimental|deskriptif)\b/.test(lower)) {
+        design = "non_experimental";
+        dw = 35;
+        att = 35;
+        tier2 = true;
+      }
+
+      const snippet = text.slice(0, 12000);
+      const truncatedNote = text.length > 12000 ? `\n[Truncated from ${text.length} chars]` : "";
+      const prompt = state.lang === "id"
+        ? `Anda adalah analis SROI Psikologi & Sosial-Humaniora (metodologi AgentSROI / SVI). Analisis laporan riset di bawah ini dan hitung SROI secara jujur:\n1. Ekstrak desain studi, jumlah sampel (N), total input (dana hibah + jam in-kind peneliti/asisten sesuai PMK SBM atau SB UI No. 24/2026), dan outcome utama.\n2. Jika riset bersifat standar/dasar/cross-sectional/pilot tanpa dampak Rupiah langsung Tahun 1, gunakan Mode Tier 2 (Skor Kematangan Outcome 0-100 + Proyeksi SROI 3 Tahun) daripada memaksakan rasio Tahun 1 < 1,0:1.\n3. Gunakan proksi resmi Indonesia (Permenkes No. 3/2023, BPS Sakernas ~Rp 3,04 Jt/bln, PPP-WELLBY ~Rp 18 Jt, SB UI 24/2026) dan tingkat diskonto SRTP 6,1% (IDR).\n4. Terapkan retensi kontrafaktual (DW, ATT, DISP, Drop-off), sajikan skenario Konservatif, Dasar, dan Optimis, serta sebutkan data kontrafaktual yang masih kurang (mis. item survei DW/ATT atau skrining dampak negatif).\n\n--- TEKS LAPORAN ---\n${snippet}${truncatedNote}`
+        : `You are a Psychology & Social Humanities SROI analyst (AgentSROI / SVI methodology). Analyze the research report below:\n1. Extract study design, sample size (N), total inputs (cash grant + in-kind researcher/field staff hours mapped to PMK SBM or SB UI No. 24/2026), and primary outcomes.\n2. If the study is standard/foundational/cross-sectional/Year-1 pilot without direct Year-1 monetary impact, route to Tier 2 (Outcome Maturity Score 0-100 + 3-Year Forecast SROI) instead of forcing a <1.0:1 Year-1 ratio.\n3. Use Indonesian official proxies (Permenkes 3/2023, BPS Sakernas ~Rp 3.04M/mo, PPP-WELLBY ~Rp 18M, SB UI 24/2026) and 6.1% IDR SRTP (or 3.5% GBP Green Book).\n4. Apply counterfactual retention (DW, ATT, DISP, Drop-off), report Conservative, Base, and Optimistic SROI scenarios, and list any missing counterfactual evidence gaps.\n\n--- REPORT TEXT ---\n${snippet}${truncatedNote}`;
+
+      return { budgetIdr, sampleN, design, dw, att, tier2, prompt, charCount: text.length };
+    }
+
+    function runReportScan() {
+      const scan = scanReportText(el("rep-text").value);
+      state.lastReportScan = scan;
+      const box = el("rep-status");
+      if (!scan) {
+        box.className = "status-box";
+        box.textContent = I18N[state.lang].repEmpty;
+        el("btn-rep-apply").disabled = true;
+        el("btn-rep-copy").disabled = true;
+        el("rep-prompt-details").classList.add("hidden");
+        return;
+      }
+      const budgetStr = scan.budgetIdr ? formatMoney(scan.budgetIdr, "IDR") : (state.lang === "id" ? "Tidak terdeteksi" : "Not detected");
+      const nStr = scan.sampleN ? String(scan.sampleN) : (state.lang === "id" ? "Tidak terdeteksi" : "Not detected");
+      const tierStr = scan.tier2 ? "Tier 2 (Maturity + Forecast)" : "Tier 1 (Multi-Year SROI)";
+      box.className = "status-box";
+      box.innerHTML = state.lang === "id"
+        ? `Terpindai <strong>${scan.charCount.toLocaleString("en-US")}</strong> karakter | Anggaran terdeteksi: <strong>${budgetStr}</strong> | Sampel N: <strong>${nStr}</strong> | Desain: <strong>${scan.design}</strong> (DW=${scan.dw}%, ATT=${scan.att}%, <strong>${tierStr}</strong>).`
+        : `Scanned <strong>${scan.charCount.toLocaleString("en-US")}</strong> chars | Detected budget: <strong>${budgetStr}</strong> | Sample N: <strong>${nStr}</strong> | Design: <strong>${scan.design}</strong> (DW=${scan.dw}%, ATT=${scan.att}%, <strong>${tierStr}</strong>).`;
+      el("rep-prompt-preview").value = scan.prompt;
+      el("rep-prompt-details").classList.remove("hidden");
+      el("btn-rep-apply").disabled = false;
+      el("btn-rep-copy").disabled = false;
+    }
+
+    el("rep-file").addEventListener("change", async (ev) => {
+      const file = ev.target.files[0];
+      if (!file) return;
+      const box = el("rep-status");
+      box.className = "status-box";
+      box.textContent = state.lang === "id" ? `Membaca ${file.name}...` : `Reading ${file.name}...`;
+      try {
+        const txt = await extractReportText(file);
+        el("rep-text").value = txt;
+        runReportScan();
+      } catch (err) {
+        box.className = "status-box error";
+        box.textContent = err.message || "Could not read file.";
+      }
+    });
+
+    el("btn-rep-scan").addEventListener("click", runReportScan);
+
+    el("btn-rep-apply").addEventListener("click", () => {
+      const scan = state.lastReportScan;
+      if (!scan) return;
+      if (scan.budgetIdr) el("inp-inputs").value = Math.round(scan.budgetIdr);
+      el("inp-dw").value = scan.dw;
+      el("inp-att").value = scan.att;
+      if (scan.sampleN && state.outcomes.length > 0 && state.outcomes[0].proxy === 0) {
+        state.outcomes[0].qty = scan.sampleN;
+        renderOutcomes();
+      }
+      setTier2(scan.tier2);
+      switchTab("calc");
+      updateCalculation();
+    });
+
+    el("btn-rep-copy").addEventListener("click", async () => {
+      const scan = state.lastReportScan;
+      if (!scan) return;
+      try {
+        await navigator.clipboard.writeText(scan.prompt);
+        el("rep-status").textContent = I18N[state.lang].repCopied;
+      } catch {
+        el("rep-prompt-details").open = true;
+        el("rep-prompt-preview").select();
+      }
     });
 
     el("btn-export").addEventListener("click", () => {
