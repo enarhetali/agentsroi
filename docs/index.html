@@ -1011,7 +1011,7 @@
             <label for="wiz-horizon" id="lbl-wiz-horizon">4. Time Horizon</label>
             <select id="wiz-horizon">
               <option value="1">1 Year (no multi-year discounting)</option>
-              <option value="3" selected>3 Years (standard grant / Abdimas)</option>
+              <option value="3" selected>3 Years (standard grant / community service)</option>
               <option value="5">5 Years (long-term digital / longitudinal)</option>
             </select>
           </div>
@@ -1216,7 +1216,7 @@
           </div>
           <div class="field">
             <label for="rep-text" id="lbl-rep-text">Or Paste Report Abstract, Method, Budget (RAB) &amp; Results</label>
-            <textarea id="rep-text" placeholder="Paste your laporan riset text here..."></textarea>
+            <textarea id="rep-text" placeholder="Paste your research report text here..."></textarea>
           </div>
         </div>
 
@@ -1503,6 +1503,9 @@
     const I18N = {
       en: {
         title: "AgentSROI: Psychology & Social Humanities Toolkit",
+        btnExport: "Export JSON",
+        themeDark: "Theme: Dark",
+        themeLight: "Theme: Light",
         subtitle: "Calculate SROI for any study in three steps: set your project, test sensitivity, or analyze participant scores.",
         tabIntro: "Start Here",
         tabCalc: "1. Calculator & Helper",
@@ -1517,7 +1520,7 @@
         introT1Desc: "Use when your study delivers an active intervention (therapy, training, community program) with measurable participant change and defensible monetary proxies. Effect on SROI: directly computes Year 1..N Present Value, NPV, and SROI Ratio after counterfactual discounts.",
         introT2Badge: "Standard Research Grant / Survey / Pilot",
         introT2Title: "Tier 2: Outcome Maturity + 3-Year Forecast",
-        introT2Desc: "Built for standard academic grants (foundational studies, cross-sectional surveys, psychometrics, Year-1 pilots) where outputs are knowledge or tools rather than immediate Rupiah impact. Effect on SROI: avoids a misleading <1.0:1 Year-1 ratio by scoring Evidence, Readiness & Adoption (0-100) plus a 3-Year Forecast SROI once adopted.",
+        introT2Desc: "Built for standard academic grants (foundational studies, cross-sectional surveys, psychometrics, Year-1 pilots) where outputs are knowledge or tools rather than immediate monetary impact. Effect on SROI: avoids a misleading <1.0:1 Year-1 ratio by scoring Evidence, Readiness & Adoption (0-100) plus a 3-Year Forecast SROI once adopted.",
         btnGoTier2: "Try Tier 2 Mode in Calculator",
         tier1Explain: "Tier 1 active: calculates Year 1..N Present Value, NPV, and SROI Ratio directly from your outcomes.",
         tier2Explain: "Tier 2 active (Standard Research Mode): scores Research Maturity (0-100) and projects a 3-Year Forecast SROI once adopted.",
@@ -1629,7 +1632,7 @@
         repDesc: "Upload a research report (.txt, .md, .pdf, .docx) or paste key sections below. The browser scans for budget, sample size (N), and study design to pre-fill the Calculator, and builds a ready-to-paste SROI prompt with Indonesian official proxies for ChatGPT, Gemini, or Claude.",
         repFileLbl: "Upload Report File (.txt, .md, .pdf, .docx)",
         repTextLbl: "Or Paste Report Abstract, Method, Budget (RAB) & Results",
-        repTextPh: "Paste your laporan riset text here...",
+        repTextPh: "Paste your research report text here...",
         repScanBtn: "Scan Report & Build Prompt",
         repApplyBtn: "Apply Detected Inputs to Calculator",
         repCopyBtn: "Copy SROI Prompt for ChatGPT / Gemini / Claude",
@@ -1667,6 +1670,9 @@
       },
       id: {
         title: "AgentSROI: Kalkulator SROI Psikologi & Sosial-Humaniora",
+        btnExport: "Ekspor JSON",
+        themeDark: "Tema: Gelap",
+        themeLight: "Tema: Terang",
         subtitle: "Hitung SROI untuk riset apa saja dalam tiga langkah: atur proyek, uji sensitivitas, atau analisis skor peserta.",
         tabIntro: "Mulai di Sini",
         tabCalc: "1. Kalkulator & Asisten",
@@ -2363,6 +2369,8 @@
       el("intro-glossary-grid").innerHTML = t.introGlossaryItems.map(([k, v]) => `<div class="glossary-item"><strong>${k}</strong>${v}</div>`).join("");
       el("calc-glossary-summary").textContent = t.calcGlossarySummary;
       el("calc-glossary-list").innerHTML = t.introGlossaryItems.map(([k, v]) => `<div><strong>${k}:</strong> ${v}</div>`).join("");
+      el("btn-export").textContent = t.btnExport;
+      el("btn-theme").textContent = state.theme === "dark" ? t.themeDark : t.themeLight;
       el("lbl-preset-select").textContent = t.presetLbl;
       el("lbl-pillar").textContent = t.pillarLbl;
       el("btn-toggle-helper").textContent = t.helperBtn;
