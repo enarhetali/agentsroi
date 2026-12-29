@@ -2,6 +2,22 @@
 
 Deterministic Social Return on Investment (SROI) calculator, Antigravity plugin & agent skill, and bilingual (`EN` / `ID`) interactive web toolkit for Psychology and Social Humanities research.
 
+## Quick Playbook (Did Not Attend the Talk? Start Here)
+
+You do **not** need an economics background, Python, or a paid AI subscription to use AgentSROI. Choose the path that fits what you have:
+
+| What You Have | Best Way to Start | Time Needed |
+| :--- | :--- | :--- |
+| **Just exploring or have budget + outcome numbers** | Open the **[Live Web Toolkit](https://enarhetali.github.io/agentsroi/)** -> read **Start Here** -> use **1. Calculator & Helper** (click **4-Step Proxy Helper** if unsure about `DW`, `ATT`, or Indonesian proxies). | 3 min |
+| **A research report (`.pdf`, `.docx`, `.txt`) without Antigravity** | Open the **[Live Web Toolkit](https://enarhetali.github.io/agentsroi/)** -> **2. Report Reader & Cohort CSV** -> upload or paste your report -> click **Scan Report & Build Prompt** -> **Copy SROI Prompt** and paste into ChatGPT, Gemini, or Claude. | 3 min |
+| **Pre/Post participant scores (`.csv`)** | Open **2. Report Reader & Cohort CSV** -> upload `pre_score,post_score` (and optional `group=treatment\|control`) -> click **Apply Cohort to Calculator**. | 2 min |
+| **A full *laporan riset* or grant proposal inside Antigravity** | Install this repo as a free Antigravity plugin (`git clone` below), drop your PDF/DOCX into chat, and ask: *"Analyze this laporan riset and compute its Conservative, Base, and Optimistic SROI."* | 2 min |
+
+### Which Tier Should You Pick? (Standard Research vs. Active Interventions)
+
+- **Tier 1 (Multi-Year Evaluative SROI):** Use when your study runs an active intervention (therapy, training, community program, matching fund) with measurable participant change and defensible monetary proxies. Computes Year 1..N Present Value, NPV, and SROI Ratio.
+- **Tier 2 (Outcome Maturity Score 0-100 + 3-Year Forecast):** Built for **standard academic research grants** (cross-sectional surveys, scale validation, foundational studies, Year-1 pilots) where outputs are knowledge or instruments rather than immediate Rupiah savings. Prevents a misleading `< 1.0:1` Year-1 ratio.
+
 ## What Is Included
 
 1. **Antigravity Skill (`skills/agentsroi/`)**
