@@ -57,11 +57,15 @@ python skills/agentsroi/scripts/sroi_calc.py --grant-matrix --pillar clinical --
 
 This repository is packaged as an Antigravity plugin (`plugin.json`, `rules/AGENTS.md`, `assets/logo.svg`, and `skills/agentsroi/`). Once installed and enabled, sharing any *laporan riset* (PDF, DOCX, or text) automatically triggers the structured SROI extraction, Tier 1 / Tier 2 routing, Indonesian official proxy mapping, and deterministic Python calculation:
 
-```bash
-agy plugin install https://github.com/enarhetali/agentsroi
-```
-
-Or install manually by copying this repository (without `.git` / `docs`) into `~/.gemini/config/plugins/agentsroi/`.
+- **Via Git Clone (works on Windows/macOS/Linux without `agy` CLI):**
+  ```powershell
+  git clone https://github.com/enarhetali/agentsroi.git "$env:USERPROFILE\.gemini\config\plugins\agentsroi"
+  ```
+  *(On macOS/Linux: `git clone https://github.com/enarhetali/agentsroi.git ~/.gemini/config/plugins/agentsroi`)*
+- **Via Antigravity CLI (if `agy` is on your PATH):**
+  ```bash
+  agy plugin install https://github.com/enarhetali/agentsroi
+  ```
 
 ### Publish the Interactive Demo on GitHub Pages
 
