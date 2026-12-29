@@ -812,6 +812,9 @@
             </div>
           </div>
         </div>
+        <p id="intro-plugin-note" style="margin:0.9rem 0 0; font-size:0.86rem; color:var(--text-muted);">
+          Using Google Antigravity (free personal account)? Install the <a href="https://github.com/enarhetali/agentsroi#install-as-an-antigravity-plugin-recommended" target="_blank" rel="noopener noreferrer" style="color:var(--accent-blue); font-weight:600;">agentsroi plugin</a> to automate full <em>laporan riset</em> (PDF/DOCX) SROI analysis directly in chat.
+        </p>
       </div>
 
       <div class="panel">
@@ -1358,6 +1361,7 @@
         introP3Title: "3. Early Pilot, Survey, or Grant Proposal",
         introP3Desc: "Running a cross-sectional survey or foundational pilot without Year-1 monetary impact? Switch to Tier 2 (Maturity Score + 3-Year Forecast) or check Indonesian official proxies & grant templates.",
         btnGoGuide: "Proxies & Grant Guide",
+        introPluginNoteHtml: 'Using Google Antigravity (free personal account)? Install the <a href="https://github.com/enarhetali/agentsroi#install-as-an-antigravity-plugin-recommended" target="_blank" rel="noopener noreferrer" style="color:var(--accent-blue); font-weight:600;">agentsroi plugin</a> to automate full <em>laporan riset</em> (PDF/DOCX) SROI analysis directly in chat.',
         introGlossaryTitle: "Quick Guide to the SROI Discounts (Counterfactuals)",
         introGlossaryItems: [
           ["Deadweight (DW)", "How much of the improvement would have happened anyway without your program (e.g., natural recovery, or control-group change)."],
@@ -1506,6 +1510,7 @@
         introP3Title: "3. Pilot Awal, Survei, atau Proposal Hibah",
         introP3Desc: "Menjalankan survei potong-lintang atau pilot awal tanpa nilai Rupiah Tahun 1? Gunakan Tier 2 (Skor Kematangan + Proyeksi 3 Tahun) atau lihat daftar proksi resmi Indonesia & panduan proposal hibah.",
         btnGoGuide: "Proksi & Panduan Hibah",
+        introPluginNoteHtml: 'Menggunakan Google Antigravity (akun pribadi gratis)? Pasang <a href="https://github.com/enarhetali/agentsroi#install-as-an-antigravity-plugin-recommended" target="_blank" rel="noopener noreferrer" style="color:var(--accent-blue); font-weight:600;">plugin agentsroi</a> untuk mengotomatiskan analisis SROI dari file <em>laporan riset</em> (PDF/DOCX) langsung di chat.',
         introGlossaryTitle: "Panduan Singkat Diskon SROI (Kontrafaktual)",
         introGlossaryItems: [
           ["Deadweight (DW)", "Persentase perbaikan yang tetap akan terjadi meski program Anda tidak ada (misalnya pemulihan alami atau perubahan pada kelompok kontrol)."],
@@ -2139,6 +2144,7 @@
       el("intro-p3-title").textContent = t.introP3Title;
       el("intro-p3-desc").textContent = t.introP3Desc;
       el("btn-go-guide").textContent = t.btnGoGuide;
+      el("intro-plugin-note").innerHTML = t.introPluginNoteHtml;
       el("intro-glossary-title").textContent = t.introGlossaryTitle;
       el("intro-glossary-grid").innerHTML = t.introGlossaryItems.map(([k, v]) => `<div class="glossary-item"><strong>${k}</strong>${v}</div>`).join("");
       el("lbl-preset-select").textContent = t.presetLbl;
