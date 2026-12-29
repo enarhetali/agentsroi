@@ -1,0 +1,21 @@
+{
+  "name": "agentsroi",
+  "displayName": "AgentSROI: Psychology & Social Humanities SROI",
+  "version": "1.0.0",
+  "description": "Automates Social Return on Investment (SROI) analysis from research reports (laporan riset), grant proposals, and pre/post participant datasets for Psychology and Social Humanities using SVI counterfactuals, Indonesian official proxies, and deterministic Python calculation.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "AgentSROI Contributors",
+    "url": "https://github.com/enarhetali/agentsroi"
+  },
+  "homepage": "https://enarhetali.github.io/agentsroi/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/enarhetali/agentsroi"
+  },
+  "suggestedPrompts": [
+    "Analyze this laporan riset PDF/DOCX and compute its Conservative, Base, and Optimistic SROI",
+    "Audit this grant proposal and generate an SROI-friendly Luaran & RAB matrix",
+    "Analyze this pre/post participant CSV and calculate SROI with waitlist Deadweight"
+  ]
+}

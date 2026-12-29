@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="AgentSROI Logo">
+  <rect x="12" y="12" width="104" height="104" rx="24" fill="#1e2761" stroke="#3b82f6" stroke-width="4" />
+  <path d="M34 86 V62 M54 86 V48 M74 86 V38" stroke="#14b8a6" stroke-width="10" stroke-linecap="round" />
+  <path d="M30 46 L54 34 L76 42 L96 28" fill="none" stroke="#f59e0b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="96" cy="28" r="6" fill="#f59e0b" />
+</svg>

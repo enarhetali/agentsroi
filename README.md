@@ -1,6 +1,6 @@
 # AgentSROI: Psychology & Social Humanities SROI Engine
 
-Deterministic Social Return on Investment (SROI) calculator, Antigravity agent skill, and bilingual (`EN` / `ID`) interactive web lab for Psychology and Social Humanities research.
+Deterministic Social Return on Investment (SROI) calculator, Antigravity plugin & agent skill, and bilingual (`EN` / `ID`) interactive web toolkit for Psychology and Social Humanities research.
 
 ## What Is Included
 
@@ -31,7 +31,7 @@ Deterministic Social Return on Investment (SROI) calculator, Antigravity agent s
 
 ## Quick Start
 
-### Run the Unit Tests (11 Verified Tests)
+### Run the Unit Tests (13 Verified Tests)
 
 ```bash
 python -m unittest discover -s skills/agentsroi/scripts -p "test_*.py" -v
@@ -53,9 +53,15 @@ python skills/agentsroi/scripts/sroi_calc.py --csv cohort.csv --scale-config cus
 python skills/agentsroi/scripts/sroi_calc.py --grant-matrix --pillar clinical --lang id
 ```
 
-### Install as a Global Antigravity Skill
+### Install as an Antigravity Plugin (Recommended)
 
-Copy `skills/agentsroi/` to `~/.gemini/config/skills/agentsroi/`.
+This repository is packaged as an Antigravity plugin (`plugin.json`, `rules/AGENTS.md`, `assets/logo.svg`, and `skills/agentsroi/`). Once installed and enabled, sharing any *laporan riset* (PDF, DOCX, or text) automatically triggers the structured SROI extraction, Tier 1 / Tier 2 routing, Indonesian official proxy mapping, and deterministic Python calculation:
+
+```bash
+agy plugin install https://github.com/enarhetali/agentsroi
+```
+
+Or install manually by copying this repository (without `.git` / `docs`) into `~/.gemini/config/plugins/agentsroi/`.
 
 ### Publish the Interactive Demo on GitHub Pages
 
