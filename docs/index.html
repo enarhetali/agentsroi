@@ -708,6 +708,117 @@
       margin-bottom: 0.2rem;
     }
 
+    /* Visual SROI Flowchart */
+    .flow-track {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.5rem;
+    }
+
+    @media (min-width: 960px) {
+      .flow-track {
+        flex-direction: row;
+        align-items: stretch;
+      }
+    }
+
+    .flow-node {
+      flex: 1 1 0;
+      min-width: 0;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-top: 3px solid var(--accent-teal);
+      border-radius: 0.75rem;
+      padding: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .flow-node.flow-decision {
+      border-top-color: var(--accent-amber);
+    }
+
+    .flow-node.flow-output {
+      border-top-color: var(--accent-blue);
+    }
+
+    .flow-step {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--bg-brand);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .flow-node h3 {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    .flow-node p {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .flow-branches {
+      display: grid;
+      gap: 0.35rem;
+      margin-top: 0.25rem;
+    }
+
+    .flow-pill {
+      font-size: 0.75rem;
+      padding: 0.3rem 0.45rem;
+      border-radius: 0.45rem;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-main);
+    }
+
+    .flow-pill.t1 {
+      border-left: 3px solid var(--accent-blue);
+    }
+
+    .flow-pill.t2 {
+      border-left: 3px solid var(--accent-amber);
+    }
+
+    .flow-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-subtle);
+      font-weight: 700;
+      font-size: 1.1rem;
+      padding: 0.1rem 0;
+    }
+
+    .flow-arrow svg {
+      width: 20px;
+      height: 20px;
+      transform: rotate(90deg);
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 960px) {
+      .flow-arrow {
+        padding: 0;
+      }
+      .flow-arrow svg {
+        transform: rotate(0deg);
+      }
+    }
+
     footer {
       margin-top: 2.25rem;
       padding-top: 1rem;
@@ -815,6 +926,14 @@
         <p id="intro-plugin-note" style="margin:0.9rem 0 0; font-size:0.86rem; color:var(--text-muted);">
           Using Google Antigravity (free personal account)? Install the <a href="https://github.com/enarhetali/agentsroi#install-as-an-antigravity-plugin-recommended" target="_blank" rel="noopener noreferrer" style="color:var(--accent-blue); font-weight:600;">agentsroi plugin</a> to automate full <em>laporan riset</em> (PDF/DOCX) SROI analysis directly in chat.
         </p>
+      </div>
+
+      <div class="panel">
+        <h2 id="intro-flow-title">How SROI Works: Visual 5-Step Flowchart</h2>
+        <p id="intro-flow-desc" style="margin:0 0 0.9rem; font-size:0.875rem; color:var(--text-muted);">
+          Follow how your study data flows from raw budget and outcomes into an auditable SROI ratio.
+        </p>
+        <div id="intro-flow-track" class="flow-track" role="list"></div>
       </div>
 
       <div class="panel">
@@ -1362,6 +1481,15 @@
         introP3Desc: "Running a cross-sectional survey or foundational pilot without Year-1 monetary impact? Switch to Tier 2 (Maturity Score + 3-Year Forecast) or check Indonesian official proxies & grant templates.",
         btnGoGuide: "Proxies & Grant Guide",
         introPluginNoteHtml: 'Using Google Antigravity (free personal account)? Install the <a href="https://github.com/enarhetali/agentsroi#install-as-an-antigravity-plugin-recommended" target="_blank" rel="noopener noreferrer" style="color:var(--accent-blue); font-weight:600;">agentsroi plugin</a> to automate full <em>laporan riset</em> (PDF/DOCX) SROI analysis directly in chat.',
+        introFlowTitle: "How SROI Works: Visual 5-Step Flowchart",
+        introFlowDesc: "Follow how your study data flows from raw budget and outcomes into an auditable SROI ratio.",
+        introFlowSteps: [
+          { num: 1, cls: "", title: "Inputs & Scope", desc: "Cash grant + researcher/staff in-kind hours (PMK SBM / SB UI 2026)." },
+          { num: 2, cls: "", title: "Outcomes & Data", desc: "Pre/Post CSV scores, Report Reader, or stakeholder outcome rows." },
+          { num: 3, cls: "flow-decision", title: "Route Tier", desc: "Match your study type:", branches: ["Tier 1: Active intervention -> Monetary proxy", "Tier 2: Standard research / survey -> Maturity (0-100) + 3-Yr Forecast"] },
+          { num: 4, cls: "", title: "Counterfactuals", desc: "Deduct Deadweight (DW), Attribution (ATT), Displacement, Drop-off & Discount (r)." },
+          { num: 5, cls: "flow-output", title: "SROI & Q1 Audit", desc: "Conservative / Base / Optimistic ratios + methodological checks." }
+        ],
         introGlossaryTitle: "Quick Guide to the SROI Discounts (Counterfactuals)",
         introGlossaryItems: [
           ["Deadweight (DW)", "How much of the improvement would have happened anyway without your program (e.g., natural recovery, or control-group change)."],
@@ -1511,6 +1639,15 @@
         introP3Desc: "Menjalankan survei potong-lintang atau pilot awal tanpa nilai Rupiah Tahun 1? Gunakan Tier 2 (Skor Kematangan + Proyeksi 3 Tahun) atau lihat daftar proksi resmi Indonesia & panduan proposal hibah.",
         btnGoGuide: "Proksi & Panduan Hibah",
         introPluginNoteHtml: 'Menggunakan Google Antigravity (akun pribadi gratis)? Pasang <a href="https://github.com/enarhetali/agentsroi#install-as-an-antigravity-plugin-recommended" target="_blank" rel="noopener noreferrer" style="color:var(--accent-blue); font-weight:600;">plugin agentsroi</a> untuk mengotomatiskan analisis SROI dari file <em>laporan riset</em> (PDF/DOCX) langsung di chat.',
+        introFlowTitle: "Cara Kerja SROI: Diagram Alur 5 Langkah",
+        introFlowDesc: "Lihat bagaimana data riset Anda mengalir dari anggaran dan luaran hingga menjadi rasio SROI yang siap diaudit.",
+        introFlowSteps: [
+          { num: 1, cls: "", title: "Input & Cakupan", desc: "Dana hibah + jam kerja in-kind peneliti/staf (PMK SBM / SB UI 2026)." },
+          { num: 2, cls: "", title: "Outcome & Data", desc: "Skor CSV Pre/Post, Pembaca Laporan, atau baris outcome pemangku kepentingan." },
+          { num: 3, cls: "flow-decision", title: "Pilih Tier", desc: "Sesuaikan dengan jenis studi:", branches: ["Tier 1: Intervensi aktif -> Proksi finansial", "Tier 2: Riset standar / survei -> Kematangan (0-100) + Proyeksi 3 Thn"] },
+          { num: 4, cls: "", title: "Kontrafaktual", desc: "Kurangi Deadweight (DW), Attribution (ATT), Displacement, Drop-off & Diskonto (r)." },
+          { num: 5, cls: "flow-output", title: "Rasio SROI & Audit", desc: "Skenario Konservatif / Dasar / Optimis + pemeriksaan metodologi Q1." }
+        ],
         introGlossaryTitle: "Panduan Singkat Diskon SROI (Kontrafaktual)",
         introGlossaryItems: [
           ["Deadweight (DW)", "Persentase perbaikan yang tetap akan terjadi meski program Anda tidak ada (misalnya pemulihan alami atau perubahan pada kelompok kontrol)."],
@@ -2145,6 +2282,16 @@
       el("intro-p3-desc").textContent = t.introP3Desc;
       el("btn-go-guide").textContent = t.btnGoGuide;
       el("intro-plugin-note").innerHTML = t.introPluginNoteHtml;
+      el("intro-flow-title").textContent = t.introFlowTitle;
+      el("intro-flow-desc").textContent = t.introFlowDesc;
+      const arrowSvg = '<div class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></div>';
+      el("intro-flow-track").innerHTML = t.introFlowSteps.map((st, idx) => {
+        const branchesHtml = st.branches
+          ? `<div class="flow-branches"><div class="flow-pill t1">${st.branches[0]}</div><div class="flow-pill t2">${st.branches[1]}</div></div>`
+          : "";
+        const nodeHtml = `<div class="flow-node ${st.cls}" role="listitem"><span class="flow-step">${st.num}</span><h3>${st.title}</h3><p>${st.desc}</p>${branchesHtml}</div>`;
+        return idx < t.introFlowSteps.length - 1 ? nodeHtml + arrowSvg : nodeHtml;
+      }).join("");
       el("intro-glossary-title").textContent = t.introGlossaryTitle;
       el("intro-glossary-grid").innerHTML = t.introGlossaryItems.map(([k, v]) => `<div class="glossary-item"><strong>${k}</strong>${v}</div>`).join("");
       el("lbl-preset-select").textContent = t.presetLbl;
