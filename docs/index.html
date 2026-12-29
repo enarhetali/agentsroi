@@ -860,6 +860,10 @@
         <p id="intro-welcome-desc" class="muted" style="margin:0; font-size:0.95rem;">
           Social Return on Investment (SROI) translates psychological, educational, workplace, and community outcomes into monetary value compared against total program cost. You do not need an economics background or Python to use this tool: choose a starting path below, test conservative vs. optimistic assumptions, and export an auditable JSON summary.
         </p>
+        <div class="actions-row" style="margin-top:0.9rem;">
+          <button id="btn-sample-t1" type="button" class="btn btn-primary">Load Sample Study (Tier 1: Student Resilience)</button>
+          <button id="btn-sample-t2" type="button" class="btn">Load Sample Study (Tier 2: Psychometric Validation)</button>
+        </div>
       </div>
 
       <div class="panel">
@@ -896,9 +900,6 @@
             </div>
           </div>
         </div>
-        <p id="intro-plugin-note" style="margin:0.9rem 0 0; font-size:0.86rem; color:var(--text-muted);">
-          Using Google Antigravity (free personal account)? Install the <a href="https://github.com/enarhetali/agentsroi#install-as-an-antigravity-plugin-recommended" target="_blank" rel="noopener noreferrer" style="color:var(--accent-blue); font-weight:600;">agentsroi plugin</a> to automate full <em>laporan riset</em> (PDF/DOCX) SROI analysis directly in chat.
-        </p>
       </div>
 
       <div class="panel" style="display:grid; gap:0.75rem;">
@@ -940,6 +941,13 @@
         <details class="accordion" style="margin-top:0;">
           <summary id="intro-glossary-title">Quick Guide to the SROI Discounts (Counterfactuals)</summary>
           <div id="intro-glossary-grid" class="glossary-grid" style="margin-top:0.75rem;"></div>
+        </details>
+
+        <details class="accordion" style="margin-top:0;">
+          <summary id="intro-dev-title">Advanced / Developer Integration (Google Antigravity &amp; Python CLI)</summary>
+          <p id="intro-dev-body" style="margin:0.65rem 0 0; font-size:0.86rem; color:var(--text-muted);">
+            For developers or AI-assisted workflows: install the open-source <strong>agentsroi</strong> plugin in Google Antigravity (free personal account supported) or run the deterministic Python calculator (<code>sroi_calc.py</code>) locally. <a href="https://github.com/enarhetali/agentsroi#install-as-an-antigravity-plugin-recommended" target="_blank" rel="noopener noreferrer" style="color:var(--accent-blue); font-weight:600;">How to install &amp; setup guide</a>.
+          </p>
         </details>
       </div>
     </section>
@@ -1425,6 +1433,35 @@
         source_id: "Sumber: Jalur B Workshop. MBI + presenteisme iPCQ dinilai dengan patokan upah BPS Sakernas."
       },
       {
+        id: "student_resilience_t1",
+        label_en: "Sample Study: Student Resilience Intervention (Tier 1)",
+        label_id: "Contoh Studi: Intervensi Resiliensi Mahasiswa (Tier 1)",
+        currency: "IDR", retentionMode: "multiplicative", discountYear1: true,
+        inputs: 85000000, gross: 144000000, negative: 0,
+        outcomes: [
+          { name: "Counseling Recovery (42 students)", qty: 42, proxy: 2000000, isNegative: false },
+          { name: "Academic Mentoring & Retention (60 students)", qty: 60, proxy: 1000000, isNegative: false }
+        ],
+        dw: 20, att: 25, disp: 0, drop: 25, horizon: 3, rate: 6.1,
+        tier2: false, ev: 75, rd: 75, ad: 75,
+        source_en: "Illustrative Tier 1 Study: Campus resilience & peer counseling (N=120) mapped to SB UI No. 24/2026 & IDR SRTP 6.1%.",
+        source_id: "Studi Ilustratif Tier 1: Intervensi resiliensi & konseling sebaya mahasiswa (N=120) dengan proksi SB UI No. 24/2026 & SRTP 6,1%."
+      },
+      {
+        id: "psychometric_val_t2",
+        label_en: "Sample Study: Psychometric Scale Validation (Tier 2)",
+        label_id: "Contoh Studi: Validasi Skala Psikometri (Tier 2)",
+        currency: "IDR", retentionMode: "multiplicative", discountYear1: true,
+        inputs: 50000000, gross: 90000000, negative: 0,
+        outcomes: [
+          { name: "3-Yr Forecast: Clinic & Campus Screening Adoption", qty: 45, proxy: 2000000, isNegative: false }
+        ],
+        dw: 35, att: 35, disp: 0, drop: 25, horizon: 3, rate: 6.1,
+        tier2: true, ev: 82, rd: 70, ad: 75,
+        source_en: "Illustrative Tier 2 Standard Research: Cross-sectional psychometric validation (N=300); scored via Outcome Maturity (0-100) + 3-Yr Forecast.",
+        source_id: "Studi Ilustratif Tier 2 (Riset Standar): Validasi skala psikometri cross-sectional (N=300); dinilai dengan Skor Kematangan (0-100) + Proyeksi 3 Tahun."
+      },
+      {
         id: "track_c_humanities",
         label_en: "Case Study: Heritage Storytelling (Tier 2 Pilot)",
         label_id: "Studi Kasus: Tutur Cerita Lansia (Pilot Tier 2)",
@@ -1496,7 +1533,10 @@
         introP3Title: "3. Early Pilot, Survey, or Grant Proposal",
         introP3Desc: "Running a cross-sectional survey or foundational pilot without Year-1 monetary impact? Switch to Tier 2 (Maturity Score + 3-Year Forecast) or check Indonesian official proxies & grant templates.",
         btnGoGuide: "Proxies & Grant Guide",
-        introPluginNoteHtml: 'Using Google Antigravity (free personal account)? Install the <a href="https://github.com/enarhetali/agentsroi#install-as-an-antigravity-plugin-recommended" target="_blank" rel="noopener noreferrer" style="color:var(--accent-blue); font-weight:600;">agentsroi plugin</a> to automate full <em>laporan riset</em> (PDF/DOCX) SROI analysis directly in chat.',
+        btnSampleT1: "Load Sample Study (Tier 1: Student Resilience)",
+        btnSampleT2: "Load Sample Study (Tier 2: Psychometric Validation)",
+        introDevTitle: "Advanced / Developer Integration (Google Antigravity & Python CLI)",
+        introDevBodyHtml: 'For developers or AI-assisted workflows: install the open-source <strong>agentsroi</strong> plugin in Google Antigravity (free personal account supported) or run the deterministic Python calculator (<code>sroi_calc.py</code>) locally. <a href="https://github.com/enarhetali/agentsroi#install-as-an-antigravity-plugin-recommended" target="_blank" rel="noopener noreferrer" style="color:var(--accent-blue); font-weight:600;">How to install &amp; setup guide</a>.',
         introFlowTitle: "How SROI Works: Visual 5-Step Flowchart",
         introFlowDesc: "Follow how your study data flows from raw budget and outcomes into an auditable SROI ratio.",
         introFlowSteps: [
@@ -1657,7 +1697,10 @@
         introP3Title: "3. Pilot Awal, Survei, atau Proposal Hibah",
         introP3Desc: "Menjalankan survei potong-lintang atau pilot awal tanpa nilai Rupiah Tahun 1? Gunakan Tier 2 (Skor Kematangan + Proyeksi 3 Tahun) atau lihat daftar proksi resmi Indonesia & panduan proposal hibah.",
         btnGoGuide: "Proksi & Panduan Hibah",
-        introPluginNoteHtml: 'Menggunakan Google Antigravity (akun pribadi gratis)? Pasang <a href="https://github.com/enarhetali/agentsroi#install-as-an-antigravity-plugin-recommended" target="_blank" rel="noopener noreferrer" style="color:var(--accent-blue); font-weight:600;">plugin agentsroi</a> untuk mengotomatiskan analisis SROI dari file <em>laporan riset</em> (PDF/DOCX) langsung di chat.',
+        btnSampleT1: "Muat Contoh Studi (Tier 1: Resiliensi Mahasiswa)",
+        btnSampleT2: "Muat Contoh Studi (Tier 2: Validasi Skala Psikometri)",
+        introDevTitle: "Integrasi Lanjutan / Pengembang (Google Antigravity & Python CLI)",
+        introDevBodyHtml: 'Untuk pengembang atau alur kerja AI lokal: pasang plugin open-source <strong>agentsroi</strong> di Google Antigravity (akun pribadi gratis didukung) atau jalankan kalkulator Python deterministik (<code>sroi_calc.py</code>) secara lokal. <a href="https://github.com/enarhetali/agentsroi#install-as-an-antigravity-plugin-recommended" target="_blank" rel="noopener noreferrer" style="color:var(--accent-blue); font-weight:600;">Panduan instalasi singkat (How to install)</a>.',
         introFlowTitle: "Cara Kerja SROI: Diagram Alur 5 Langkah",
         introFlowDesc: "Lihat bagaimana data riset Anda mengalir dari anggaran dan luaran hingga menjadi rasio SROI yang siap diaudit.",
         introFlowSteps: [
@@ -2302,7 +2345,10 @@
       el("intro-p3-title").textContent = t.introP3Title;
       el("intro-p3-desc").textContent = t.introP3Desc;
       el("btn-go-guide").textContent = t.btnGoGuide;
-      el("intro-plugin-note").innerHTML = t.introPluginNoteHtml;
+      el("btn-sample-t1").textContent = t.btnSampleT1;
+      el("btn-sample-t2").textContent = t.btnSampleT2;
+      el("intro-dev-title").textContent = t.introDevTitle;
+      el("intro-dev-body").innerHTML = t.introDevBodyHtml;
       el("intro-flow-title").textContent = t.introFlowTitle;
       el("intro-flow-desc").textContent = t.introFlowDesc;
       const arrowSvg = '<div class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></div>';
@@ -2424,6 +2470,15 @@
       setTier2(true);
       el("adv-accordion").open = true;
       updateCalculation();
+    });
+    el("btn-sample-t1").addEventListener("click", () => {
+      applyPreset("student_resilience_t1");
+      switchTab("calc");
+    });
+    el("btn-sample-t2").addEventListener("click", () => {
+      applyPreset("psychometric_val_t2");
+      switchTab("calc");
+      el("adv-accordion").open = true;
     });
 
     el("btn-lang").addEventListener("click", () => {
