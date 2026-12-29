@@ -1205,6 +1205,14 @@
           </div>
         </div>
 
+        <label class="checkbox-row" for="rep-redact" style="margin-top:0; margin-bottom:0.5rem;">
+          <input id="rep-redact" type="checkbox" checked />
+          <span id="lbl-rep-redact">Mask PII (emails, phone numbers, 16-digit NIK) before building AI prompt</span>
+        </label>
+        <p id="rep-privacy-note" style="margin:0 0 0.85rem; font-size:0.8rem; color:var(--text-subtle);">
+          Privacy Protocol: 100% local in-browser processing. No report or CSV file is uploaded to any server.
+        </p>
+
         <div class="actions-row">
           <button id="btn-rep-scan" type="button" class="btn">Scan Report &amp; Build Prompt</button>
           <button id="btn-rep-apply" type="button" class="btn" disabled>Apply Detected Inputs to Calculator</button>
@@ -1580,6 +1588,8 @@
         repPromptSummary: "Preview Generated AI SROI Prompt",
         repEmpty: "Upload a report file or paste text above, then click Scan Report & Build Prompt.",
         repCopied: "Prompt copied! Paste it into ChatGPT, Gemini, or Claude.",
+        repRedactLbl: "Mask PII (emails, phone numbers, 16-digit NIK) before building AI prompt",
+        repPrivacyNote: "Privacy Protocol: 100% local in-browser processing. No report or CSV file is uploaded to any server.",
         refProxiesTitle: "Indonesian Official Proxy Sources",
         thNeed: "Valuation Need",
         thSrc: "Official Source",
@@ -1738,6 +1748,8 @@
         repPromptSummary: "Pratinjau Prompt AI SROI yang Dihasilkan",
         repEmpty: "Unggah file laporan atau tempel teks di atas, lalu klik Pindai Laporan & Buat Prompt.",
         repCopied: "Prompt berhasil disalin! Tempelkan ke ChatGPT, Gemini, atau Claude.",
+        repRedactLbl: "Samarkan PII (email, nomor HP, NIK 16 digit) sebelum membuat prompt AI",
+        repPrivacyNote: "Protokol Privasi: Diproses 100% secara lokal di browser. Tidak ada file laporan atau CSV yang dikirim ke server mana pun.",
         refProxiesTitle: "Sumber Resmi Proksi Rupiah Indonesia",
         thNeed: "Kebutuhan Valuasi",
         thSrc: "Sumber Resmi",
@@ -2359,6 +2371,8 @@
       el("btn-rep-apply").textContent = t.repApplyBtn;
       el("btn-rep-copy").textContent = t.repCopyBtn;
       el("rep-prompt-summary").textContent = t.repPromptSummary;
+      el("lbl-rep-redact").textContent = t.repRedactLbl;
+      el("rep-privacy-note").textContent = t.repPrivacyNote;
       if (!state.lastReportScan) el("rep-status").textContent = t.repEmpty;
       el("ref-proxies-title").textContent = t.refProxiesTitle;
       el("th-need").textContent = t.thNeed;
@@ -2583,6 +2597,15 @@
       throw new Error("Unsupported file type. Use .txt, .md, .pdf, or .docx.");
     }
 
+    function redactPii(text) {
+      let maskedCount = 0;
+      let clean = text
+        .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, () => { maskedCount += 1; return "[REDACTED_EMAIL]"; })
+        .replace(/(?:\+62|62|0)8[1-9][0-9\-\s]{7,12}/g, () => { maskedCount += 1; return "[REDACTED_PHONE]"; })
+        .replace(/\b\d{16}\b/g, () => { maskedCount += 1; return "[REDACTED_NIK]"; });
+      return { clean, maskedCount };
+    }
+
     function scanReportText(rawText) {
       const text = (rawText || "").trim();
       if (!text) return null;
@@ -2621,13 +2644,20 @@
         tier2 = true;
       }
 
-      const snippet = text.slice(0, 12000);
+      const useRedact = el("rep-redact") ? el("rep-redact").checked : true;
+      let snippet = text.slice(0, 12000);
+      let maskedCount = 0;
+      if (useRedact) {
+        const res = redactPii(snippet);
+        snippet = res.clean;
+        maskedCount = res.maskedCount;
+      }
       const truncatedNote = text.length > 12000 ? `\n[Truncated from ${text.length} chars]` : "";
       const prompt = state.lang === "id"
         ? `Anda adalah analis SROI Psikologi & Sosial-Humaniora (metodologi AgentSROI / SVI). Analisis laporan riset di bawah ini dan hitung SROI secara jujur:\n1. Ekstrak desain studi, jumlah sampel (N), total input (dana hibah + jam in-kind peneliti/asisten sesuai PMK SBM atau SB UI No. 24/2026), dan outcome utama.\n2. Jika riset bersifat standar/dasar/cross-sectional/pilot tanpa dampak Rupiah langsung Tahun 1, gunakan Mode Tier 2 (Skor Kematangan Outcome 0-100 + Proyeksi SROI 3 Tahun) daripada memaksakan rasio Tahun 1 < 1,0:1.\n3. Gunakan proksi resmi Indonesia (Permenkes No. 3/2023, BPS Sakernas ~Rp 3,04 Jt/bln, PPP-WELLBY ~Rp 18 Jt, SB UI 24/2026) dan tingkat diskonto SRTP 6,1% (IDR).\n4. Terapkan retensi kontrafaktual (DW, ATT, DISP, Drop-off), sajikan skenario Konservatif, Dasar, dan Optimis, serta sebutkan data kontrafaktual yang masih kurang (mis. item survei DW/ATT atau skrining dampak negatif).\n\n--- TEKS LAPORAN ---\n${snippet}${truncatedNote}`
         : `You are a Psychology & Social Humanities SROI analyst (AgentSROI / SVI methodology). Analyze the research report below:\n1. Extract study design, sample size (N), total inputs (cash grant + in-kind researcher/field staff hours mapped to PMK SBM or SB UI No. 24/2026), and primary outcomes.\n2. If the study is standard/foundational/cross-sectional/Year-1 pilot without direct Year-1 monetary impact, route to Tier 2 (Outcome Maturity Score 0-100 + 3-Year Forecast SROI) instead of forcing a <1.0:1 Year-1 ratio.\n3. Use Indonesian official proxies (Permenkes 3/2023, BPS Sakernas ~Rp 3.04M/mo, PPP-WELLBY ~Rp 18M, SB UI 24/2026) and 6.1% IDR SRTP (or 3.5% GBP Green Book).\n4. Apply counterfactual retention (DW, ATT, DISP, Drop-off), report Conservative, Base, and Optimistic SROI scenarios, and list any missing counterfactual evidence gaps.\n\n--- REPORT TEXT ---\n${snippet}${truncatedNote}`;
 
-      return { budgetIdr, sampleN, design, dw, att, tier2, prompt, charCount: text.length };
+      return { budgetIdr, sampleN, design, dw, att, tier2, prompt, charCount: text.length, maskedCount };
     }
 
     function runReportScan() {
@@ -2647,8 +2677,8 @@
       const tierStr = scan.tier2 ? "Tier 2 (Maturity + Forecast)" : "Tier 1 (Multi-Year SROI)";
       box.className = "status-box";
       box.innerHTML = state.lang === "id"
-        ? `Terpindai <strong>${scan.charCount.toLocaleString("en-US")}</strong> karakter | Anggaran terdeteksi: <strong>${budgetStr}</strong> | Sampel N: <strong>${nStr}</strong> | Desain: <strong>${scan.design}</strong> (DW=${scan.dw}%, ATT=${scan.att}%, <strong>${tierStr}</strong>).`
-        : `Scanned <strong>${scan.charCount.toLocaleString("en-US")}</strong> chars | Detected budget: <strong>${budgetStr}</strong> | Sample N: <strong>${nStr}</strong> | Design: <strong>${scan.design}</strong> (DW=${scan.dw}%, ATT=${scan.att}%, <strong>${tierStr}</strong>).`;
+        ? `Terpindai <strong>${scan.charCount.toLocaleString("en-US")}</strong> karakter | PII disamarkan: <strong>${scan.maskedCount}</strong> | Anggaran: <strong>${budgetStr}</strong> | Sampel N: <strong>${nStr}</strong> | Desain: <strong>${scan.design}</strong> (DW=${scan.dw}%, ATT=${scan.att}%, <strong>${tierStr}</strong>).`
+        : `Scanned <strong>${scan.charCount.toLocaleString("en-US")}</strong> chars | PII masked: <strong>${scan.maskedCount}</strong> | Budget: <strong>${budgetStr}</strong> | Sample N: <strong>${nStr}</strong> | Design: <strong>${scan.design}</strong> (DW=${scan.dw}%, ATT=${scan.att}%, <strong>${tierStr}</strong>).`;
       el("rep-prompt-preview").value = scan.prompt;
       el("rep-prompt-details").classList.remove("hidden");
       el("btn-rep-apply").disabled = false;
