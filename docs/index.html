@@ -863,33 +863,6 @@
       </div>
 
       <div class="panel">
-        <h2 id="intro-tiers-title">Tier 1 vs. Tier 2: How Your Study Type Affects the SROI</h2>
-        <p id="intro-tiers-desc" style="margin:0 0 0.9rem; font-size:0.88rem; color:var(--text-muted);">
-          Most university grants fund standard research (surveys, scale validation, or early pilots) rather than full-scale service delivery. Choosing the right tier keeps your SROI honest and defensible.
-        </p>
-        <div class="tier-compare-grid">
-          <div class="tier-card">
-            <div>
-              <span id="intro-t1-badge" class="tier-badge">Active Intervention / Matching Fund</span>
-              <h3 id="intro-t1-title">Tier 1: Multi-Year Evaluative SROI</h3>
-              <p id="intro-t1-desc">Use when your study delivers an active intervention (therapy, training, community program) with measurable participant change and defensible monetary proxies. Effect on SROI: directly computes Year 1..N Present Value, NPV, and SROI Ratio after counterfactual discounts.</p>
-            </div>
-          </div>
-
-          <div class="tier-card tier2-accent">
-            <div>
-              <span id="intro-t2-badge" class="tier-badge">Standard Research Grant / Survey / Pilot</span>
-              <h3 id="intro-t2-title">Tier 2: Outcome Maturity + 3-Year Forecast</h3>
-              <p id="intro-t2-desc">Built for standard academic grants (foundational studies, cross-sectional surveys, psychometrics, Year-1 pilots) where outputs are knowledge or tools rather than immediate Rupiah impact. Effect on SROI: avoids a misleading &lt;1.0:1 Year-1 ratio by scoring Evidence, Readiness &amp; Adoption (0-100) plus a 3-Year Forecast SROI once adopted.</p>
-            </div>
-            <div>
-              <button id="btn-go-tier2" type="button" class="btn btn-primary">Try Tier 2 Mode in Calculator</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="panel">
         <h2 id="intro-paths-title">Which Workflow Fits Your Study?</h2>
         <div class="intro-grid">
           <div class="intro-card">
@@ -928,17 +901,46 @@
         </p>
       </div>
 
-      <div class="panel">
-        <h2 id="intro-flow-title">How SROI Works: Visual 5-Step Flowchart</h2>
-        <p id="intro-flow-desc" style="margin:0 0 0.9rem; font-size:0.875rem; color:var(--text-muted);">
-          Follow how your study data flows from raw budget and outcomes into an auditable SROI ratio.
-        </p>
-        <div id="intro-flow-track" class="flow-track" role="list"></div>
-      </div>
+      <div class="panel" style="display:grid; gap:0.75rem;">
+        <details class="accordion" style="margin-top:0;">
+          <summary id="intro-tiers-title">Tier 1 vs. Tier 2: How Your Study Type Affects the SROI</summary>
+          <p id="intro-tiers-desc" style="margin:0.65rem 0 0.85rem; font-size:0.88rem; color:var(--text-muted);">
+            Most university grants fund standard research (surveys, scale validation, or early pilots) rather than full-scale service delivery. Choosing the right tier keeps your SROI honest and defensible.
+          </p>
+          <div class="tier-compare-grid">
+            <div class="tier-card">
+              <div>
+                <span id="intro-t1-badge" class="tier-badge">Active Intervention / Matching Fund</span>
+                <h3 id="intro-t1-title">Tier 1: Multi-Year Evaluative SROI</h3>
+                <p id="intro-t1-desc">Use when your study delivers an active intervention (therapy, training, community program) with measurable participant change and defensible monetary proxies. Effect on SROI: directly computes Year 1..N Present Value, NPV, and SROI Ratio after counterfactual discounts.</p>
+              </div>
+            </div>
 
-      <div class="panel">
-        <h2 id="intro-glossary-title">Quick Guide to the SROI Discounts (Counterfactuals)</h2>
-        <div id="intro-glossary-grid" class="glossary-grid"></div>
+            <div class="tier-card tier2-accent">
+              <div>
+                <span id="intro-t2-badge" class="tier-badge">Standard Research Grant / Survey / Pilot</span>
+                <h3 id="intro-t2-title">Tier 2: Outcome Maturity + 3-Year Forecast</h3>
+                <p id="intro-t2-desc">Built for standard academic grants (foundational studies, cross-sectional surveys, psychometrics, Year-1 pilots) where outputs are knowledge or tools rather than immediate Rupiah impact. Effect on SROI: avoids a misleading &lt;1.0:1 Year-1 ratio by scoring Evidence, Readiness &amp; Adoption (0-100) plus a 3-Year Forecast SROI once adopted.</p>
+              </div>
+              <div>
+                <button id="btn-go-tier2" type="button" class="btn btn-primary">Try Tier 2 Mode in Calculator</button>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details class="accordion" style="margin-top:0;">
+          <summary id="intro-flow-title">How SROI Works: Visual 5-Step Flowchart</summary>
+          <p id="intro-flow-desc" style="margin:0.65rem 0 0.85rem; font-size:0.875rem; color:var(--text-muted);">
+            Follow how your study data flows from raw budget and outcomes into an auditable SROI ratio.
+          </p>
+          <div id="intro-flow-track" class="flow-track" role="list"></div>
+        </details>
+
+        <details class="accordion" style="margin-top:0;">
+          <summary id="intro-glossary-title">Quick Guide to the SROI Discounts (Counterfactuals)</summary>
+          <div id="intro-glossary-grid" class="glossary-grid" style="margin-top:0.75rem;"></div>
+        </details>
       </div>
     </section>
 
@@ -1077,6 +1079,11 @@
               <input id="inp-rate" type="range" min="0" max="12" step="0.1" value="6.1" />
             </div>
           </div>
+
+          <details id="calc-glossary-accordion" class="accordion">
+            <summary id="calc-glossary-summary">What do DW, ATT, Drop-off &amp; r mean?</summary>
+            <div id="calc-glossary-list" style="margin-top:0.65rem; display:grid; gap:0.45rem; font-size:0.82rem; color:var(--text-muted);"></div>
+          </details>
 
           <details id="adv-accordion" class="accordion">
             <summary id="adv-summary">Advanced Options (Displacement, Negative Outcomes, Tier 2)</summary>
@@ -1477,6 +1484,7 @@
         btnGoTier2: "Try Tier 2 Mode in Calculator",
         tier1Explain: "Tier 1 active: calculates Year 1..N Present Value, NPV, and SROI Ratio directly from your outcomes.",
         tier2Explain: "Tier 2 active (Standard Research Mode): scores Research Maturity (0-100) and projects a 3-Year Forecast SROI once adopted.",
+        calcGlossarySummary: "What do DW, ATT, Drop-off & r mean?",
         introPathsTitle: "Which Workflow Fits Your Study?",
         introP1Title: "1. Have Costs & Outcome Estimates",
         introP1Desc: "Enter your total budget (cash + in-kind time) and add one or more stakeholder outcome rows. Not sure what percentages to pick? Open the 4-Step Proxy Helper inside the calculator.",
@@ -1637,6 +1645,7 @@
         btnGoTier2: "Coba Mode Tier 2 di Kalkulator",
         tier1Explain: "Tier 1 aktif: menghitung langsung Present Value Tahun 1..N, NPV, dan Rasio SROI dari outcome Anda.",
         tier2Explain: "Tier 2 aktif (Mode Riset Standar): menilai Skor Kematangan Riset (0-100) dan memproyeksikan Forecast SROI 3 Tahun saat diadopsi.",
+        calcGlossarySummary: "Apa arti DW, ATT, Drop-off & r?",
         introPathsTitle: "Alur Mana yang Sesuai dengan Studi Anda?",
         introP1Title: "1. Sudah Punya Estimasi Biaya & Outcome",
         introP1Desc: "Masukkan total anggaran (tunai + waktu in-kind) dan tambahkan satu atau lebih baris outcome pemangku kepentingan. Bingung memilih persentase diskon? Buka Asisten Proksi 4 Langkah di dalam kalkulator.",
@@ -2306,6 +2315,8 @@
       }).join("");
       el("intro-glossary-title").textContent = t.introGlossaryTitle;
       el("intro-glossary-grid").innerHTML = t.introGlossaryItems.map(([k, v]) => `<div class="glossary-item"><strong>${k}</strong>${v}</div>`).join("");
+      el("calc-glossary-summary").textContent = t.calcGlossarySummary;
+      el("calc-glossary-list").innerHTML = t.introGlossaryItems.map(([k, v]) => `<div><strong>${k}:</strong> ${v}</div>`).join("");
       el("lbl-preset-select").textContent = t.presetLbl;
       el("lbl-pillar").textContent = t.pillarLbl;
       el("btn-toggle-helper").textContent = t.helperBtn;
